@@ -1,67 +1,116 @@
-# DRAF Laporan Kemajuan Individu: Checkpoint 2 (untuk direview Kemal sebelum dikirim)
+# DRAF Laporan Kemajuan Individu: Checkpoint 2
 
-Nama: Muhammad Kemal Sabda Majid · Learning path: Data Science · Tim A26-CS130 (Sultaf Restaurant)
-Periode laporan: s.d. 4 Des 2026 · Batas Checkpoint 2: 6 Des 2026 23.59 WIB
+**Identitas**
+- Nama: Muhammad Kemal Sabda Majid
+- Learning path: Data Science
+- Tim: A26-CS130 (Sultaf Restaurant)
+- Periode: s.d. 4 Des 2026
+- Batas: Formulir Laporan Kemajuan 4–6 Des, logbook Checkpoint 2 pada **6 Des 2026 23.59 WIB** (sumber: Worksheet Capstone)
 
-> Draf ini hanya memuat pekerjaan yang ada buktinya di branch lokal `ds/kemal-data-audit`.
-> Pekerjaan dibantu asisten AI (Claude Code) dan direview oleh saya. Sesuaikan kalimatnya dengan cara kamu menjelaskan,
-> lalu hapus bagian yang tidak kamu kerjakan atau belum kamu pahami.
+> **Cara pakai.** Pertanyaan formulir asli belum tersedia, jadi draf ini dibuat per modul.
+> - Salin modul yang ditanyakan formulir.
+> - Ubah kalimatnya dengan gaya kamu sendiri.
+> - Hapus bagian yang belum bisa kamu jelaskan sendiri.
+>
+> Semua angka diambil dari output pipeline 4 Des 2026. Pekerjaan dibantu asisten AI (Claude Code) dan direview oleh saya. Sebutkan ini bila formulir menanyakan alat yang dipakai.
+>
+> **Jangan klaim** hal-hal berikut, karena **belum** terjadi:
+> - diskusi tim tentang kontrak data;
+> - presentasi ke Sultaf;
+> - Fariz atau Full-stack sudah memakai data DS.
 
-## Pekerjaan yang sudah dikerjakan
+---
 
-### Phase 1 (pipeline & analisis)
+## M1. Pemahaman masalah
+- Sumber: wawancara Use Case UMKM 22 Okt 2026.
+- Masalahnya, Sultaf mencatat kebutuhan bahan di kertas atau WhatsApp. Pembeli harus berkeliling pasar mencari toko dengan spesifikasi yang tepat, dan menu pernah *sold out* karena bahan terlambat.
+- Peran data yang saya rumuskan ada tiga:
+  1. katalog bahan yang seragam (nama, alias, spesifikasi, satuan);
+  2. direktori supplier beserta riwayat harga dan ketersediaan;
+  3. catatan hasil belanja per item, supaya manajemen bisa melihat status pemenuhan dan rekap biaya.
+- Tiga pertanyaan bisnis yang saya susun:
+  1. Bahan apa yang paling sering tidak terpenuhi penuh?
+  2. Kelompok bahan atau toko mana yang menyumbang pengeluaran terbesar?
+  3. Bahan apa yang perlu dicek lebih awal atau butuh toko cadangan?
 
-1. **Audit dataset sintetis.** Audit mencakup 7 sheet dan 23.339 baris penawaran mentah: grain, kunci, duplikat, nilai kosong, format harga/tanggal/satuan, dan relasi.
-2. **Pipeline cleaning yang bisa dijalankan ulang** dari file mentah. Hasilnya 61 bahan, 20 resep, 211 komposisi, 16 toko, dan 23.108 riwayat penawaran. Selain itu ada 126 baris antrean review, termasuk 104 harga outlier dan konversi kg telur → butir yang sengaja tidak ditebak.
-3. **Histori belanja simulasi** berseed: 181 permintaan, 4.405 item, berlabel simulasi.
-4. **Notebook EDA** yang menjawab 3 pertanyaan bisnis.
-5. **Output JSON/CSV** untuk dashboard, **kamus data**, **dataset FR-09**, dan **alur impor data Sultaf**.
+## M2. Penyiapan dataset
+- Data primer Sultaf belum tersedia. Karena itu saya memakai workbook **sintetis** (7 sheet) dan membangun **histori belanja simulasi** berseed (181 permintaan, 4.405 item).
+- Semua file diberi label sintetis/simulasi.
+- Saya juga menyiapkan alur impor untuk data asli Sultaf: batch berversi, impor ulang tidak membuat duplikat, dan data client tidak dicampur dengan data simulasi.
 
-### Phase 2 (validasi & hardening, 4 Des)
+## M3. Audit data
+- Saya mengaudit 24.541 baris mentah di 6 sheet. Yang diperiksa: grain, kunci, duplikat, nilai kosong, format harga/tanggal/satuan, dan relasi antartabel.
+- Temuan utama:
+  - format harga campur (`Rp 55.000`, `55rb`, `55000.00`);
+  - empat format tanggal;
+  - variasi penulisan satuan;
+  - 259 duplikat identik;
+  - 104 harga outlier;
+  - satuan yang tidak bisa dikonversi tanpa faktor kemasan (kg telur → butir).
 
-6. **Rekonsiliasi baris.** Setiap baris mentah kini punya status: dipertahankan, duplikat digabung, atau dikeluarkan beserta alasannya. Totalnya cocok di 6 sheet (24.541 = 24.282 + 259 + 0), dan pipeline berhenti bila tidak cocok.
-7. **Memisahkan enrichment dari cleaning.**
-   - Kategori bahan dan atribut toko dari workbook v1 dipindah ke `config/`.
-   - Asal-usulnya dicatat dengan hash di `PROVENANCE.json`, dan ada skrip untuk membuat ulang file tersebut.
-   - Pipeline bisa jalan tanpa file itu (`--tanpa-enrichment`).
-8. **Harga fallback diberi label jujur.**
-   - Bila harga terakhir outlier atau kosong, pipeline memakai harga valid sebelumnya dan menandainya `FALLBACK_HISTORIS_*` beserta tanggal dan umurnya (31 dari 436 pasangan toko-bahan).
-   - Ketersediaan stok hanya diambil dari observasi terakhir.
-9. **Evaluasi independen detektor outlier.** Hasil 104/104 terhadap label v1 ternyata in-sample. Saya mengujinya ulang pada data sintetis baru dengan anomali suntikan:
-   - anomali ≥2,5x tertangkap 100%, dengan alarm palsu 0,02%;
-   - kenaikan halus 1,5x tidak tertangkap, dan ini dilaporkan sebagai batas detektor.
-10. **Audit kebocoran FR-09.**
-    - Fitur harga Phase 1 memakai flag outlier yang melihat 3 minggu ke depan. Efeknya kecil (3 dari 2.809 nilai), lalu diganti versi kausal.
-    - Minggu terakhir yang hanya berisi 1 hari dikeluarkan dari train/test.
-    - Kolom dari minggu target ditandai sebagai bukan fitur.
-11. **Rekonsiliasi 304 kasus uji Gen AI** tanpa membuang kasus gagal. Hasilnya 272 cocok + 1 tidak cocok (TC009), 7 cocok + 1 tidak bisa diverifikasi (TC027, butuh konversi telur yang ditolak), dan 23 konsisten.
-12. **KPI diperketat.**
-    - Validasi input menolak transaksi ganda, harga 0, satuan campur, dan status yang tidak konsisten.
-    - Denominator ketersediaan supplier sekarang hanya status yang diketahui. Contoh uji: dari 33,3% menjadi 50,0%.
-13. **Tes:** 68 tes otomatis lulus (24 lama + 44 baru). Pipeline yang dijalankan 3x menghasilkan output identik.
-14. **Usulan kontrak data** (`contracts/KONTRAK_DATA_ANALITIK.md`, status PROPOSED). Isinya ID kanonik, definisi status item, harga beli vs harga penawaran, aturan null, contoh JSON, dan pemetaan ke 3 skema branch tim. Tidak ada kode tim lain yang diubah.
+## M4. Cleaning & transformasi
+- Saya membuat pipeline Python/pandas yang bisa dijalankan ulang dari file mentah, dan file mentah tidak pernah diubah.
+- Hasilnya 61 bahan, 20 resep, 211 komposisi, 16 toko, dan 23.108 riwayat penawaran.
+- Aturan penting:
+  - harga kosong atau 0 dicatat sebagai "tidak diketahui", bukan 0;
+  - konversi satuan hanya dilakukan di dalam dimensi yang sama;
+  - outlier ditandai, tidak dihapus;
+  - 126 baris masuk antrean review manusia.
+- Setiap baris mentah punya jejak status, dan jumlahnya cocok: 24.541 = 24.282 dipertahankan + 259 duplikat digabung + 0 dikeluarkan.
 
-## Bukti
+## M5. EDA & temuan bisnis (pada data **simulasi**, bukan kondisi Sultaf)
+- **Pengeluaran:** total pengeluaran tercatat Rp369,4 juta. Cakupan harganya 90,8%, jadi angka ini adalah batas bawah.
+- **Status pemenuhan:** 87,8% item terpenuhi penuh, 7,5% sebagian, 4,7% gagal.
+- **Penyebab tidak terpenuhi penuh:** terbanyak karena stok toko terbatas (330 dari 537 item), bukan karena tidak ada toko sama sekali (5 item).
+- **Per kategori dan toko:** daging menyumbang 48,5% pengeluaran tercatat, dan Pasar Giwangan 24,8%.
+- **Bahan prioritas:** rempah impor (saffron, sumac, loomi, za'atar) hanya tersedia di sedikit toko. Roti pita hanya berstatus terbatas di satu toko, dan air mawar belum punya penawaran.
 
-Semua di folder `data_science/`, branch lokal `ds/kemal-data-audit` (tautan GitHub menyusul setelah PR disetujui):
+## M6. Penjaminan kualitas data
+- KPI divalidasi dengan hitungan tangan, termasuk kasus tepi: dataset kosong, harga kosong, pembelian sebagian, satuan campur, transaksi ganda, dan denominator nol.
+- Saya memperbaiki denominator ketersediaan supplier supaya status yang tidak diketahui tidak ikut dihitung.
+- Harga lama yang dipakai sebagai cadangan kini diberi label "harga lama", lengkap dengan tanggal dan umurnya.
+- 304 kasus uji Gen AI direkonsiliasi tanpa ada yang dibuang:
+  - 272 cocok dan 1 tidak cocok (TC009);
+  - 7 cocok dan 1 tidak bisa diverifikasi (TC027);
+  - 23 konsisten.
 
-- `reports/main_quest_bukti.md`
-- `reports/hasil_tes_phase2.txt`
-- `reports/qa_report.md`
-- `reports/rekonsiliasi_baris.csv`
-- `reports/validasi_independen_outlier.csv`
-- `reports/audit_kebocoran_fr09.csv`
-- `contracts/`
-- `notebooks/01_audit_cleaning_eda.ipynb`
+## M7. Validasi & reprodusibilitas
+- **Tes:** 71 tes otomatis lulus (24 tes Phase 1, 44 tes Phase 2, 3 tes Phase 3).
+- **Determinisme:** pipeline dijalankan ulang dari checkout bersih dan hasilnya identik.
+- **Outlier:** detektor diuji ulang secara independen di data baru. Anomali ≥2,5x tertangkap 100% dengan alarm palsu 0,02%. Kenaikan halus 1,5x tidak tertangkap, dan ini saya laporkan sebagai batas detektor. Hasil 104/104 sebelumnya ternyata in-sample.
+- **Kebocoran data FR-09:** split berbasis waktu, fitur hanya dari minggu sebelumnya, dan minggu yang tidak lengkap dikeluarkan. Kebocoran kecil dari Phase 1 (3 dari 2.809 nilai) sudah diperbaiki.
+- **Versi:** library dikunci di `requirements-lock.txt`.
 
-## Kendala
+## M8. Kesiapan kolaborasi (siap diserahkan, **belum** diserahkan)
+- **Kontrak data** v0.2.0 berstatus **PROPOSED**, belum disepakati tim.
+- **Paket handoff** sudah siap untuk tiga pihak:
+  - Full-stack: field database yang dibutuhkan, contoh JSON, KPI, dan kriteria penerimaan.
+  - Fariz: dataset FR-09, allowlist fitur dengan pengaman, split, dan baseline.
+  - Oktavian: katalog, resep, usulan pemetaan 7→4 intent, serta TC009/TC027.
+- Status: READY FOR HANDOFF, belum HANDOFF COMPLETED.
 
-- Data primer Sultaf belum diterima (catatan belanja, toko langganan, konversi kemasan), sehingga semua angka masih sintetis/simulasi.
-- Kontrak data belum disepakati tim. Tiga branch memakai skema dan tipe ID berbeda: integer di app, UUID di AE.
+## M9. Kendala
+- Data primer Sultaf belum diterima, jadi semua angka masih sintetis/simulasi.
+- Tim belum menyepakati basis skema dan tipe ID. App memakai integer, Gen AI memakai UUID, dan app live di Vercel masih frontend saja.
 - Scope model berbeda antardokumen: di Checklist ia Side Quest, di SRS ia Must, dan Use Case menaruh forecasting di luar scope.
 
-## Rencana berikutnya (menunggu review supervisor)
+## M10. Rencana berikutnya
+1. Membahas kontrak PROPOSED dengan Full-stack dan pemetaan intent dengan Oktavian.
+2. Menyepakati pembagian eksperimen FR-09 dengan Fariz.
+3. Meminta data minimum ke Sultaf, dimulai dari konversi kemasan telur/roti pita dan catatan belanja 4–8 minggu.
 
-1. Membahas kontrak data PROPOSED dengan Full-stack dan Gen AI.
-2. Menyerahkan dataset FR-09 dan spesifikasinya ke Fariz.
-3. Meminta data minimum ke Sultaf dan mengimpornya bila tersedia.
+## M11. Bukti
+Branch `ds/kemal-data-audit`, folder `data_science/`. Tautan GitHub: **[isi setelah branch di-push]**
+
+- Ringkasan dan status: `PROJECT_STATE.md`, `reports/main_quest_bukti.md`
+- Hasil tes dan QA: `reports/hasil_tes_phase2.txt`, `reports/qa_report.md`
+- Rekonsiliasi: `reports/rekonsiliasi_baris.csv`, `reports/rekonsiliasi_kasus_uji.csv`
+- Validasi dan kebocoran: `reports/validasi_independen_outlier.csv`, `reports/audit_kebocoran_fr09.csv`
+- Analisis: `notebooks/01_audit_cleaning_eda.ipynb`
+- Kontrak dan handoff: `contracts/`, `handoff/`
+
+---
+
+## Versi ringkas untuk logbook (± 120 kata)
+
+Minggu ini saya menyelesaikan audit dan pipeline cleaning data pengadaan Sultaf, dari file mentah sintetis hingga tabel bersih. Setiap baris mentah punya jejak dan jumlahnya cocok (24.541 baris). Saya membuat histori belanja simulasi dan menjawab 3 pertanyaan bisnis di notebook EDA. Saya memvalidasi KPI dengan hitungan tangan dan menguji ulang detektor outlier secara independen. Saya juga mengaudit kebocoran data pada dataset FR-09. Hasilnya 71 tes otomatis lulus, dan pipeline bisa dijalankan ulang dengan hasil identik. Untuk kolaborasi, saya menyiapkan usulan kontrak data (status PROPOSED) dan paket handoff untuk Full-stack, Fariz, dan Oktavian. Paket ini belum dibahas dengan tim. Kendala utama: data primer Sultaf belum ada, dan tim belum menyepakati skema database serta tipe ID. Bukti: branch `ds/kemal-data-audit`, folder `data_science/`.

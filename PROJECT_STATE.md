@@ -5,9 +5,9 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 | | |
 |---|---|
 | Diperbarui | 2026-12-04 |
-| Fase sekarang | **Phase 2 (Validation & Hardening) selesai, MENUNGGU review supervisor.** Phase 3 belum boleh dimulai. |
-| Branch | `ds/kemal-data-audit` (lokal; **belum di-push**) |
-| Commit | baseline Phase 1 = `abc51dd`; commit Phase 2 = commit yang memuat file ini (`git log -1 -- data_science/PROJECT_STATE.md`) |
+| Fase sekarang | **Phase 3 (Team Handoff & Checkpoint Readiness): persiapan selesai.** Phase 2 APPROVED. Phase 4 butuh persetujuan supervisor. |
+| Branch | `ds/kemal-data-audit`. Push **ditahan**: email commit belum terverifikasi cocok dengan akun GitHub (lihat bagian Phase 3) |
+| Commit | Phase 1 `abc51dd`, Phase 2 `5fc9ba9`, Phase 3 = commit terbaru yang memuat file ini (`git log -1 -- data_science/PROJECT_STATE.md`) |
 | PIC | Muhammad Kemal Sabda Majid (DS) |
 
 ## Keputusan yang berlaku
@@ -18,8 +18,11 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 | Harga valid sebelumnya sebagai fallback historis bila harga terbaru outlier/kosong, **bukan** harga terkini terverifikasi | DISETUJUI | `penawaran_terkini`: `status_harga`, `is_fallback_historis`, `tanggal_harga`, `umur_harga_hari`, `catatan_harga`; ketersediaan hanya dari observasi terakhir |
 | Dataset sintetis untuk development/testing/demo | DISETUJUI | Semua output berlabel `jenis_data`, `is_simulasi`, `label_data` |
 | Commit ke branch lokal | DISETUJUI | - |
+| Kontrak boleh dibagikan sebagai PROPOSED | DISETUJUI (Phase 3) | `handoff/` |
+| TC027 asli dipertahankan; usulan TC027-R1 = minta klarifikasi satuan | DISETUJUI (Phase 3) | `data/evaluation/kasus_uji_usulan_revisi.csv` |
+| Push branch DS setelah safety check + identitas terverifikasi | DISETUJUI bersyarat | ditahan sampai identitas dikonfirmasi |
 | Menebak konversi telur kg→butir atau roti pita pak→lembar | **DITOLAK** | `config/konversi_khusus.csv` kosong; hanya baris `DISETUJUI` + `sumber` yang dipakai; TC027 = TIDAK_BISA_DIVERIFIKASI |
-| Push, merge, deploy, ubah DB produksi, implementasi frontend | **HOLD** | Tidak dilakukan |
+| Merge, force push, deploy, ubah DB produksi, implementasi frontend, ambil alih kerja Fariz/Full-stack | **HOLD / DILARANG** | Tidak dilakukan |
 
 ## Arsitektur
 
@@ -60,7 +63,32 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 6. **Kontrak integrasi** PROPOSED: ditambah contoh JSON dan pemetaan ke API-test, coba-gurat, dan AE.
 7. **Dokumen diperbarui:** README, `reports/main_quest_bukti.md`, `reports/draf_laporan_kemajuan_individu.md`, `reports/handoff.md`, `reports/sumber_dan_scope.md`.
 
+## Selesai di Phase 3 (2026-12-04)
+
+1. **Audit pra-push.**
+   - Remote `Morxidia/asah_kece` adalah repo private milik Morxidia, dan `keymalz` punya hak push.
+   - Rentang push berisi 85+ file, semuanya di `data_science/`.
+   - Tidak ada `.env`, kredensial, token, nomor telepon, atau email di riwayat yang akan di-push. File terbesar 5,9 MB; pack sekitar 194 KiB.
+   - Workbook berlabel sintetis di sheet README.
+2. **Label data diperbaiki.**
+   - Header komentar "DATA SINTETIS/DEMO" ditambahkan ke `config/enrichment_*.csv`.
+   - Kolom `label_data` ditambahkan ke 6 CSV integrasi dan baseline.
+   - Nama orang sungguhan di fixture uji impor diganti menjadi "Toko Arab Langganan (contoh)".
+3. **Identitas Git.**
+   - Akun yang login di `gh` adalah `keymalz` (id 203032421, dibuat 2025).
+   - Commit memakai `keymalz@users.noreply.github.com`. Untuk akun yang dibuat setelah 2017, format noreply-nya `203032421+keymalz@users.noreply.github.com`.
+   - **Push ditahan sampai user mengonfirmasi.**
+4. **Pengaman fitur FR-09:** `src/sultaf_ds/fr09_loader.py`, dengan 2 tes.
+5. **TC027-R1 (PROPOSED)**, dengan 1 tes yang juga memastikan TC027 asli tidak berubah.
+6. **Paket handoff** di `handoff/` (Full-stack, Fariz, Oktavian), draf pesan tim, dan draf deskripsi PR. Statusnya **READY FOR HANDOFF**, belum COMPLETED.
+7. **Deployment live** dicek read-only. Isinya build Vite "tampilan-gurat" yang memakai localStorage tanpa panggilan `/api`, jadi belum terhubung ke backend. Branch basis integrasi = keputusan tim.
+8. **Dokumen baru dan yang diperbarui:** `KEMAL_DS_BRIEFING.md`, draf laporan kemajuan modular, dan update `reports/main_quest_bukti.md`.
+
 ## Hasil tes terakhir (2026-12-04)
+
+- Phase 3: `unittest discover` → **Ran 71 tests, OK** (`reports/hasil_tes_phase3.txt`). Notebook dijalankan ulang dengan 0 error.
+
+### Phase 2
 
 - `python -m unittest discover -s tests -v` → **Ran 68 tests, OK**. Rinciannya: parsers 15, pipeline 21, kpi_edge 17, validation 14, client_import 1. Log ada di `reports/hasil_tes_phase2.txt`.
 - `python run_pipeline.py` → exit 0.
@@ -95,8 +123,9 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 
 ## Langkah berikutnya yang disarankan
 
-1. Supervisor mereview Phase 2.
-2. Kirim kontrak PROPOSED ke Full-stack & Oktavian untuk dibahas.
-3. Kirim laporan kemajuan individu sebelum 6 Des 23.59 WIB.
+1. User mengonfirmasi identitas commit. Setelah itu author di-rewrite bila perlu (commit belum pernah di-push), lalu push hanya `ds/kemal-data-audit`.
+2. User mengirim draf pesan tim secara manual.
+3. User mereview dan mengirim laporan kemajuan sebelum 6 Des 23.59 WIB.
+4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.
 
-Jangan memulai Phase 3 sebelum disetujui.
+Jangan memulai Phase 4 sebelum disetujui supervisor.

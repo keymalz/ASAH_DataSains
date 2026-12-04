@@ -1,6 +1,6 @@
 # Kamus Data DS Sultaf
 
-Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-04T17:18:44+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
+Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-04T17:34:16+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
 
 **Semua tabel berisi data SINTETIS/SIMULASI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web.
 

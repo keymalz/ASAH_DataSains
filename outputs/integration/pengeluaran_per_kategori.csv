@@ -1,17 +1,17 @@
-kategori,total_pengeluaran_tercatat_idr,item_terbeli,item_terbeli_dengan_harga,cakupan_harga_pct,porsi_dari_total_tercatat_pct
-daging,179142532.0,199,178,89.4,48.5
-bahan_pokok_impor,50658741.0,148,138,93.2,13.7
-rempah_impor,44581537.0,496,460,92.7,12.1
-unggas,23590452.0,138,80,58.0,6.4
-sayur,19018129.0,879,827,94.1,5.1
-minyak_lemak,12928047.0,365,338,92.6,3.5
-susu_olahan,8359165.0,141,135,95.7,2.3
-kacang_biji,7856591.0,132,124,93.9,2.1
-rempah,5217292.0,936,875,93.5,1.4
-sayur_daun,4250655.0,165,148,89.7,1.2
-buah_kering,4151461.0,122,109,89.3,1.1
-bahan_pokok,3804028.0,272,248,91.2,1.0
-olahan_impor,3035338.0,33,33,100.0,0.8
-minuman,1515922.0,36,33,91.7,0.4
-buah,1287499.0,77,69,89.6,0.3
-roti,,41,0,0.0,
+kategori,total_pengeluaran_tercatat_idr,item_terbeli,item_terbeli_dengan_harga,cakupan_harga_pct,porsi_dari_total_tercatat_pct,label_data
+daging,179142532.0,199,178,89.4,48.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+bahan_pokok_impor,50658741.0,148,138,93.2,13.7,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+rempah_impor,44581537.0,496,460,92.7,12.1,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+unggas,23590452.0,138,80,58.0,6.4,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+sayur,19018129.0,879,827,94.1,5.1,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+minyak_lemak,12928047.0,365,338,92.6,3.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+susu_olahan,8359165.0,141,135,95.7,2.3,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+kacang_biji,7856591.0,132,124,93.9,2.1,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+rempah,5217292.0,936,875,93.5,1.4,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+sayur_daun,4250655.0,165,148,89.7,1.2,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+buah_kering,4151461.0,122,109,89.3,1.1,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+bahan_pokok,3804028.0,272,248,91.2,1.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+olahan_impor,3035338.0,33,33,100.0,0.8,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+minuman,1515922.0,36,33,91.7,0.4,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+buah,1287499.0,77,69,89.6,0.3,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+roti,,41,0,0.0,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant

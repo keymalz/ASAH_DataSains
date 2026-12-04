@@ -1,9 +1,9 @@
-satuan_baku,baseline,n_baris_test,MAE,RMSE,rata2_target
-butir,naif_minggu_lalu,11,14.8,20.2,18.5
-butir,rata2_4_minggu,11,17.3,20.4,18.5
-g,naif_minggu_lalu,517,1352.8,3328.6,2023.3
-g,rata2_4_minggu,517,1092.7,2775.5,2023.3
-lembar,naif_minggu_lalu,11,24.1,30.9,24.5
-lembar,rata2_4_minggu,11,17.5,23.4,24.5
-ml,naif_minggu_lalu,44,2237.0,3220.6,2190.5
-ml,rata2_4_minggu,44,1802.2,2447.5,2190.5
+satuan_baku,baseline,n_baris_test,MAE,RMSE,rata2_target,label_data
+butir,naif_minggu_lalu,11,14.8,20.2,18.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+butir,rata2_4_minggu,11,17.3,20.4,18.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,naif_minggu_lalu,517,1352.8,3328.6,2023.3,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,rata2_4_minggu,517,1092.7,2775.5,2023.3,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,naif_minggu_lalu,11,24.1,30.9,24.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,rata2_4_minggu,11,17.5,23.4,24.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,naif_minggu_lalu,44,2237.0,3220.6,2190.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,rata2_4_minggu,44,1802.2,2447.5,2190.5,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant

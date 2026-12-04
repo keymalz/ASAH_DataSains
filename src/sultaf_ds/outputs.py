@@ -94,8 +94,8 @@ def build_integration_outputs(items, riwayat, komposisi, katalog, toko, out_dir:
                                      "pct_tidak_terpenuhi_penuh", "pct_terbeli_sebagian", "pct_gagal",
                                      "pengeluaran_per_kelompok"]}, generated_at)
     write_json(out_dir / "ringkasan_pengeluaran.json", spend)
-    per_kat.to_csv(out_dir / "pengeluaran_per_kategori.csv", index=False)
-    per_toko.to_csv(out_dir / "pengeluaran_per_toko.csv", index=False)
+    per_kat.assign(label_data=LABEL_SIMULASI).to_csv(out_dir / "pengeluaran_per_kategori.csv", index=False)
+    per_toko.assign(label_data=LABEL_SIMULASI).to_csv(out_dir / "pengeluaran_per_toko.csv", index=False)
 
     # 2) item belum terpenuhi (daftar item terakhir + ringkasan per bahan)
     open_items = items[items["status"].isin(["TERBELI_SEBAGIAN", "GAGAL", "PENDING"])].copy()
@@ -111,8 +111,8 @@ def build_integration_outputs(items, riwayat, komposisi, katalog, toko, out_dir:
     }, {k: kpi.DEFINISI[k] for k in ["item_selesai", "pct_tidak_terpenuhi_penuh", "pct_gagal", "pct_kuantitas_terpenuhi"]}
        | {"kekurangan": "kuantitas_diminta - kuantitas_dibeli (kosong untuk PENDING)"}, generated_at)
     write_json(out_dir / "item_belum_terpenuhi.json", unmet)
-    recent[cols + ["kekurangan"]].to_csv(out_dir / "item_belum_terpenuhi_14_hari.csv", index=False)
-    ful.to_csv(out_dir / "pemenuhan_per_bahan.csv", index=False)
+    recent[cols + ["kekurangan"]].assign(label_data=LABEL_SIMULASI).to_csv(out_dir / "item_belum_terpenuhi_14_hari.csv", index=False)
+    ful.assign(label_data=LABEL_SIMULASI).to_csv(out_dir / "pemenuhan_per_bahan.csv", index=False)
 
     # 3) bahan prioritas
     prio = kpi.bahan_prioritas(items, riwayat, komposisi, katalog)
@@ -125,7 +125,7 @@ def build_integration_outputs(items, riwayat, komposisi, katalog, toko, out_dir:
         "catatan": "Aturan transparan, BUKAN model prediksi. Ambang bisa diubah setelah ada data Sultaf.",
     }, generated_at, extra_sources=[src_offer])
     write_json(out_dir / "bahan_prioritas.json", pr)
-    prio.to_csv(out_dir / "bahan_prioritas.csv", index=False)
+    prio.assign(label_data=LABEL_SIMULASI).to_csv(out_dir / "bahan_prioritas.csv", index=False)
     return {"ringkasan": ring, "n_prioritas": int(len(prio)), "n_belum_terpenuhi_14_hari": int(len(recent))}
 
 

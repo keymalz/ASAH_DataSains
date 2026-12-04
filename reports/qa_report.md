@@ -1,6 +1,6 @@
 # Laporan QA Cleaning Data Sultaf
 
-Dibuat otomatis: 2026-12-04T17:18:44+07:00. Input: `dataset_sintetis_sultaf_jogja_MENTAH.xlsx` (sha256 `d4b564a006eddb3d...`).
+Dibuat otomatis: 2026-12-04T17:34:16+07:00. Input: `dataset_sintetis_sultaf_jogja_MENTAH.xlsx` (sha256 `d4b564a006eddb3d...`).
 Workbook mentah hanya dibaca, tidak diubah. **Seluruh data sintetis; histori belanja = simulasi.**
 
 ## 1. Rekonsiliasi baris mentah -> tabel bersih

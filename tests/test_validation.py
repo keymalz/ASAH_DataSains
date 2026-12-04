@@ -164,5 +164,42 @@ class TestKebocoranFR09(unittest.TestCase):
             self.assertNotIn(c, outputs.FR09_FITUR)
 
 
+class TestLoaderFR09(unittest.TestCase):
+    """Phase 3: kolom bukan-fitur tidak bisa ikut training tanpa sengaja."""
+    PATH = ROOT / "outputs/fr09/fr09_kuantitas_mingguan.csv"
+
+    def test_kolom_terlarang_ditolak(self):
+        from sultaf_ds import fr09_loader as L
+        for bad in ["info_n_item_minggu_target", outputs.FR09_TARGET, "minggu_lengkap", "split", "sumber_data"]:
+            with self.subTest(kolom=bad):
+                with self.assertRaises(ValueError):
+                    L.cek_fitur([*L.FITUR_DIIZINKAN, bad])
+
+    @unittest.skipUnless((ROOT / "outputs/fr09/fr09_kuantitas_mingguan.csv").exists(), "jalankan run_pipeline.py dulu")
+    def test_muat_split_hanya_allowlist_dan_tanpa_minggu_tidak_lengkap(self):
+        from sultaf_ds import fr09_loader as L
+        X, y, info = L.muat_split(self.PATH, "train")
+        Xt, yt, it = L.muat_split(self.PATH, "test")
+        self.assertEqual(list(X.columns), list(L.FITUR_DIIZINKAN))
+        self.assertNotIn("info_n_item_minggu_target", X.columns)
+        self.assertLess(info["minggu"].max(), it["minggu"].min())
+        self.assertEqual(len(X) + len(Xt), 2173 + 583)
+        with self.assertRaises(ValueError):
+            L.muat_split(self.PATH, "dikecualikan_minggu_tidak_lengkap")
+
+
+class TestKasusUjiUsulanTC027(unittest.TestCase):
+    def test_asli_tetap_dan_usulan_minta_klarifikasi(self):
+        asli = pd.read_csv(ROOT / "data/processed/kasus_uji_draft.csv")
+        tc = asli[asli.case_id == "TC027"].iloc[0]
+        self.assertEqual((tc.expected_jumlah, tc.expected_satuan, tc.expected_status), (32, "butir", "OK"))  # tidak diubah diam-diam
+        rev = pd.read_csv(ROOT / "data/evaluation/kasus_uji_usulan_revisi.csv")
+        r = rev[rev.case_id == "TC027-R1"].iloc[0]
+        self.assertEqual(r.expected_status, "PERLU_KLARIFIKASI_SATUAN")
+        self.assertEqual(r.expected_outcome_ae, "needs_clarification")
+        self.assertTrue(pd.isna(r.expected_jumlah))   # tidak ada jumlah butir tebakan
+        self.assertEqual(r.status_usulan, "PROPOSED")
+
+
 if __name__ == "__main__":
     unittest.main()

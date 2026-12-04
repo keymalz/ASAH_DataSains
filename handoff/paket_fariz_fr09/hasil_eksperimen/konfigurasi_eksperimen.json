@@ -1,0 +1,30 @@
+{
+  "data_label": "SIMULASI/DEMO - bukan data operasional Sultaf",
+  "sklearn_version": "1.8.0",
+  "validation": {
+    "method": "8 minggu terakhir dari train, chronological holdout",
+    "week_start": "2026-07-20",
+    "week_end": "2026-09-07",
+    "n_validation_after_history_filter": 424
+  },
+  "training": {
+    "n_train_rows_original": 2173,
+    "n_train_rows_used": 1961,
+    "n_test_rows_original": 583,
+    "n_test_rows_used": 583,
+    "dropped_train_rows_due_to_missing_history": 212,
+    "dropped_test_rows_due_to_missing_history": 0,
+    "missing_price_policy": "median imputation fitted on train only, with missingness indicator",
+    "missing_lag_policy": "drop rows where lag_1, lag_2, or rata2_4_minggu_sebelumnya is missing",
+    "categorical_encoding": "OneHotEncoder(handle_unknown='ignore'), fitted on train only",
+    "postprocessing": "negative predictions clipped to zero"
+  },
+  "decision_tree_best_params": {
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "min_samples_split": 2,
+    "random_state": 42
+  },
+  "selection_metric": "median MAE relatif per bahan = median across items of item MAE / item mean target on validation",
+  "test_policy": "test split used only once for final evaluation after model selection"
+}

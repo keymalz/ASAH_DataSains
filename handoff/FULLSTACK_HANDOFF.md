@@ -1,5 +1,7 @@
 # Handoff DS → Full-stack (Akyaz, Zaidaan, Gurat)
 
+> **Paket siap kirim:** `handoff/paket_fullstack/` (zip: `python scripts/build_paket_tim.py`). Panduan lengkap ada di `paket_fullstack/README.md`.
+
 **Status: READY FOR HANDOFF. Handoff belum dinyatakan selesai.**
 - Paket ini belum dibahas dengan Full-stack, belum dipakai, dan belum diuji di app. Status baru berubah menjadi HANDOFF COMPLETED setelah ada konfirmasi tertulis dari Full-stack.
 - Kontrak data: `contracts/KONTRAK_DATA_ANALITIK.md` **v0.2.0 PROPOSED**. Dokumen ini adalah usulan, bukan kesepakatan.

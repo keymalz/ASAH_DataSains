@@ -1,0 +1,197 @@
+{
+  "paket": "paket_fullstack",
+  "versi": "0.1.0",
+  "label_data": "DATA SINTETIS/SIMULASI untuk development/demo, bukan data Sultaf",
+  "sumber": "data_science/ run_pipeline.py (branch ds/kemal-data-audit)",
+  "ringkasan": {
+    "bahan": 61,
+    "toko": 16,
+    "pasangan_barang_toko": 436,
+    "penawaran_terkini": 436,
+    "riwayat_penawaran": 23108,
+    "item_simulasi": 4405,
+    "permintaan_simulasi": 181,
+    "status_item": {
+      "TERBELI_PENUH": 3850,
+      "TERBELI_SEBAGIAN": 330,
+      "GAGAL": 207,
+      "PENDING": 18
+    }
+  },
+  "files": [
+    {
+      "file": "01_master/katalog_bahan.csv",
+      "bytes": 9503,
+      "baris_data": 61,
+      "sha256": "85e9ba46c8fd43da90f83017e870d3ea36f4ed5f3df58d57cccce99121e677e8"
+    },
+    {
+      "file": "01_master/komposisi_resep.csv",
+      "bytes": 19901,
+      "baris_data": 211,
+      "sha256": "9949f04eadae86df1917a5dbe8702560b5b15977e981bca1a0346f742e027179"
+    },
+    {
+      "file": "01_master/resep_standar.csv",
+      "bytes": 1970,
+      "baris_data": 20,
+      "sha256": "8fb6920998557b2c17faeb54682079c28196280ac33fd36d3d654c35ff088bbd"
+    },
+    {
+      "file": "01_master/toko.csv",
+      "bytes": 5157,
+      "baris_data": 16,
+      "sha256": "59941d971c06ff461a6a53068c1f40492556be93f01b63e801d7ec4b3ce78891"
+    },
+    {
+      "file": "02_usulan_seed_api_test/barang.csv",
+      "bytes": 6378,
+      "baris_data": 61,
+      "sha256": "a8bc0526ef9ac23d82029e71946d58cdcf419f1df4a7e93ac0d5e42c326769bc"
+    },
+    {
+      "file": "02_usulan_seed_api_test/barang_dan_toko.csv",
+      "bytes": 37099,
+      "baris_data": 436,
+      "sha256": "5be1ee933bf28fa721a48043878448bb1516a0a165fdd37ef2b37685c9187ad3"
+    },
+    {
+      "file": "02_usulan_seed_api_test/toko.csv",
+      "bytes": 1879,
+      "baris_data": 16,
+      "sha256": "c56471c29b3d1a7d2a10809e35a0b666f4954e73ff959939356156359dd78a00"
+    },
+    {
+      "file": "03_harga/penawaran_terkini.csv",
+      "bytes": 88069,
+      "baris_data": 436,
+      "sha256": "84b9d8fd52be3f51eca1705298e28dde8811ee522745ecbc718e85a4798dc5dc"
+    },
+    {
+      "file": "03_harga/riwayat_penawaran.csv",
+      "bytes": 7455803,
+      "baris_data": 23108,
+      "sha256": "d877e13b82cc01a854a6fb9c911ef3713138d01c4a9f41ac564fbfd40887b5a4"
+    },
+    {
+      "file": "04_transaksi_simulasi/asumsi_simulasi.json",
+      "bytes": 1401,
+      "baris_data": null,
+      "sha256": "d0b64ae886a2bdde3aa975d15d4a7670f216a5eabb266039b5c87f39d214bc23"
+    },
+    {
+      "file": "04_transaksi_simulasi/histori_belanja_simulasi.csv",
+      "bytes": 1427254,
+      "baris_data": 4405,
+      "sha256": "b83fec80a0ac9059b3d3568c270d2d1915ca562e9feb10051968528526846f74"
+    },
+    {
+      "file": "05_output_dashboard/bahan_prioritas.json",
+      "bytes": 10710,
+      "baris_data": null,
+      "sha256": "601c3c6bb53972b6fd314f270416a5c8edb9588cb1748f6c573d2b5dd90429f4"
+    },
+    {
+      "file": "05_output_dashboard/contoh_kpi_uji_manual.json",
+      "bytes": 1906,
+      "baris_data": null,
+      "sha256": "19b9cf40df417508410662056805a2d7666f4b8db241a06be4acd43aa6bcf60b"
+    },
+    {
+      "file": "05_output_dashboard/csv/bahan_prioritas.csv",
+      "bytes": 3164,
+      "baris_data": 11,
+      "sha256": "cb7a07bbe3de45bfaa1380c6ed87a41b319f6c348c3963d09bd0fb6038022f94"
+    },
+    {
+      "file": "05_output_dashboard/csv/item_belum_terpenuhi_14_hari.csv",
+      "bytes": 9064,
+      "baris_data": 45,
+      "sha256": "4d28b1c7c013ba140d8cfdf5a633a996c63f86cc1bfed51f16a4b0fa5f59a280"
+    },
+    {
+      "file": "05_output_dashboard/csv/pemenuhan_per_bahan.csv",
+      "bytes": 7334,
+      "baris_data": 53,
+      "sha256": "ea192063735c852f3944ba6c81ee1744cdcde54ed2b95cae8684e6239db92c36"
+    },
+    {
+      "file": "05_output_dashboard/csv/pengeluaran_per_kategori.csv",
+      "bytes": 1935,
+      "baris_data": 16,
+      "sha256": "62b7eb16a5a5fab07deb8c8457cafd1dacbba34735b0aa15568ddc3ecb0dea9e"
+    },
+    {
+      "file": "05_output_dashboard/csv/pengeluaran_per_toko.csv",
+      "bytes": 2087,
+      "baris_data": 16,
+      "sha256": "b3f546d4a8e73036ab188f83c8ba67a35909e87e702f22ccddf9a0ec5c8a7f7a"
+    },
+    {
+      "file": "05_output_dashboard/item_belum_terpenuhi.json",
+      "bytes": 44995,
+      "baris_data": null,
+      "sha256": "fba41c113549a83b50d9fbe4cac45ceab14c295935b9c6be8bc0ce7d7b285042"
+    },
+    {
+      "file": "05_output_dashboard/penawaran_terkini.json",
+      "bytes": 261011,
+      "baris_data": null,
+      "sha256": "2a751ce9b0d31072716bcfa6b36758ec1fb2dc115069555292803c2aebf4cb5d"
+    },
+    {
+      "file": "05_output_dashboard/ringkasan_pengeluaran.json",
+      "bytes": 14082,
+      "baris_data": null,
+      "sha256": "6a90833cd204d5c1dd61f4a5e6899b1b6d618e449c7edc411fc9afe059177252"
+    },
+    {
+      "file": "06_kontrak/contoh/input_item_belanja.json",
+      "bytes": 3844,
+      "baris_data": null,
+      "sha256": "23765d9702e1d088b4b558e148adb58bff4697c61b06866cc362e1738ac312e8"
+    },
+    {
+      "file": "06_kontrak/contoh/output_item_belum_terpenuhi.json",
+      "bytes": 3062,
+      "baris_data": null,
+      "sha256": "196f0f469dca2cbf237ddf8e8b59048657d25218cf3c0168e3ae96ef6f757b6c"
+    },
+    {
+      "file": "06_kontrak/contoh/output_penawaran_terkini.json",
+      "bytes": 3538,
+      "baris_data": null,
+      "sha256": "8cd7222bf51a905bf9ffb0919d52505a7d504f514563aec4474521f9ae14ff7a"
+    },
+    {
+      "file": "06_kontrak/contoh/output_ringkasan_pengeluaran.json",
+      "bytes": 3436,
+      "baris_data": null,
+      "sha256": "99033051123e96f9be5ec14abe1e1705c2a4e1e77bf7720d9fb145d10549ea6d"
+    },
+    {
+      "file": "06_kontrak/data_dictionary.md",
+      "bytes": 21075,
+      "baris_data": null,
+      "sha256": "6782e669d118c096203827cfc73e3eb789c50292398b8f6ef64367e2f84cf127"
+    },
+    {
+      "file": "06_kontrak/FULLSTACK_HANDOFF.md",
+      "bytes": 10391,
+      "baris_data": null,
+      "sha256": "da8da3f3669ff38b0d5ae835e806bb79a06c2c506f5c905dac497ce86c6e5499"
+    },
+    {
+      "file": "06_kontrak/KONTRAK_DATA_ANALITIK.md",
+      "bytes": 14189,
+      "baris_data": null,
+      "sha256": "97bfcb2531da111bb8bed654f15af53a0ab188e0b889205812a437c65cb7a293"
+    },
+    {
+      "file": "README.md",
+      "bytes": 10023,
+      "baris_data": null,
+      "sha256": "512dfb1f1bb91f6f727c82b7b94f220efe93228e9f4cb6d52615b8960f92c116"
+    }
+  ]
+}

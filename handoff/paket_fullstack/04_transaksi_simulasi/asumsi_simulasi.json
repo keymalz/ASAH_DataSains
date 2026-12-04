@@ -1,0 +1,21 @@
+{
+  "seed": 20261204,
+  "sumber_data": "SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sultaf",
+  "asumsi": {
+    "periode": "2025-12-01 s.d. 2026-11-30 (sama dengan periode riwayat penawaran)",
+    "hari_permintaan": "Senin, Rabu, Jumat selalu; Kamis peluang 50%",
+    "menu_per_permintaan": "2-4 menu, porsi 20-50 (Jumat/Sabtu x1,3; Ramadan x1,2; minggu Idul Adha menu kambing x1,3)",
+    "pembulatan_kuantitas": ">=1000 g/ml dibulatkan ke atas kelipatan 100; <1000 kelipatan 10; satuan hitung dibulatkan ke atas",
+    "urgensi": "urgent peluang 15%, 35% bila permintaan Jumat",
+    "pemilihan_toko": "60% toko termurah yang tersedia/terbatas, 40% acak di antara kandidat",
+    "hasil_di_toko_tersedia": "penuh 93%, sebagian 4%, gagal 3%",
+    "hasil_di_toko_terbatas": "penuh 40%, sebagian 45%, gagal 15%",
+    "hasil_tanpa_info_stok": "penuh 70%, sebagian 10%, gagal 20%",
+    "rempah_impor_spesifikasi": "2% gagal karena spesifikasi tidak sesuai",
+    "porsi_terbeli_sebagian": "30%-85% dari kuantitas diminta",
+    "harga_realisasi": "harga penawaran per satuan baku x lognormal(0; 0,03)",
+    "harga_belum_dicatat": "7% item terbeli tanpa harga; harga juga kosong bila konversi satuan tidak sah",
+    "status_pending": "permintaan pada tanggal terakhir periode belum dibelanjakan (PENDING)",
+    "satu_toko_per_item": "ya (skenario demo pertama); multi-toko belum didukung repo"
+  }
+}

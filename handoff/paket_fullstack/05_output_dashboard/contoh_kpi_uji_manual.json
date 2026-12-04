@@ -1,0 +1,45 @@
+{
+  "kontrak": {
+    "nama": "sultaf-analitik-ds",
+    "versi": "0.2.0",
+    "status": "PROPOSED",
+    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+  },
+  "nama_output": "contoh_kpi_uji_manual",
+  "jenis_data": "UJI_MANUAL",
+  "is_simulasi": true,
+  "label_data": "DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant",
+  "periode": {
+    "mulai": "2026-12-01",
+    "selesai": "2026-12-01",
+    "zona_waktu": "Asia/Jakarta (WIB)",
+    "basis": "waktu_permintaan"
+  },
+  "terakhir_diperbarui": "2026-12-04T17:34:16+07:00",
+  "generator": "data_science/run_pipeline.py",
+  "sumber_data": [
+    "UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf)"
+  ],
+  "aturan_null": "null = tidak diketahui / belum tercatat, BUKAN 0. Angka 0 berarti benar-benar nol (mis. kuantitas_dibeli item GAGAL). Frontend wajib menampilkan null sebagai '-' / 'belum tercatat'.",
+  "definisi_metrik": {
+    "total_pengeluaran_tercatat_idr": "Jumlah total_biaya_aktual dari item TERBELI yang harganya tercatat. Item tanpa harga TIDAK dihitung sebagai 0, sehingga angka ini batas bawah.",
+    "cakupan_harga_pct": "item_terbeli_dengan_harga / item_terbeli x 100. Di bawah 100% berarti rekap Rp belum lengkap.",
+    "pct_terpenuhi_penuh": "item TERBELI_PENUH / item_selesai x 100.",
+    "pct_terbeli_sebagian": "item TERBELI_SEBAGIAN / item_selesai x 100.",
+    "pct_gagal": "item GAGAL / item_selesai x 100. pct_terpenuhi_penuh + pct_terbeli_sebagian + pct_gagal = 100 (selisih pembulatan <= 0,1)."
+  },
+  "data": {
+    "total_pengeluaran_tercatat_idr": 350000.0,
+    "item_total": 4,
+    "item_pending": 0,
+    "item_selesai": 4,
+    "item_terbeli": 3,
+    "item_terbeli_dengan_harga": 2,
+    "item_terbeli_tanpa_harga": 1,
+    "cakupan_harga_pct": 66.7,
+    "pct_terpenuhi_penuh": 50.0,
+    "pct_tidak_terpenuhi_penuh": 50.0,
+    "pct_terbeli_sebagian": 25.0,
+    "pct_gagal": 25.0
+  }
+}

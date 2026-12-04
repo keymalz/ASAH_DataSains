@@ -1,0 +1,85 @@
+{
+  "kontrak": {
+    "nama": "sultaf-analitik-ds",
+    "versi": "0.2.0",
+    "status": "PROPOSED",
+    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+  },
+  "nama_output": "penawaran_terkini",
+  "jenis_data": "SINTETIS",
+  "is_simulasi": true,
+  "label_data": "DATA DEMO: nama & alamat toko publik, harga/stok SINTETIS - bukan harga pasar terverifikasi",
+  "periode": {
+    "mulai": "2026-11-30",
+    "selesai": "2026-11-30",
+    "zona_waktu": "Asia/Jakarta (WIB)",
+    "basis": "tanggal_observasi_terakhir"
+  },
+  "terakhir_diperbarui": "2026-12-04T17:18:44+07:00",
+  "generator": "data_science/run_pipeline.py",
+  "sumber_data": [
+    "SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx)"
+  ],
+  "aturan_null": "null = tidak diketahui / belum tercatat, BUKAN 0. Angka 0 berarti benar-benar nol (mis. kuantitas_dibeli item GAGAL). Frontend wajib menampilkan null sebagai '-' / 'belum tercatat'.",
+  "definisi_metrik": {
+    "ketersediaan_observasi_terakhir": "Status stok yang dilaporkan di observasi terakhir; satu-satunya status yang boleh ditampilkan sebagai 'status terakhir'.",
+    "status_harga": "TERBARU_VALID = harga dari observasi terakhir. FALLBACK_HISTORIS_* = harga dari observasi lebih lama (tampilkan tanggal_harga dan label 'harga lama'). TIDAK_ADA_HARGA_VALID = jangan tampilkan angka.",
+    "harga_per_satuan_baku": "Harga penawaran per satuan baku; bukan harga beli aktual."
+  },
+  "data": [
+    {
+      "id_toko": "T01",
+      "nama_toko": "Pasar Beringharjo",
+      "id_bahan": "B001",
+      "nama_bahan": "Beras basmati",
+      "tanggal_observasi_terakhir": "2026-11-30",
+      "ketersediaan_observasi_terakhir": "tersedia",
+      "status_harga": "TERBARU_VALID",
+      "is_fallback_historis": false,
+      "tanggal_harga": "2026-11-30",
+      "umur_harga_hari": 0,
+      "harga_per_satuan": 55000.0,
+      "satuan_harga": "kg",
+      "harga_per_satuan_baku": 55.0,
+      "satuan_baku": "g",
+      "ketersediaan_saat_harga": "tersedia",
+      "catatan_harga": null
+    },
+    {
+      "id_toko": "T01",
+      "nama_toko": "Pasar Beringharjo",
+      "id_bahan": "B005",
+      "nama_bahan": "Ayam broiler",
+      "tanggal_observasi_terakhir": "2026-11-30",
+      "ketersediaan_observasi_terakhir": "tersedia",
+      "status_harga": "FALLBACK_HISTORIS_HARGA_KOSONG",
+      "is_fallback_historis": true,
+      "tanggal_harga": "2026-11-23",
+      "umur_harga_hari": 7,
+      "harga_per_satuan": 33500.0,
+      "satuan_harga": "kg",
+      "harga_per_satuan_baku": 33.5,
+      "satuan_baku": "g",
+      "ketersediaan_saat_harga": "tersedia",
+      "catatan_harga": "Harga dari observasi lebih lama karena harga di observasi terakhir kosong. BUKAN harga terkini terverifikasi; harga lama tidak membuktikan stok tersedia hari ini."
+    },
+    {
+      "id_toko": "T04",
+      "nama_toko": "Pasar Giwangan",
+      "id_bahan": "B009",
+      "nama_bahan": "Cengkeh",
+      "tanggal_observasi_terakhir": "2026-11-30",
+      "ketersediaan_observasi_terakhir": "tersedia",
+      "status_harga": "FALLBACK_HISTORIS_OUTLIER",
+      "is_fallback_historis": true,
+      "tanggal_harga": "2026-11-23",
+      "umur_harga_hari": 7,
+      "harga_per_satuan": 16500.0,
+      "satuan_harga": "100g",
+      "harga_per_satuan_baku": 165.0,
+      "satuan_baku": "g",
+      "ketersediaan_saat_harga": "tersedia",
+      "catatan_harga": "Harga dari observasi lebih lama karena harga di observasi terakhir ditandai outlier. BUKAN harga terkini terverifikasi; harga lama tidak membuktikan stok tersedia hari ini."
+    }
+  ]
+}

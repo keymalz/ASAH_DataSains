@@ -100,7 +100,7 @@
 3. Meminta data minimum ke Sultaf, dimulai dari konversi kemasan telur/roti pita dan catatan belanja 4–8 minggu.
 
 ## M11. Bukti
-Branch `ds/kemal-data-audit`, folder `data_science/`. Tautan GitHub: **[isi setelah branch di-push]**
+Branch `ds/kemal-data-audit`, folder `data_science/`. Tautan GitHub (repo private tim): https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science
 
 - Ringkasan dan status: `PROJECT_STATE.md`, `reports/main_quest_bukti.md`
 - Hasil tes dan QA: `reports/hasil_tes_phase2.txt`, `reports/qa_report.md`
@@ -113,4 +113,4 @@ Branch `ds/kemal-data-audit`, folder `data_science/`. Tautan GitHub: **[isi sete
 
 ## Versi ringkas untuk logbook (± 120 kata)
 
-Minggu ini saya menyelesaikan audit dan pipeline cleaning data pengadaan Sultaf, dari file mentah sintetis hingga tabel bersih. Setiap baris mentah punya jejak dan jumlahnya cocok (24.541 baris). Saya membuat histori belanja simulasi dan menjawab 3 pertanyaan bisnis di notebook EDA. Saya memvalidasi KPI dengan hitungan tangan dan menguji ulang detektor outlier secara independen. Saya juga mengaudit kebocoran data pada dataset FR-09. Hasilnya 71 tes otomatis lulus, dan pipeline bisa dijalankan ulang dengan hasil identik. Untuk kolaborasi, saya menyiapkan usulan kontrak data (status PROPOSED) dan paket handoff untuk Full-stack, Fariz, dan Oktavian. Paket ini belum dibahas dengan tim. Kendala utama: data primer Sultaf belum ada, dan tim belum menyepakati skema database serta tipe ID. Bukti: branch `ds/kemal-data-audit`, folder `data_science/`.
+Minggu ini saya menyelesaikan audit dan pipeline cleaning data pengadaan Sultaf, dari file mentah sintetis hingga tabel bersih. Setiap baris mentah punya jejak dan jumlahnya cocok (24.541 baris). Saya membuat histori belanja simulasi dan menjawab 3 pertanyaan bisnis di notebook EDA. Saya memvalidasi KPI dengan hitungan tangan dan menguji ulang detektor outlier secara independen. Saya juga mengaudit kebocoran data pada dataset FR-09. Hasilnya 71 tes otomatis lulus, dan pipeline bisa dijalankan ulang dengan hasil identik. Untuk kolaborasi, saya menyiapkan usulan kontrak data (status PROPOSED) dan paket handoff untuk Full-stack, Fariz, dan Oktavian. Paket ini belum dibahas dengan tim. Kendala utama: data primer Sultaf belum ada, dan tim belum menyepakati skema database serta tipe ID. Bukti: https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science

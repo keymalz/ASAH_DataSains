@@ -10,7 +10,7 @@
 - `belum terpenuhi`: belum ada bukti.
 - Semua bukti memakai data **sintetis/simulasi**.
 
-**Lokasi bukti.** Relatif ke `data_science/` di branch lokal `ds/kemal-data-audit`. Belum di-push, sehingga tautan GitHub baru bisa dibuat setelah PR.
+**Lokasi bukti.** Relatif ke `data_science/` di branch `ds/kemal-data-audit`: https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science (repo private tim).
 
 **Hasil tes yang dirujuk.** Dijalankan pada 2026-12-04, log ada di `reports/hasil_tes_phase2.txt`:
 

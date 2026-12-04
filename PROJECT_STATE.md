@@ -6,8 +6,8 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 |---|---|
 | Diperbarui | 2026-12-04 |
 | Fase sekarang | **Phase 3 (Team Handoff & Checkpoint Readiness): persiapan selesai.** Phase 2 APPROVED. Phase 4 butuh persetujuan supervisor. |
-| Branch | `ds/kemal-data-audit`. Push **ditahan**: email commit belum terverifikasi cocok dengan akun GitHub (lihat bagian Phase 3) |
-| Commit | Phase 1 `abc51dd`, Phase 2 `5fc9ba9`, Phase 3 = commit terbaru yang memuat file ini (`git log -1 -- data_science/PROJECT_STATE.md`) |
+| Branch | `ds/kemal-data-audit`, **sudah di-push** ke origin dengan upstream (4 Des 2026). https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science. `main` tidak disentuh; belum ada PR |
+| Commit | Setelah author ditulis ulang (sebelum push pertama): Phase 1 `5ff0d80`, Phase 2 `1975617`, Phase 3 `9833965`, lalu commit dokumentasi pasca-push. Hash lama `abc51dd`/`5fc9ba9`/`214ba4d` tidak dipakai lagi; cadangannya ada di branch lokal `backup/pre-author-rewrite-214ba4d` |
 | PIC | Muhammad Kemal Sabda Majid (DS) |
 
 ## Keputusan yang berlaku
@@ -77,7 +77,7 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 3. **Identitas Git.**
    - Akun yang login di `gh` adalah `keymalz` (id 203032421, dibuat 2025).
    - Commit memakai `keymalz@users.noreply.github.com`. Untuk akun yang dibuat setelah 2017, format noreply-nya `203032421+keymalz@users.noreply.github.com`.
-   - **Push ditahan sampai user mengonfirmasi.**
+   - User mengonfirmasi email author. Author ketiga commit ditulis ulang sebelum push pertama (tree identik), dan GitHub menautkan commit ke akun `keymalz`. Push hanya branch DS; HEAD lokal = HEAD remote.
 4. **Pengaman fitur FR-09:** `src/sultaf_ds/fr09_loader.py`, dengan 2 tes.
 5. **TC027-R1 (PROPOSED)**, dengan 1 tes yang juga memastikan TC027 asli tidak berubah.
 6. **Paket handoff** di `handoff/` (Full-stack, Fariz, Oktavian), draf pesan tim, dan draf deskripsi PR. Statusnya **READY FOR HANDOFF**, belum COMPLETED.
@@ -123,7 +123,7 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 
 ## Langkah berikutnya yang disarankan
 
-1. User mengonfirmasi identitas commit. Setelah itu author di-rewrite bila perlu (commit belum pernah di-push), lalu push hanya `ds/kemal-data-audit`.
+1. Bagikan tautan branch ke tim bersama draf pesan. PR baru dibuka setelah branch basis integrasi disepakati.
 2. User mengirim draf pesan tim secara manual.
 3. User mereview dan mengirim laporan kemajuan sebelum 6 Des 23.59 WIB.
 4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.

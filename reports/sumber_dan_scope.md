@@ -1,6 +1,6 @@
 # Sumber yang dipakai, scope DS, dan perbedaan antardokumen
 
-Dicek 4 Des 2026. Tautan library chatgpt.com tidak bisa dibuka dari sesi ini; dipakai salinan lokal di folder Downloads.
+Dicek 4 Des 2026 (diperbarui di Phase 2 pada hari yang sama). Tautan library chatgpt.com tidak bisa dibuka dari sesi ini; dipakai salinan lokal di folder Downloads.
 
 ## Dokumen
 
@@ -17,6 +17,7 @@ Dicek 4 Des 2026. Tautan library chatgpt.com tidak bisa dibuka dari sesi ini; di
 | Copy of [Asah 2026] Project Brief Template.pdf | Dibaca | Cara melaporkan hasil aktual & bukti |
 | Copy of InformationArchitechture(.drawio, (1).drawio) | Dibaca; kedua file identik | **Tidak dipakai**: isinya alur aplikasi volunteer (Opportunities, Organizations, Apply), tidak ada kaitan ke Sultaf |
 | Aplikasi https://sultaf-restaurant.vercel.app/ | Tidak dibuka di sesi ini | Struktur data dibaca dari repo `Morxidia/asah_kece` (branch API-test, coba-gurat, AE_deployment) |
+| Branch tim (dibaca 4 Des, Phase 2, read-only via `git show`) | `API-test` `533faea` (4 Des: `schema.sql` SQLite + `schema.postgres.sql`, tabel baru `barang_digunakan`), `coba-gurat` `81eae2b`, `AE_deployment` `f9e71fc`, `tampilan-gurat` `503d077` (tanpa skema DB) | Pemetaan di `contracts/KONTRAK_DATA_ANALITIK.md` bagian 5 |
 
 ## Perbedaan scope yang perlu diketahui saat mentoring
 
@@ -47,5 +48,6 @@ permintaan pada data simulasi, bukan prediksi stok. Project Plan sendiri menyedi
 ## Yang belum bisa diverifikasi
 
 * Tampilan dan alur aplikasi live (tidak dibuka; observasi read-only bisa dilakukan berikutnya).
-* Apakah tim sudah menyepakati satu skema DB/kontrak API (tiga branch berbeda, `main` masih kosong).
+* Apakah tim sudah menyepakati satu skema DB/kontrak API. Tiga branch masih berbeda dan `main` masih kosong. Usulan DS ada di `contracts/` (status PROPOSED).
+* Isi tabel `barang_digunakan` di app: apakah sudah dipakai rutin. Ini menentukan apakah prediksi stok bisa dinilai ulang.
 * Keabsahan alamat toko di lapangan (README v1: belum dicek satu per satu).

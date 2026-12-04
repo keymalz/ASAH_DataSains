@@ -70,13 +70,32 @@ pd.DataFrame({'baris_mentah': inp}).join(pd.Series(qa['output_baris'], name='bar
      'kasus_uji_draft': 'Kasus Uji Draft Belanja'}))"""),
     code("""pd.DataFrame(qa['review_per_isu'])"""),
     code("""print('Relasi/kunci yang putus:', sum(r['baris_putus'] for r in qa['relasi_dan_kunci']))
-print('Kasus uji Gen AI cocok dengan komposisi bersih:', qa['verifikasi_kasus_uji'])
-pd.read_csv(ROOT / 'reports/perbandingan_v1.csv')[['tabel', 'pemeriksaan', 'dibandingkan', 'sama', 'beda']]"""),
+pd.read_csv(ROOT / 'reports/rekonsiliasi_baris.csv')[['sheet_mentah', 'baris_mentah', 'dipertahankan',
+    'duplikat_identik_digabung', 'duplikat_bertentangan_tidak_dipakai', 'dikeluarkan', 'selisih', 'cocok']]"""),
+    md("""**Rekonsiliasi:** setiap baris mentah punya status (dipertahankan / duplikat digabung / dikeluarkan + alasan)
+di `data/review/lineage_baris_mentah.csv`. Kolom `selisih` harus 0; pipeline berhenti bila tidak."""),
+    code("""print('Rekonsiliasi kasus uji Gen AI (304 baris, tidak ada yang dibuang):')
+pd.DataFrame(qa['rekonsiliasi_kasus_uji'])"""),
+    md("""**Kasus uji:** 273 baris dicek dengan rumus resep (272 cocok; TC009 gagal karena resep roti pita menulis
+`10 pcs` sedangkan satuan baku `lembar`), 8 baris bahan langsung (7 cocok; TC027 "telur 2 kg" -> 32 butir
+**tidak bisa diverifikasi** karena kunci itu menyiratkan 16 butir/kg, konversi yang ditolak supervisor), dan 23 baris
+status non-OK yang semuanya konsisten dengan data bersih."""),
+    code("""pd.read_csv(ROOT / 'reports/perbandingan_v1.csv')[['tabel', 'pemeriksaan', 'dibandingkan', 'sama', 'beda']]"""),
     md("""**Cara membaca:** pipeline dibangun dari file mentah, lalu dibandingkan dengan v1 (referensi cleaning).
 Beda yang tersisa disengaja: (1) harga telur per kg dan roti pita per pak tidak dikonversi ke butir/lembar karena
 butuh berat per butir/isi kemasan, (2) satu komposisi `10 pcs` roti pita tidak dianggap `10 lembar`,
-(3) dua spesifikasi kosong dibiarkan kosong, (4) `penawaran_terkini` memakai baris valid sebelumnya bila baris
-terakhir outlier. Outlier harga terdeteksi 104 dari 104 label anomali v1, tanpa alarm palsu."""),
+(3) dua spesifikasi kosong dibiarkan kosong, (4) `penawaran_terkini` menampilkan observasi terakhir dan, bila harga
+terakhir outlier/kosong, harga valid sebelumnya berlabel `FALLBACK_HISTORIS_*` (bukan harga terkini terverifikasi).
+
+**Validasi vs evaluasi independen.** Outlier v1 tertangkap 104/104 tanpa alarm palsu, tetapi angka ini **in-sample**:
+aturan disesuaikan sambil melihat label v1 (kasus telur). Evaluasi independen memakai anomali yang disuntikkan ke
+deret baru (seed belum pernah dipakai):"""),
+    code("""v = pd.read_csv(ROOT / 'reports/validasi_independen_outlier.csv')
+v[(v.skenario == 'seri_sintetis_baru')][['varian', 'kelompok', 'diharapkan_tertangkap', 'n', 'tertangkap', 'recall_pct']]"""),
+    md("""Anomali besar (x2,5 ke atas, /3 ke bawah, salah ketik nol) tertangkap; anomali halus x1,5 dan x0,5 **tidak**
+tertangkap sama sekali (batas ambang 2,0/0,4). Varian kausal (dipakai untuk fitur model) tidak bisa menilai
+3 minggu pertama setiap deret. Anomali buatan ini juga berasal dari asumsi DS, jadi belum mewakili kesalahan input
+nyata di Sultaf."""),
     md("""### Contoh bukti transformasi (dari file mentah ke bersih)"""),
     code("""ex = riw[['id_toko', 'id_bahan', 'tanggal_sumber', 'tanggal_harga', 'aturan_tanggal', 'harga_sumber',
            'harga_per_satuan', 'satuan_harga', 'harga_per_satuan_baku']]
@@ -155,7 +174,8 @@ Aturan transparan (bukan model):
 * **siapkan supplier cadangan** bila toko berstatus `tersedia` di minggu penawaran terakhir ≤ 2;
 * **cek lebih awal** bila % item simulasi tidak terpenuhi penuh ≥ 20%, atau % observasi penawaran
   8 minggu terakhir yang `habis`/`terbatas` ≥ 25%.
-Denominator observasi = jumlah baris penawaran (toko × minggu) bahan itu dalam 8 minggu terakhir."""),
+Denominator observasi = baris penawaran (toko × minggu) bahan itu dalam 8 minggu terakhir yang status
+ketersediaannya **diketahui** (status kosong tidak dihitung sebagai tersedia maupun habis)."""),
     code("""prio = kpi.bahan_prioritas(sim, riw, kom, kat)
 prio[['id_bahan', 'nama_bahan', 'kategori', 'n_toko_tersedia_minggu_terakhir', 'pct_obs_habis_atau_terbatas',
       'pct_tidak_terpenuhi_penuh', 'siapkan_supplier_cadangan', 'cek_ketersediaan_lebih_awal', 'alasan']]"""),
@@ -168,10 +188,17 @@ dashboard, dan menjadi daftar pertanyaan pertama ke Sultaf: toko mana yang biasa
 
 * **Tidak layak:** memprediksi *kapan stok habis*. Tidak ada data stok, pemakaian harian, atau penerimaan barang.
 * **Bisa dieksperimenkan:** estimasi kuantitas permintaan mingguan per bahan dari histori simulasi
-  (`outputs/fr09/fr09_kuantitas_mingguan.csv`). Fitur hanya dari minggu sebelumnya. Test = 20% minggu terakhir.
+  (`outputs/fr09/fr09_kuantitas_mingguan.csv`, spesifikasi di `fr09_spesifikasi.json`). Fitur hanya dari minggu
+  sebelumnya; test = 20% minggu **lengkap** terakhir. Minggu 30 Nov 2026 hanya berisi 1 hari sehingga
+  ditandai `minggu_lengkap = False` dan tidak ikut train/test.
+* Audit kebocoran: fitur 300 baris sampel dihitung ulang hanya dari data sebelum minggu target dan semuanya sama.
+  Fitur harga Phase 1 memakai flag outlier dua sisi (melihat 3 minggu ke depan). Ini kebocoran kecil yang
+  mengubah 3 dari 2.809 nilai, dan sekarang diganti flag kausal.
+* Kolom `info_n_item_minggu_target` dihitung dari minggu target itu sendiri: **bukan fitur**.
 * Hasil model pada data ini hanya membuktikan pipeline berjalan; model akan mempelajari aturan simulator.
 * MAE/RMSE harus dilaporkan **per satuan** (g, ml, butir, lembar), tidak digabung lintas satuan."""),
-    code("""pd.read_csv(ROOT / 'outputs/fr09/baseline_test.csv')"""),
+    code("""print(json.dumps(qa['fr09']['audit_kebocoran'], indent=1))
+pd.read_csv(ROOT / 'outputs/fr09/baseline_test.csv')"""),
     md("""## 8. Asumsi dan batasan
 
 1. Semua data sintetis; histori belanja = simulasi berseed. Angka tidak boleh disajikan sebagai kondisi Sultaf.
@@ -179,7 +206,8 @@ dashboard, dan menjadi daftar pertanyaan pertama ke Sultaf: toko mana yang biasa
 3. Tanggal berformat angka dibaca hari-bulan-tahun; terbukti konsisten karena 100% tanggal jatuh di hari Senin.
 4. Harga kosong, `-`, `N/a`, atau `0` dianggap tidak diketahui, tidak diisi 0.
 5. Konversi satuan hanya dalam dimensi yang sama (massa/volume/satuan hitung identik). ml↔g, kg↔butir, pak↔lembar tidak ditebak.
-6. Kategori bahan dan atribut toko diambil dari v1 (`config/enrichment_*.csv`) karena tidak ada di file mentah.
+6. Kategori bahan dan atribut toko diambil dari v1 (`config/enrichment_*.csv`, asal-usul di `config/PROVENANCE.json`)
+   karena tidak ada di file mentah. Cleaning tetap berjalan tanpa file itu (`run_pipeline.py --tanpa-enrichment`).
 7. Target 40% hemat waktu dan 0% sold out tidak bisa dibuktikan dari data ini; tetap berstatus target."""),
 ]
 

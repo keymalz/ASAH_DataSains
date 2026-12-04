@@ -1,0 +1,7 @@
+sheet_mentah,tabel_bersih,baris_mentah,dipertahankan,duplikat_identik_digabung,duplikat_bertentangan_tidak_dipakai,dikeluarkan,alasan_dikeluarkan,tidak_terlacak,baris_tabel_bersih,selisih,cocok
+Katalog Bahan,katalog_bahan,64,61,3,0,0,-,0,61,0,True
+Resep Standar,resep_standar,22,20,2,0,0,-,0,20,0,True
+Komposisi Resep,komposisi_resep,217,211,6,0,0,-,0,211,0,True
+Supplier dan Penawaran,riwayat_penawaran,23339,23108,231,0,0,-,0,23108,0,True
+Kalimat Intent Berlabel,intent_berlabel,595,578,17,0,0,-,0,578,0,True
+Kasus Uji Draft Belanja,kasus_uji_draft,304,304,0,0,0,-,0,304,0,True

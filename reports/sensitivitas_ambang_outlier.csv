@@ -1,0 +1,4 @@
+ambang_atas,ambang_bawah,dipakai_pipeline,recall_semua_anomali_pct,recall_anomali_besar_pct,alarm_palsu,precision_pct
+1.5,0.67,False,91.6,100.0,8,98.7
+2.0,0.4,True,73.3,100.0,3,99.4
+3.0,0.33,False,44.3,60.4,2,99.3

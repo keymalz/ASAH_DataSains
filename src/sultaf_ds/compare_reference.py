@@ -95,11 +95,11 @@ def compare(tables: dict[str, pd.DataFrame], v1_path: Path) -> tuple[pd.DataFram
     details["riwayat_harga_baku"] = (both.loc[~same_b].groupby(["id_bahan", "satuan_harga", "satuan_baku"]).size()
                                      .rename("n").reset_index())
 
-    # deteksi outlier vs label v1
+    # deteksi outlier vs label v1 (IN-SAMPLE: aturan disesuaikan sambil melihat label ini; lihat validation.py)
     truth = both["label_anomali"].isin(["outlier_tinggi", "outlier_salah_input_nol"])
     pred = both["flag_outlier_harga"].astype(bool)
     tp, fp, fn = int((truth & pred).sum()), int((~truth & pred).sum()), int((truth & ~pred).sum())
-    add("riwayat_penawaran", "deteksi outlier: label v1 tertangkap (recall)", tp + fn, tp,
+    add("riwayat_penawaran", "deteksi outlier vs label v1 (in-sample, optimistis)", tp + fn, tp,
         f"TP={tp}, FP={fp}, FN={fn}, precision={tp / (tp + fp):.3f}" if tp + fp else "")
     details["outlier_fn_fp"] = both.loc[truth ^ pred, ["id_toko", "id_bahan", "tanggal_harga", "harga_per_satuan",
                                                        "rasio_ke_median_lokal", "flag_outlier_harga", "label_anomali"]]
@@ -109,7 +109,9 @@ def compare(tables: dict[str, pd.DataFrame], v1_path: Path) -> tuple[pd.DataFram
     sa = set(zip(a.id_toko, a.id_bahan)); sb = set(zip(b.id_toko, b.id_bahan))
     add("penawaran_terkini", "pasangan (toko,bahan) sama", len(sa | sb), len(sa & sb),
         f"bersih={len(a)}, v1={len(b)}; hanya di bersih={sorted(sa - sb)}, hanya di v1={sorted(sb - sa)}. "
-        "Beda aturan: v1 membuang pasangan yang baris terakhirnya outlier; pipeline ini memakai baris valid sebelumnya (tanggal tetap ditampilkan)")
+        "Beda aturan (disetujui supervisor): v1 membuang pasangan yang baris terakhirnya outlier; pipeline ini "
+        "tetap menampilkan observasi terakhir dan memakai harga valid sebelumnya dengan status_harga=FALLBACK_HISTORIS_* "
+        "(bukan harga terkini terverifikasi)")
 
     # intent
     a, b = tables["intent_berlabel"], v1["intent_berlabel"]

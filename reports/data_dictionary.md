@@ -1,6 +1,6 @@
 # Kamus Data DS Sultaf
 
-Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-04T16:49:40+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
+Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-04T17:18:44+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
 
 **Semua tabel berisi data SINTETIS/SIMULASI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web.
 
@@ -17,10 +17,11 @@ Grain: 1 baris = 1 bahan baku (ID internal stabil)
 | satuan_baku | Satuan baku untuk kuantitas & harga per satuan (g, ml, butir, lembar) | teks | - | g | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | dimensi_satuan | Jenis satuan: massa, volume, atau jumlah:<unit>. Konversi hanya sah dalam dimensi yang sama | teks | - | massa | 0.0 | tidak boleh kosong |  | dihitung pipeline |
 | kategori | Kelompok bahan (rempah, daging, sayur, ...) | teks | - | bahan_pokok_impor | 0.0 | kosong bila tidak ada di enrichment |  | config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah) |
+| sumber_kategori | Asal nilai kategori (provenance enrichment) | teks | - | dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (a | 0.0 | kosong bila enrichment dimatikan |  | config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah) |
 | sumber_data | Asal entri | teks | - | SINTETIS_v1 (Claude, 2 Des 2026) | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | is_dummy | True = data sintetis/demo | boolean | boolean | True | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | sumber_baris_excel | Nomor baris di sheet mentah (header = baris 1) | integer | - | 2 | 0.0 | - |  | dihitung pipeline |
-| sumber_baris_excel_digabung | Semua baris mentah yang digabung karena duplikat | - | - |  |  | kosong bila tidak ada duplikat |  | dihitung pipeline |
+| sumber_baris_excel_digabung | Semua baris mentah yang digabung karena duplikat | teks | - | 16,17 | 95.1 | kosong bila tidak ada duplikat |  | dihitung pipeline |
 
 ## resep_standar
 
@@ -35,7 +36,7 @@ Grain: 1 baris = 1 menu
 | sumber_data | Asal entri | teks | - | SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx) | 0.0 | - |  | dihitung pipeline |
 | is_dummy | True = sintetis | boolean | boolean | True | 0.0 | - |  | dihitung pipeline |
 | sumber_baris_excel | Nomor baris mentah | integer | - | 2 | 0.0 | - |  | dihitung pipeline |
-| sumber_baris_excel_digabung | Baris mentah yang digabung | - | - |  |  | - |  | dihitung pipeline |
+| sumber_baris_excel_digabung | Baris mentah yang digabung | teks | - | 13,14 | 90.0 | - |  | dihitung pipeline |
 
 ## komposisi_resep
 
@@ -87,10 +88,15 @@ Grain: 1 baris = penawaran 1 toko untuk 1 bahan pada 1 tanggal (mingguan, Senin)
 | harga_per_satuan | Harga PENAWARAN per satuan_harga (bukan pengeluaran) | decimal | Rp per satuan_harga | 53000.0 | 5.0 | kosong/0/'-' = tidak diketahui (tidak diisi 0) |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | satuan_harga | Satuan harga penawaran (kg, 100g, ons, l, pak, ...) | teks | - | kg | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | faktor_ke_satuan_baku | 1 satuan_harga = faktor x satuan_baku | decimal | - | 1000.0 | 3.0 | kosong bila konversi tidak sah |  | dihitung pipeline |
+| sumber_faktor_konversi | satuan_standar (g/kg/ml/l) atau konversi_khusus_disetujui | teks | - | satuan_standar | 3.0 | kosong bila tidak ada faktor sah |  | dihitung pipeline |
 | satuan_baku | Satuan baku bahan | teks | - | g | 0.0 | - |  | dihitung pipeline |
 | harga_per_satuan_baku | harga_per_satuan / faktor_ke_satuan_baku | decimal | Rp per satuan_baku | 53.0 | 7.9 | kosong bila harga atau konversi tidak ada |  | dihitung pipeline |
 | flag_outlier_harga | True bila rasio ke median lokal >2,0 atau <0,4 | boolean | boolean | False | 0.0 | - |  | dihitung pipeline |
-| rasio_ke_median_lokal | Harga dibagi median deret toko-bahan ±3 minggu | decimal | rasio | 1.0 | 5.0 | kosong bila tidak bisa dihitung |  | dihitung pipeline |
+| rasio_ke_median_lokal | Harga dibagi median deret toko-bahan ±3 minggu (dua sisi; QA retrospektif) | decimal | rasio | 1.0 | 5.0 | kosong bila tidak bisa dihitung |  | dihitung pipeline |
+| jendela_outlier | penuh / tepi_awal / tepi_akhir. tepi_akhir = hanya tetangga masa lalu; flag SEMENTARA | teks | - | tepi_awal | 0.0 | - |  | dihitung pipeline |
+| flag_outlier_kausal | Flag outlier memakai 6 minggu SEBELUMNYA saja; dipakai untuk fitur model (bebas data masa depan) | boolean | boolean | False | 0.0 | False bila riwayat < 3 titik |  | dihitung pipeline |
+| rasio_ke_median_kausal | Harga dibagi median 6 minggu sebelumnya | decimal | rasio | 1.0188679245283019 | 10.7 | kosong bila riwayat < 3 titik |  | dihitung pipeline |
+| flag_tanggal_ambigu | True bila tanggal angka bisa dibaca hari-bulan ATAU bulan-hari (hari & bulan <= 12) | boolean | boolean | True | 0.0 | - |  | dihitung pipeline |
 | harga_sumber | Teks harga asli | teks | - | Rp 53.000 | 1.2 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | tanggal_sumber | Teks/serial tanggal asli | teks | - | 01/12/2025 | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | aturan_tanggal | Aturan parsing tanggal yang dipakai | teks | - | dmy_angka | 0.0 | - |  | dihitung pipeline |
@@ -98,6 +104,53 @@ Grain: 1 baris = penawaran 1 toko untuk 1 bahan pada 1 tanggal (mingguan, Senin)
 | is_dummy | True = sintetis | boolean | boolean | True | 0.0 | - |  | dihitung pipeline |
 | sumber_baris_excel | Nomor baris mentah | integer | - | 2 | 0.0 | - |  | dihitung pipeline |
 | sumber_baris_excel_digabung | Baris mentah yang digabung karena duplikat identik | teks | - | 132,133 | 99.0 | - |  | dihitung pipeline |
+
+## penawaran_terkini
+
+Grain: 1 baris = 1 pasangan (id_toko, id_bahan): observasi terakhir + harga valid terakhir
+
+| kolom | arti | tipe | satuan | contoh | pct_kosong | aturan_kosong | kunci | sumber |
+|---|---|---|---|---|---|---|---|---|
+| id_toko | ID toko | teks | - | T01 | 0.0 | tidak boleh kosong | PK1, FK toko | dihitung pipeline |
+| id_bahan | ID bahan | teks | - | B001 | 0.0 | tidak boleh kosong | PK2, FK katalog_bahan | dihitung pipeline |
+| nama_toko | Nama toko | teks | - | Pasar Beringharjo | 0.0 | - |  | dihitung pipeline |
+| nama_bahan | Nama bahan | teks | - | Beras basmati | 0.0 | - |  | dihitung pipeline |
+| tanggal_observasi_terakhir | Tanggal penawaran terakhir pasangan ini | teks | tanggal | 2026-11-30 | 0.0 | - |  | dihitung pipeline |
+| ketersediaan_observasi_terakhir | Status stok yang dilaporkan di observasi terakhir. SATU-SATUNYA kolom ketersediaan untuk tampilan | teks | - | tersedia | 0.2 | kosong = tidak diketahui |  | dihitung pipeline |
+| harga_observasi_terakhir | Harga di observasi terakhir (bisa kosong atau outlier) | decimal | Rp per satuan_harga | 55000.0 | 6.4 | kosong = tidak tercatat |  | dihitung pipeline |
+| flag_outlier_observasi_terakhir | Harga observasi terakhir ditandai outlier | boolean | boolean | False | 0.0 | - |  | dihitung pipeline |
+| jendela_outlier_observasi_terakhir | Selalu tepi_akhir untuk minggu terakhir: flag sementara | teks | - | tepi_akhir | 0.0 | - |  | dihitung pipeline |
+| status_harga | TERBARU_VALID / FALLBACK_HISTORIS_OUTLIER / FALLBACK_HISTORIS_HARGA_KOSONG / TIDAK_ADA_HARGA_VALID | teks | - | TERBARU_VALID | 0.0 | - |  | dihitung pipeline |
+| is_fallback_historis | True bila harga diambil dari observasi lebih lama. BUKAN harga terkini terverifikasi | boolean | boolean | False | 0.0 | - |  | dihitung pipeline |
+| tanggal_harga | Tanggal observasi asal harga yang ditampilkan | teks | tanggal | 2026-11-30 | 0.0 | kosong bila tidak ada harga valid |  | dihitung pipeline |
+| umur_harga_hari | tanggal_observasi_terakhir - tanggal_harga | integer | hari | 0 | 0.0 | kosong bila tidak ada harga valid |  | dihitung pipeline |
+| harga_per_satuan | Harga PENAWARAN valid terakhir per satuan_harga (bukan pengeluaran) | decimal | Rp per satuan_harga | 55000.0 | 0.0 | kosong bila tidak ada |  | dihitung pipeline |
+| satuan_harga | Satuan harga penawaran | teks | - | kg | 0.0 | - |  | dihitung pipeline |
+| faktor_ke_satuan_baku | 1 satuan_harga = faktor x satuan_baku | decimal | - | 1000.0 | 3.0 | kosong bila konversi tidak sah |  | dihitung pipeline |
+| harga_per_satuan_baku | Harga valid terakhir per satuan baku | decimal | Rp per satuan_baku | 55.0 | 3.0 | kosong bila harga/konversi tidak ada |  | dihitung pipeline |
+| satuan_baku | Satuan baku bahan | teks | - | g | 0.0 | - |  | dihitung pipeline |
+| ketersediaan_saat_harga | Status stok pada tanggal_harga (bukan status hari ini) | teks | - | tersedia | 0.2 | - |  | dihitung pipeline |
+| catatan_harga | Penjelasan untuk tampilan bila fallback / tanpa harga | teks | - | Harga dari observasi lebih lama karena harga di observasi te | 92.9 | kosong bila TERBARU_VALID |  | dihitung pipeline |
+| sumber_baris_excel_observasi | Baris mentah observasi terakhir | integer | - | 54 | 0.0 | - |  | dihitung pipeline |
+| sumber_baris_excel_harga | Baris mentah asal harga | integer | - | 54 | 0.0 | kosong bila tidak ada harga valid |  | dihitung pipeline |
+| sumber_data | Asal entri | teks | - | SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx) | 0.0 | - |  | dihitung pipeline |
+| is_dummy | True = sintetis | boolean | boolean | True | 0.0 | - |  | dihitung pipeline |
+
+## kasus_uji_draft
+
+Grain: 1 baris = 1 kandidat jawaban (resep/bahan) untuk 1 case_id. 45 case_id, 304 baris. KUNCI EVALUASI: tidak dibersihkan
+
+| kolom | arti | tipe | satuan | contoh | pct_kosong | aturan_kosong | kunci | sumber |
+|---|---|---|---|---|---|---|---|---|
+| sumber_baris_excel | Nomor baris mentah | integer | - | 2 | 0.0 | - | PK | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| case_id | ID kasus uji (bukan unik per baris) | teks | - | TC001 | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| pesan_koki | Pesan masukan koki | teks | - | besok masak nasi kebuli kambing 50 porsi, belanja apa aja | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| expected_recipe_id | Resep yang diharapkan dikenali | teks | - | R001 | 7.9 | kosong bila bukan berbasis resep | FK resep_standar | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| expected_id_bahan | Bahan yang diharapkan | teks | - | B001 | 3.6 | kosong untuk status *_TIDAK_ADA / AMBIGU_MENU | FK katalog_bahan | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| expected_jumlah | Jumlah yang diharapkan (satuan baku) | teks | satuan baku | 5000 | 4.3 | kosong bila jumlah tidak jelas |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| expected_satuan | Satuan expected_jumlah | teks | - | g | 3.6 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| expected_status | OK / AMBIGU_* / JUMLAH_TIDAK_JELAS / *_TIDAK_ADA / TIDAK_ADA_SUPPLIER | teks | - | OK | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| is_synthetic | Selalu True | boolean | boolean | True | 0.0 | - |  | dihitung pipeline |
 
 ## intent_berlabel
 
@@ -110,7 +163,7 @@ Grain: 1 baris = 1 kalimat berlabel (untuk Gen AI, BUKAN data transaksi)
 | source | Asal kalimat (template_v1) | teks | - | template_v1 | 0.0 | - |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | is_synthetic | True = kalimat sintetis | boolean | boolean | True | 0.0 | kosong -> True |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | sumber_baris_excel | Nomor baris mentah | integer | - | 2 | 0.0 | - |  | dihitung pipeline |
-| sumber_baris_excel_digabung | Baris mentah yang digabung | - | - |  |  | - |  | dihitung pipeline |
+| sumber_baris_excel_digabung | Baris mentah yang digabung | teks | - | 59,60 | 97.1 | - |  | dihitung pipeline |
 
 ## histori_belanja_simulasi
 

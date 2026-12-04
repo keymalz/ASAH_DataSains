@@ -1,33 +1,59 @@
-# Bukti Main Quest Data Science (per 4 Des 2026)
+# Bukti Main Quest Data Science: Checkpoint 2 (per 4 Des 2026, Phase 2)
 
-Item diambil verbatim (diringkas) dari kolom Data Science, sheet "Tech Stack - 3 LP", `[Asah 2026] Checklist Tech Stack (1).xlsx`.
-Status "Terpenuhi" hanya diberikan bila hasilnya bisa ditunjukkan sekarang. Semua bukti memakai data sintetis/simulasi.
-Lokasi relatif ke `data_science/` di branch lokal `ds/kemal-data-audit` (belum di-push; tautan GitHub menyusul setelah PR).
+**Sumber requirement.**
+- Teks requirement **disalin persis** dari kolom Data Science, sheet "Tech Stack - 3 LP", `[Asah 2026] Checklist Tech Stack (1).xlsx`: sel F3–F9 untuk Main Quest dan F12–F27 untuk Side Quest.
+- Kolom E (centang) di checklist bukan bukti. Isinya True untuk F3, F4, F7 dan False untuk sisanya.
 
-| # | Item Main Quest DS | Status | Lokasi bukti | Kekurangan |
+**Aturan status.**
+- `terpenuhi`: hasilnya bisa ditunjukkan dan diuji sekarang.
+- `sebagian`: ada bukti, tetapi ada syarat requirement yang belum dipenuhi.
+- `belum terpenuhi`: belum ada bukti.
+- Semua bukti memakai data **sintetis/simulasi**.
+
+**Lokasi bukti.** Relatif ke `data_science/` di branch lokal `ds/kemal-data-audit`. Belum di-push, sehingga tautan GitHub baru bisa dibuat setelah PR.
+
+**Hasil tes yang dirujuk.** Dijalankan pada 2026-12-04, log ada di `reports/hasil_tes_phase2.txt`:
+
+```
+python run_pipeline.py                     -> exit 0, 8 langkah, "Selesai" (dijalankan 3x; 25 file output identik selain stempel waktu)
+python -m unittest discover -s tests -v    -> Ran 68 tests in 40.354s, OK  (24 tes lama + 44 tes baru Phase 2)
+python notebooks/build_notebook.py         -> 39 sel, 0 error
+python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA dengan ekstraksi v1
+```
+
+## A. Main Quest resmi (Checklist Wajib)
+
+| # | Requirement (persis) | Implementasi sekarang | Bukti (file & lokasi) | Hasil uji aktual | Status | Pekerjaan tersisa |
+|---|---|---|---|---|---|---|
+| F3 | Mengidentifikasi dan menganalisis bersama tim masalah UMKM yang akan diselesaikan dan menjelaskan peran data dalam solusi tersebut. | Masalah diambil dari wawancara 22 Okt (pencatatan manual, keliling pasar, sold out). Peran data dirumuskan dalam 3 bentuk: katalog, direktori supplier + riwayat, catatan hasil belanja. | `notebooks/01_audit_cleaning_eda.ipynb` bagian 1; `reports/sumber_dan_scope.md` | Tidak ada tes otomatis; isi dicek terhadap PDF Use Case | **sebagian** | Rumusan masih dari DS. Kata "bersama tim" belum ada buktinya (notulen/persetujuan tim). |
+| F4 | Merumuskan pertanyaan bisnis yang dapat dijawab melalui analisis data. | 3 pertanyaan bisnis beserta definisi metrik dan denominatornya | Notebook bagian 1, 4, 5, 6 | Setiap pertanyaan dijawab oleh sel yang jalan tanpa error | **terpenuhi** | Validasi relevansi ke Sultaf (mentoring) |
+| F5 | Melakukan seluruh tahapan pengolahan data (data wrangling). | Gathering (workbook mentah, sha256 dicek), assessing (audit tipe, kunci, duplikat, kosong, format), cleaning (harga, tanggal, satuan, dedupe, outlier), lineage per baris | `run_pipeline.py`; `src/sultaf_ds/cleaning.py`; `reports/qa_report.md`; `reports/rekonsiliasi_baris.csv`; `data/review/lineage_baris_mentah.csv`; `data/review/review_queue.csv` (126 baris) | `selisih` = 0 di 6 sheet: 24.541 baris mentah = 24.282 dipertahankan + 259 duplikat identik + 0 dikeluarkan. Tes `TestPhase2Hardening.test_rekonsiliasi_semua_cocok` dan `test_lineage_satu_status_per_baris_mentah` OK. Workbook mentah tidak berubah (sha256 dites). | **terpenuhi** (data sintetis) | Data primer Sultaf belum ada; alur impor siap (`client_import.py`) |
+| F6 | Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis, disertai penjelasan proses dan hasilnya. | Analisis pada histori belanja simulasi berseed (4.405 item) dengan KPI tervalidasi | Notebook bagian 3–6; `src/sultaf_ds/kpi.py` | 17 tes KPI edge case (`tests/test_kpi_edge.py`) cocok dengan hitungan tangan: total Rp190.000, cakupan 75,0%, penuh/sebagian/gagal 60/20/20 | **terpenuhi** (pada data simulasi) | Jawaban berlaku untuk skenario simulasi, bukan kondisi Sultaf |
+| F7 | Menyajikan temuan dan rekomendasi yang mudah dipahami serta relevan dengan solusi tim. | Blok "Temuan (simulasi)" + "Keputusan pengguna" untuk tiap pertanyaan; `bahan_prioritas` punya kolom `alasan` dalam teks | Notebook bagian 4–6; `outputs/integration/bahan_prioritas.json` | Notebook jalan, 0 error; angka di teks dicek ulang terhadap output 2026-12-04 | **sebagian** | Belum dipresentasikan ke tim/Sultaf; belum tampil di web |
+| F8 | Menyediakan data atau hasil analisis dalam bentuk yang dapat digunakan oleh anggota tim lain, disertai penjelasan cara penggunaannya. | Tabel bersih CSV, output JSON beramplop kontrak, dataset FR-09 + spesifikasi, kamus data, kontrak data PROPOSED + contoh JSON | `data/processed/`; `outputs/integration/`; `outputs/fr09/fr09_spesifikasi.json`; `reports/data_dictionary.md`; `contracts/KONTRAK_DATA_ANALITIK.md`; `contracts/contoh/`; `reports/handoff.md`; README | JSON ditulis dengan `allow_nan=False`; tes relasi kunci 0 putus; kamus data gagal bila ada tabel tanpa spesifikasi | **sebagian** | Kontrak masih **PROPOSED**; belum dipakai oleh app/AE/Fariz |
+| F9 | Memeriksa ketepatan data dan hasil analisis sebelum digunakan dalam solusi akhir. | (1) Pembanding v1, ditandai in-sample. (2) Evaluasi outlier **independen** pada seri sintetis baru. (3) Audit kebocoran FR-09. (4) Rekonsiliasi 304 kasus uji Gen AI. (5) KPI vs hitung tangan. (6) Determinisme. | `reports/perbandingan_v1.csv`; `reports/validasi_independen_outlier.csv`; `reports/sensitivitas_ambang_outlier.csv`; `reports/audit_kebocoran_fr09.csv`; `reports/rekonsiliasi_kasus_uji.csv`; `reports/hasil_tes_phase2.txt` | 68/68 tes OK. Outlier independen: anomali ≥2,5x atau ≤1/3 tertangkap 100% (dua sisi), alarm palsu 3 dari 19.872 titik bersih (0,02%); ×1,5 dan ×0,5 tertangkap 0% (batas yang dilaporkan). Kasus uji: 272 cocok + 1 tidak cocok (TC009), 7 cocok + 1 tidak bisa diverifikasi (TC027), 23 konsisten. FR-09: 300/300 fitur sampel sama saat dihitung ulang dari data masa lalu. | **terpenuhi** | Akurasi lapangan tidak bisa diklaim dari data sintetis |
+
+## B. Side Quest resmi (Checklist Opsional): yang tersentuh
+
+| # | Requirement (persis) | Bukti | Status | Tersisa |
 |---|---|---|---|---|
-| 1 | Mengidentifikasi dan menganalisis bersama tim masalah UMKM dan peran data | Terpenuhi sebagian | Notebook bagian 1; `reports/sumber_dan_scope.md` | Rumusan "peran data" baru dari DS; perlu dibahas dan disetujui tim |
-| 2 | Merumuskan pertanyaan bisnis yang dapat dijawab melalui analisis data | Terpenuhi | Notebook bagian 1 (3 pertanyaan) | - |
-| 3 | Melakukan seluruh tahapan data wrangling | Terpenuhi | `run_pipeline.py`, `src/sultaf_ds/cleaning.py`, `reports/qa_report.md`, `reports/cleaning_log.csv`, `data/review/review_queue.csv` | Gathering terbatas pada data sintetis; data primer Sultaf belum ada |
-| 4 | Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis, dengan penjelasan proses & hasil | Terpenuhi (pada data simulasi) | Notebook bagian 4-6 | Jawaban berlaku untuk skenario simulasi, bukan kondisi Sultaf |
-| 5 | Menyajikan temuan dan rekomendasi yang mudah dipahami dan relevan | Terpenuhi sebagian | Notebook bagian "Temuan" tiap pertanyaan; `outputs/integration/bahan_prioritas.json` (kolom `alasan`) | Belum dipresentasikan ke tim/Sultaf |
-| 6 | Menyediakan data/hasil analisis yang bisa dipakai anggota lain + cara pakai | Terpenuhi sebagian: **output siap diintegrasikan** | `outputs/integration/`, `outputs/fr09/`, README bagian Output, `reports/handoff.md` | Belum dipakai/diuji di web; format masih usulan |
-| 7 | Memeriksa ketepatan data dan hasil analisis sebelum dipakai | Terpenuhi | 24 tes `unittest` lulus; `reports/perbandingan_v1.csv`; `reports/cek_relasi_kunci.csv` (0 relasi putus); `reports/verifikasi_kasus_uji.csv` (272/273 cocok); uji KPI manual (README) | - |
+| F12 | Mengembangkan dasbor interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai. | - | belum terpenuhi | Ditahan: implementasi frontend/dasbor HOLD oleh supervisor |
+| F13 | Menampilkan indikator bisnis dan menyediakan filter yang relevan untuk membantu pengguna memahami kondisi bisnis. | KPI + definisi siap (`outputs/integration/`), belum ada UI | belum terpenuhi | Butuh dasbor/app |
+| F14 | Menyediakan pembaruan data melalui unggahan file atau koneksi ke sumber data. | `src/sultaf_ds/client_import.py` (batch berversi, impor ulang idempoten), `tests/test_client_import.py` OK | sebagian | Belum ada UI unggah |
+| F15 | Memprioritaskan penggunaan data primer yang diperoleh langsung dari UMKM. Jika data primer tidak tersedia atau belum mencukupi, boleh menggunakan data dummy atau data publik yang sesuai dengan karakteristik data asli. | Data primer belum diterima; data sintetis dipakai dan diberi label di setiap output | sebagian | Daftar data minimum ke Sultaf (`reports/handoff.md` bagian 4) |
+| F16 | Mengintegrasikan dasbor ke aplikasi web bersama tim Full-stack. | - | belum terpenuhi | HOLD |
+| F18 | Menyepakati kebutuhan dan format data bersama tim Gen AI. Jika data primer tidak mencukupi, boleh menggunakan data dummy atau data publik. Penggunaan data dummy atau data publik harus diberi label yang jelas, disertai penjelasan sumber atau cara pembuatannya serta keterbatasan penggunaannya. | Label `jenis_data`/`is_simulasi`/`label_data` di semua output; `data/simulation/asumsi_simulasi.json`; pemetaan ke `SupplierOffer` AE di kontrak bagian 5.3 | sebagian | Belum **disepakati** dengan Oktavian (ID UUID, 7 vs 4 intent) |
+| F19 | Melakukan pelabelan, transformasi, atau feature engineering sesuai kebutuhan model. | Fitur FR-09 kausal (lag, rata-rata 4 minggu, harga minggu lalu dengan flag outlier kausal, bulan, Ramadan) + spesifikasi | sebagian | Belum dievaluasi pengaruhnya terhadap model (milik Fariz) |
+| F20 | Menyusun kamus data (data dictionary) atau penjelasan isi dataset agar mudah digunakan. | `reports/data_dictionary.md`/`.csv`, mencakup semua tabel termasuk `penawaran_terkini` dan `kasus_uji_draft` | terpenuhi | - |
+| F21 | Menyiapkan pembagian data yang sesuai untuk training dan testing model serta mencegah kebocoran data. | Split waktu (cutoff 2026-09-14; train 2.173, test 583, minggu tidak lengkap 53 dikecualikan); audit kebocoran + 3 tes kebocoran OK | terpenuhi (data simulasi) | - |
+| F23–F27 | Model prediksi (mengembangkan, feature engineering, menguji, membandingkan, mengintegrasikan) | Baseline naif & rata-rata 4 minggu per satuan (`outputs/fr09/baseline_test.csv`) | belum terpenuhi | Milik Fariz; tidak dikerjakan DS sesuai instruksi "belum model kompleks" |
 
-## Item Side Quest yang ikut tersentuh (belum diklaim selesai)
+## C. Komitmen tambahan Project Plan / SRS (bukan checklist resmi)
 
-| Item | Status | Bukti |
-|---|---|---|
-| Kamus data (Penyediaan Data untuk Model AI) | Ada draf otomatis | `reports/data_dictionary.md`, `.csv` |
-| Pembagian data training/testing, cegah kebocoran | Dataset disiapkan, model belum dilatih | `outputs/fr09/fr09_kuantitas_mingguan.csv` kolom `split`, fitur hanya dari minggu sebelumnya |
-| Data primer UMKM diprioritaskan | Belum: data primer belum ada; alur impor sudah siap | `src/sultaf_ds/client_import.py`, `tests/test_client_import.py` |
-| Dasbor interaktif / filter / unggah data | Belum dikerjakan | - |
-| Model prediksi & perbandingan model | Belum (milik Fariz); baseline tersedia | `outputs/fr09/baseline_test.csv` |
-
-## Hasil validasi yang benar-benar dijalankan (4 Des 2026)
-
-```
-python run_pipeline.py                       -> selesai, 7 langkah
-python -m unittest discover -s tests -v      -> Ran 24 tests ... OK
-python notebooks\build_notebook.py           -> notebook dijalankan tanpa error
-```
+| Komitmen | Sumber | Bukti | Status | Catatan |
+|---|---|---|---|---|
+| FR-09 prediksi (LR vs Decision Tree, MAE/RMSE, test 20%) | SRS (Must), Project Plan | Dataset + split + baseline + spesifikasi + audit kebocoran | sebagian | "Kapan stok habis" tidak layak (tanpa data stok/pemakaian). `barang_digunakan` di API-test bisa membuka jalan bila diisi. |
+| FR-12 kamus data | SRS (Should) | lihat F20 | terpenuhi | - |
+| FR-16 dashboard Streamlit | SRS (Should) | - | belum | HOLD |
+| FR-17 label prioritas di dashboard | SRS | `bahan_prioritas.json` | sebagian | Belum tampil di app |
+| Target 40% hemat waktu, 0% sold out | Use Case / SRS | - | **target, bukan hasil** | Tidak bisa diukur dari data sintetis |

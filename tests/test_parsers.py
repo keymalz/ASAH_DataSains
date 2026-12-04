@@ -16,6 +16,17 @@ class TestHarga(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(P.parse_price(raw), expected)
 
+    def test_format_harga_tepi_phase2(self):
+        cases = {"55.000,00": 55000, "Rp 55.000/kg": 55000, "  Rp. 55.000 ": 55000, "55 ribu": 55000,
+                 "55,000.50": 55000.5}
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(P.parse_price(raw), expected)
+        # ambigu / negatif / nol -> None, bukan angka tebakan
+        for raw in ["55.000.00", "-5000", "Rp -5.000", "0,00", "1,5jt"]:
+            with self.subTest(raw=raw):
+                self.assertIsNone(P.parse_price(raw))
+
     def test_kosong_dan_nol_tidak_jadi_angka(self):
         for raw in ["", "-", "N/a", None, float("nan"), "0", 0, "abc"]:
             with self.subTest(raw=raw):
@@ -67,6 +78,13 @@ class TestTanggal(unittest.TestCase):
     def test_nama_bulan_indonesia(self):
         self.assertEqual(P.parse_date("5 Des 2025").value, dt.date(2025, 12, 5))
         self.assertEqual(P.parse_date("5 Mei 2026").value, dt.date(2026, 5, 5))
+
+    def test_bacaan_alternatif_bulan_dulu(self):
+        self.assertEqual(P.alternative_month_first("05/06/2026"), dt.date(2026, 5, 6))
+        self.assertEqual(P.alternative_month_first("01/02/2026"), dt.date(2026, 1, 2))
+        self.assertIsNone(P.alternative_month_first("12/12/2026"))  # dua bacaan sama
+        self.assertIsNone(P.alternative_month_first("13/01/2026"))  # tidak ambigu
+        self.assertIsNone(P.alternative_month_first("2026-01-05"))  # format ISO tidak ambigu
 
     def test_tidak_valid(self):
         self.assertIsNone(P.parse_date("31/02/2026").value)

@@ -1,0 +1,53 @@
+skenario,varian,kelompok,diharapkan_tertangkap,n,tertangkap,recall_pct
+seri_sintetis_baru,dua_sisi (cleaning),bagi_10_kurang_nol,True,88,88,100.0
+seri_sintetis_baru,dua_sisi (cleaning),bagi_2_di_bawah_ambang,False,87,0,0.0
+seri_sintetis_baru,dua_sisi (cleaning),bagi_3,True,88,88,100.0
+seri_sintetis_baru,dua_sisi (cleaning),kali_10_dua_berurutan,True,40,40,100.0
+seri_sintetis_baru,dua_sisi (cleaning),kali_10_salah_ketik_nol,True,88,88,100.0
+seri_sintetis_baru,dua_sisi (cleaning),kali_1_5_di_bawah_ambang,False,88,0,0.0
+seri_sintetis_baru,dua_sisi (cleaning),kali_2_5,True,88,88,100.0
+seri_sintetis_baru,dua_sisi (cleaning),kali_3,True,88,88,100.0
+seri_sintetis_baru,dua_sisi (cleaning),posisi:penuh (anomali yang diharapkan tertangkap),True,432,432,100.0
+seri_sintetis_baru,dua_sisi (cleaning),posisi:tepi_akhir (anomali yang diharapkan tertangkap),True,26,26,100.0
+seri_sintetis_baru,dua_sisi (cleaning),posisi:tepi_awal (anomali yang diharapkan tertangkap),True,22,22,100.0
+seri_sintetis_baru,dua_sisi (cleaning),titik bersih (alarm palsu),False,19872,3,0.02
+seri_sintetis_baru,dua_sisi (cleaning),PRECISION semua flag,,483,480,99.4
+seri_sintetis_baru,kausal (fitur/real-time),bagi_10_kurang_nol,True,88,82,93.2
+seri_sintetis_baru,kausal (fitur/real-time),bagi_2_di_bawah_ambang,False,87,0,0.0
+seri_sintetis_baru,kausal (fitur/real-time),bagi_3,True,88,87,98.9
+seri_sintetis_baru,kausal (fitur/real-time),kali_10_dua_berurutan,True,40,40,100.0
+seri_sintetis_baru,kausal (fitur/real-time),kali_10_salah_ketik_nol,True,88,80,90.9
+seri_sintetis_baru,kausal (fitur/real-time),kali_1_5_di_bawah_ambang,False,88,0,0.0
+seri_sintetis_baru,kausal (fitur/real-time),kali_2_5,True,88,86,97.7
+seri_sintetis_baru,kausal (fitur/real-time),kali_3,True,88,82,93.2
+seri_sintetis_baru,kausal (fitur/real-time),posisi:penuh (anomali yang diharapkan tertangkap),True,432,431,99.8
+seri_sintetis_baru,kausal (fitur/real-time),posisi:tepi_akhir (anomali yang diharapkan tertangkap),True,26,26,100.0
+seri_sintetis_baru,kausal (fitur/real-time),posisi:tepi_awal (anomali yang diharapkan tertangkap),True,22,0,0.0
+seri_sintetis_baru,kausal (fitur/real-time),titik bersih (alarm palsu),False,19872,3,0.02
+seri_sintetis_baru,kausal (fitur/real-time),PRECISION semua flag,,460,457,99.3
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),bagi_10_kurang_nol,True,94,94,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),bagi_2_di_bawah_ambang,False,93,0,0.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),bagi_3,True,93,93,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),kali_10_dua_berurutan,True,42,42,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),kali_10_salah_ketik_nol,True,94,94,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),kali_1_5_di_bawah_ambang,False,93,0,0.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),kali_2_5,True,94,94,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),kali_3,True,94,94,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),posisi:penuh (anomali yang diharapkan tertangkap),True,452,452,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),posisi:tepi_akhir (anomali yang diharapkan tertangkap),True,29,29,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),posisi:tepi_awal (anomali yang diharapkan tertangkap),True,30,30,100.0
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),titik bersih (alarm palsu),False,21141,5,0.02
+injeksi_ke_riwayat_bersih,dua_sisi (cleaning),PRECISION semua flag,,516,511,99.0
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),bagi_10_kurang_nol,True,94,88,93.6
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),bagi_2_di_bawah_ambang,False,93,2,2.2
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),bagi_3,True,93,85,91.4
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),kali_10_dua_berurutan,True,42,42,100.0
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),kali_10_salah_ketik_nol,True,94,89,94.7
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),kali_1_5_di_bawah_ambang,False,93,1,1.1
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),kali_2_5,True,94,88,93.6
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),kali_3,True,94,87,92.6
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),posisi:penuh (anomali yang diharapkan tertangkap),True,452,450,99.6
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),posisi:tepi_akhir (anomali yang diharapkan tertangkap),True,29,29,100.0
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),posisi:tepi_awal (anomali yang diharapkan tertangkap),True,30,0,0.0
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),titik bersih (alarm palsu),False,21141,2,0.01
+injeksi_ke_riwayat_bersih,kausal (fitur/real-time),PRECISION semua flag,,484,482,99.6

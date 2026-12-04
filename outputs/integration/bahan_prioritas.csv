@@ -1,12 +1,12 @@
-id_bahan,nama_bahan,kategori,satuan_baku,item_selesai,pct_tidak_terpenuhi_penuh,pct_gagal,n_toko_menawarkan,n_observasi,n_obs_tidak_tersedia,pct_obs_habis_atau_terbatas,n_toko_tersedia_minggu_terakhir,minggu_acuan_terakhir,n_resep_memakai,siapkan_supplier_cadangan,cek_ketersediaan_lebih_awal,alasan,skor_prioritas
-B017,Saffron,rempah_impor,g,118,11.0,10.2,2,16,4,25.0,2,2026-11-30,4,True,True,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; 25.0% penawaran 8 minggu terakhir habis/terbatas,3.8
-B019,Sumac,rempah_impor,g,26,7.7,7.7,2,16,5,31.2,2,2026-11-30,1,True,True,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; 31.2% penawaran 8 minggu terakhir habis/terbatas,3.2
-B016,Loomi (lemon kering),rempah_impor,g,111,8.1,0.0,2,16,3,18.8,2,2026-11-30,4,True,False,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir,2.8
-B056,Roti pita,roti,lembar,43,9.3,4.7,1,8,1,12.5,0,2026-11-30,3,True,False,tidak ada toko berstatus 'tersedia' di minggu penawaran terakhir,2.6
-B020,Za'atar,rempah_impor,g,,,,2,16,3,18.8,2,2026-11-30,0,True,False,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; tidak muncul di permintaan simulasi (tidak dipakai resep),2.0
-B061,Air mawar,olahan_impor,ml,,,,,,,,0,,0,True,False,tidak ada toko berstatus 'tersedia' di minggu penawaran terakhir; tidak muncul di permintaan simulasi (tidak dipakai resep),2.0
-B021,Paprika bubuk,rempah,g,45,22.2,4.4,11,88,12,13.6,10,2026-11-30,3,False,True,22.2% item simulasi tidak terpenuhi penuh,1.6
-B035,Kacang arab,kacang_biji,g,33,24.2,6.1,5,40,7,17.5,5,2026-11-30,2,False,True,24.2% item simulasi tidak terpenuhi penuh,1.4
-B014,Pala biji,rempah,g,66,21.2,9.1,8,64,7,10.9,8,2026-11-30,2,False,True,21.2% item simulasi tidak terpenuhi penuh,1.4
-B036,Tahini,olahan_impor,g,34,11.8,2.9,4,32,8,25.0,3,2026-11-30,2,False,True,25.0% penawaran 8 minggu terakhir habis/terbatas,1.4
-B059,Cabai bubuk,rempah,g,22,27.3,13.6,10,80,8,10.0,7,2026-11-30,1,False,True,27.3% item simulasi tidak terpenuhi penuh,1.2
+id_bahan,nama_bahan,kategori,satuan_baku,item_selesai,pct_tidak_terpenuhi_penuh,pct_gagal,n_toko_menawarkan,n_observasi,n_obs_status_diketahui,n_obs_status_tidak_diketahui,n_obs_tidak_tersedia,pct_obs_habis_atau_terbatas,n_toko_tersedia_minggu_terakhir,n_toko_status_tidak_diketahui_minggu_terakhir,minggu_acuan_terakhir,n_resep_memakai,siapkan_supplier_cadangan,cek_ketersediaan_lebih_awal,alasan,skor_prioritas
+B017,Saffron,rempah_impor,g,118,11.0,10.2,2,16,16,0,4,25.0,2,0,2026-11-30,4,True,True,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; 25.0% penawaran 8 minggu terakhir habis/terbatas,3.8
+B019,Sumac,rempah_impor,g,26,7.7,7.7,2,16,16,0,5,31.2,2,0,2026-11-30,1,True,True,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; 31.2% penawaran 8 minggu terakhir habis/terbatas,3.2
+B016,Loomi (lemon kering),rempah_impor,g,111,8.1,0.0,2,16,16,0,3,18.8,2,0,2026-11-30,4,True,False,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir,2.8
+B056,Roti pita,roti,lembar,43,9.3,4.7,1,8,8,0,1,12.5,0,0,2026-11-30,3,True,False,tidak ada toko berstatus 'tersedia' di minggu penawaran terakhir,2.6
+B020,Za'atar,rempah_impor,g,,,,2,16,16,0,3,18.8,2,0,2026-11-30,0,True,False,hanya 2 toko berstatus 'tersedia' di minggu penawaran terakhir; tidak muncul di permintaan simulasi (tidak dipakai resep),2.0
+B061,Air mawar,olahan_impor,ml,,,,,,,,,,0,,,0,True,False,tidak ada toko berstatus 'tersedia' di minggu penawaran terakhir; tidak muncul di permintaan simulasi (tidak dipakai resep),2.0
+B021,Paprika bubuk,rempah,g,45,22.2,4.4,11,88,87,1,12,13.8,10,0,2026-11-30,3,False,True,22.2% item simulasi tidak terpenuhi penuh,1.6
+B035,Kacang arab,kacang_biji,g,33,24.2,6.1,5,40,40,0,7,17.5,5,0,2026-11-30,2,False,True,24.2% item simulasi tidak terpenuhi penuh,1.4
+B014,Pala biji,rempah,g,66,21.2,9.1,8,64,62,2,7,11.3,8,0,2026-11-30,2,False,True,21.2% item simulasi tidak terpenuhi penuh,1.4
+B036,Tahini,olahan_impor,g,34,11.8,2.9,4,32,32,0,8,25.0,3,0,2026-11-30,2,False,True,25.0% penawaran 8 minggu terakhir habis/terbatas,1.4
+B059,Cabai bubuk,rempah,g,22,27.3,13.6,10,80,80,0,8,10.0,7,0,2026-11-30,1,False,True,27.3% item simulasi tidak terpenuhi penuh,1.2

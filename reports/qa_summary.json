@@ -1,5 +1,5 @@
 {
-  "dibuat_pada": "2026-12-04T16:49:40+07:00",
+  "dibuat_pada": "2026-12-04T17:18:44+07:00",
   "input": {
     "file": "dataset_sintetis_sultaf_jogja_MENTAH.xlsx",
     "sha256": "d4b564a006eddb3d2e445fdfb1f17ba64946d24def7373cf014b5493136df88b",
@@ -23,6 +23,170 @@
     "intent_berlabel": 578,
     "kasus_uji_draft": 304
   },
+  "enrichment_dipakai": true,
+  "konfigurasi": {
+    "sha256_config": {
+      "enrichment_katalog.csv": "3b0f22e7ce725e3f462fef5afcfd69631c75712138d3afeaa5f95f70b08aa8e9",
+      "enrichment_toko.csv": "197ab19abc47f2a1e7a697f61b159fa56a696f3d4ceb5f28d4235c2c6b7def85",
+      "konversi_khusus.csv": "be38d15140c5146902799c3609daf00b52c5680445b3bb55f131e23012cb89b8"
+    },
+    "manifest": {
+      "keterangan": "Asal-usul file config yang dipakai pipeline. sha256 dihitung dengan akhir baris dinormalisasi ke LF.",
+      "persetujuan": "Supervisor Phase 2 (4 Des 2026): v1 boleh dipakai untuk enrichment kategori bahan & atribut supplier; konversi kemasan tebakan DITOLAK.",
+      "sumber_v1": {
+        "file": "dataset_sintetis_sultaf_jogja_v1.xlsx",
+        "sha256": "817d18875aeea16e409206fb815a02d3f60811f72971e056e53a424e419cab97",
+        "sheet_dipakai": {
+          "katalog_bahan": [
+            "id_bahan",
+            "kategori"
+          ],
+          "toko": [
+            "id_toko",
+            "tipe_toko",
+            "alamat",
+            "kecamatan",
+            "kab_kota",
+            "sumber_alamat"
+          ]
+        }
+      },
+      "dibuat_oleh": "scripts/build_enrichment_from_v1.py --write",
+      "dibuat_pada": "2026-12-04T17:12:33+07:00",
+      "file": {
+        "enrichment_katalog.csv": {
+          "baris": 61,
+          "sumber": "v1 katalog_bahan",
+          "sha256": "3b0f22e7ce725e3f462fef5afcfd69631c75712138d3afeaa5f95f70b08aa8e9"
+        },
+        "enrichment_toko.csv": {
+          "baris": 16,
+          "sumber": "v1 toko (alamat dari sumber publik, belum dicek lapangan)",
+          "sha256": "197ab19abc47f2a1e7a697f61b159fa56a696f3d4ceb5f28d4235c2c6b7def85"
+        },
+        "konversi_khusus.csv": {
+          "baris": 0,
+          "sumber": "ditulis manual; kosong sampai ada faktor kemasan bersumber & DISETUJUI",
+          "sha256": "be38d15140c5146902799c3609daf00b52c5680445b3bb55f131e23012cb89b8"
+        }
+      }
+    },
+    "file_berubah_sejak_manifest": []
+  },
+  "konversi_khusus": {
+    "dipakai": 0,
+    "diabaikan_belum_disetujui": 0
+  },
+  "audit_tanggal": {
+    "baris_tanggal_angka_ambigu": 2912,
+    "bacaan_alternatif_bulan_hari_jatuh_di_kalender_penawaran": 0,
+    "bacaan_alternatif_jatuh_hari_senin": 0,
+    "tanggal_terpakai_bukan_senin": 0,
+    "jumlah_tanggal_unik": 53,
+    "aturan_tanggal": {
+      "iso_ymd": 7855,
+      "dmy_angka": 7813,
+      "datetime_excel": 3841,
+      "dmy_nama_bulan": 3830
+    }
+  },
+  "rekonsiliasi_cocok_semua": true,
+  "penawaran_terkini_status_harga": {
+    "TERBARU_VALID": 405,
+    "FALLBACK_HISTORIS_HARGA_KOSONG": 28,
+    "FALLBACK_HISTORIS_OUTLIER": 3
+  },
+  "pembanding_v1": {
+    "status": "dijalankan",
+    "file": "dataset_sintetis_sultaf_jogja_v1.xlsx",
+    "sha256": "817d18875aeea16e409206fb815a02d3f60811f72971e056e53a424e419cab97"
+  },
+  "rekonsiliasi_baris": [
+    {
+      "sheet_mentah": "Katalog Bahan",
+      "tabel_bersih": "katalog_bahan",
+      "baris_mentah": 64,
+      "dipertahankan": 61,
+      "duplikat_identik_digabung": 3,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 61,
+      "selisih": 0,
+      "cocok": true
+    },
+    {
+      "sheet_mentah": "Resep Standar",
+      "tabel_bersih": "resep_standar",
+      "baris_mentah": 22,
+      "dipertahankan": 20,
+      "duplikat_identik_digabung": 2,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 20,
+      "selisih": 0,
+      "cocok": true
+    },
+    {
+      "sheet_mentah": "Komposisi Resep",
+      "tabel_bersih": "komposisi_resep",
+      "baris_mentah": 217,
+      "dipertahankan": 211,
+      "duplikat_identik_digabung": 6,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 211,
+      "selisih": 0,
+      "cocok": true
+    },
+    {
+      "sheet_mentah": "Supplier dan Penawaran",
+      "tabel_bersih": "riwayat_penawaran",
+      "baris_mentah": 23339,
+      "dipertahankan": 23108,
+      "duplikat_identik_digabung": 231,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 23108,
+      "selisih": 0,
+      "cocok": true
+    },
+    {
+      "sheet_mentah": "Kalimat Intent Berlabel",
+      "tabel_bersih": "intent_berlabel",
+      "baris_mentah": 595,
+      "dipertahankan": 578,
+      "duplikat_identik_digabung": 17,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 578,
+      "selisih": 0,
+      "cocok": true
+    },
+    {
+      "sheet_mentah": "Kasus Uji Draft Belanja",
+      "tabel_bersih": "kasus_uji_draft",
+      "baris_mentah": 304,
+      "dipertahankan": 304,
+      "duplikat_identik_digabung": 0,
+      "duplikat_bertentangan_tidak_dipakai": 0,
+      "dikeluarkan": 0,
+      "alasan_dikeluarkan": "-",
+      "tidak_terlacak": 0,
+      "baris_tabel_bersih": 304,
+      "selisih": 0,
+      "cocok": true
+    }
+  ],
   "review_per_isu": [
     {
       "sheet": "Katalog Bahan",
@@ -82,6 +246,11 @@
       "baris_putus": 0
     },
     {
+      "relasi": "penawaran_terkini.(id_toko,id_bahan) -> riwayat",
+      "baris_dicek": 436,
+      "baris_putus": 0
+    },
+    {
       "relasi": "kasus_uji.expected_id_bahan -> katalog_bahan",
       "baris_dicek": 293,
       "baris_putus": 0
@@ -137,15 +306,48 @@
       "baris_putus": 0
     },
     {
+      "relasi": "kunci unik kasus_uji_draft ('sumber_baris_excel',)",
+      "baris_dicek": 304,
+      "baris_putus": 0
+    },
+    {
       "relasi": "kunci unik histori_simulasi request_item_id",
       "baris_dicek": 4405,
       "baris_putus": 0
     }
   ],
-  "verifikasi_kasus_uji": {
-    "dicek": 273,
-    "cocok": 272
-  },
+  "rekonsiliasi_kasus_uji": [
+    {
+      "kelompok_evaluasi": "A_OK_RESEP",
+      "hasil": "COCOK",
+      "baris": 272,
+      "case_id_unik": 24
+    },
+    {
+      "kelompok_evaluasi": "A_OK_RESEP",
+      "hasil": "TIDAK_COCOK",
+      "baris": 1,
+      "case_id_unik": 1
+    },
+    {
+      "kelompok_evaluasi": "B_OK_BAHAN_LANGSUNG",
+      "hasil": "COCOK",
+      "baris": 7,
+      "case_id_unik": 6
+    },
+    {
+      "kelompok_evaluasi": "B_OK_BAHAN_LANGSUNG",
+      "hasil": "TIDAK_BISA_DIVERIFIKASI",
+      "baris": 1,
+      "case_id_unik": 1
+    },
+    {
+      "kelompok_evaluasi": "C_STATUS_NON_OK",
+      "hasil": "KONSISTEN",
+      "baris": 23,
+      "case_id_unik": 14
+    }
+  ],
   "simulasi": {
     "baris": 4405,
     "permintaan": 181,
@@ -180,75 +382,605 @@
       "cakupan_harga_pct": 90.8,
       "pct_terpenuhi_penuh": 87.8,
       "pct_tidak_terpenuhi_penuh": 12.2,
+      "pct_terbeli_sebagian": 7.5,
       "pct_gagal": 4.7
     },
     "n_prioritas": 11,
-    "n_belum_terpenuhi_14_hari": 45
+    "n_belum_terpenuhi_14_hari": 45,
+    "penawaran_terkini": {
+      "pasangan": 436,
+      "status_harga": {
+        "TERBARU_VALID": 405,
+        "FALLBACK_HISTORIS_HARGA_KOSONG": 28,
+        "FALLBACK_HISTORIS_OUTLIER": 3
+      }
+    }
   },
-  "baseline_fr09": [
+  "fr09": {
+    "baris_per_split": {
+      "train": 2173,
+      "test": 583,
+      "dikecualikan_minggu_tidak_lengkap": 53
+    },
+    "cutoff_test": "2026-09-14",
+    "audit_kebocoran": {
+      "baris_sampel": 300,
+      "fitur_cocok_dengan_hitung_ulang_data_masa_lalu": {
+        "lag_1_sama": 300,
+        "lag_2_sama": 300,
+        "rata2_4_sama": 300,
+        "harga_minggu_lalu_sama": 300
+      },
+      "semua_fitur_bebas_data_masa_depan": true,
+      "metode_phase1_flag_dua_sisi_beda_saat_data_dipotong": 0,
+      "train_sebelum_test": true,
+      "minggu_tidak_lengkap_di_train_test": 0,
+      "pct_minggu_test": 21.2
+    },
+    "baseline": [
+      {
+        "satuan_baku": "butir",
+        "baseline": "naif_minggu_lalu",
+        "n_baris_test": 11,
+        "MAE": 14.8,
+        "RMSE": 20.2,
+        "rata2_target": 18.5
+      },
+      {
+        "satuan_baku": "butir",
+        "baseline": "rata2_4_minggu",
+        "n_baris_test": 11,
+        "MAE": 17.3,
+        "RMSE": 20.4,
+        "rata2_target": 18.5
+      },
+      {
+        "satuan_baku": "g",
+        "baseline": "naif_minggu_lalu",
+        "n_baris_test": 517,
+        "MAE": 1352.8,
+        "RMSE": 3328.6,
+        "rata2_target": 2023.3
+      },
+      {
+        "satuan_baku": "g",
+        "baseline": "rata2_4_minggu",
+        "n_baris_test": 517,
+        "MAE": 1092.7,
+        "RMSE": 2775.5,
+        "rata2_target": 2023.3
+      },
+      {
+        "satuan_baku": "lembar",
+        "baseline": "naif_minggu_lalu",
+        "n_baris_test": 11,
+        "MAE": 24.1,
+        "RMSE": 30.9,
+        "rata2_target": 24.5
+      },
+      {
+        "satuan_baku": "lembar",
+        "baseline": "rata2_4_minggu",
+        "n_baris_test": 11,
+        "MAE": 17.5,
+        "RMSE": 23.4,
+        "rata2_target": 24.5
+      },
+      {
+        "satuan_baku": "ml",
+        "baseline": "naif_minggu_lalu",
+        "n_baris_test": 44,
+        "MAE": 2237.0,
+        "RMSE": 3220.6,
+        "rata2_target": 2190.5
+      },
+      {
+        "satuan_baku": "ml",
+        "baseline": "rata2_4_minggu",
+        "n_baris_test": 44,
+        "MAE": 1802.2,
+        "RMSE": 2447.5,
+        "rata2_target": 2190.5
+      }
+    ]
+  },
+  "validasi_independen_outlier": [
     {
-      "satuan_baku": "butir",
-      "baseline": "naif_minggu_lalu",
-      "n_baris_test": 11,
-      "MAE": 18.5,
-      "RMSE": 23.7,
-      "rata2_target": 18.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_10_kurang_nol",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 88,
+      "recall_pct": 100.0
     },
     {
-      "satuan_baku": "butir",
-      "baseline": "rata2_4_minggu",
-      "n_baris_test": 11,
-      "MAE": 17.9,
-      "RMSE": 21.1,
-      "rata2_target": 18.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_2_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 87,
+      "tertangkap": 0,
+      "recall_pct": 0.0
     },
     {
-      "satuan_baku": "g",
-      "baseline": "naif_minggu_lalu",
-      "n_baris_test": 517,
-      "MAE": 1320.9,
-      "RMSE": 3295.4,
-      "rata2_target": 1900.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_3",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 88,
+      "recall_pct": 100.0
     },
     {
-      "satuan_baku": "g",
-      "baseline": "rata2_4_minggu",
-      "n_baris_test": 517,
-      "MAE": 1087.2,
-      "RMSE": 2837.8,
-      "rata2_target": 1900.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_10_dua_berurutan",
+      "diharapkan_tertangkap": true,
+      "n": 40,
+      "tertangkap": 40,
+      "recall_pct": 100.0
     },
     {
-      "satuan_baku": "lembar",
-      "baseline": "naif_minggu_lalu",
-      "n_baris_test": 11,
-      "MAE": 20.7,
-      "RMSE": 25.7,
-      "rata2_target": 24.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_10_salah_ketik_nol",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 88,
+      "recall_pct": 100.0
     },
     {
-      "satuan_baku": "lembar",
-      "baseline": "rata2_4_minggu",
-      "n_baris_test": 11,
-      "MAE": 15.3,
-      "RMSE": 19.1,
-      "rata2_target": 24.5
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_1_5_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 88,
+      "tertangkap": 0,
+      "recall_pct": 0.0
     },
     {
-      "satuan_baku": "ml",
-      "baseline": "naif_minggu_lalu",
-      "n_baris_test": 44,
-      "MAE": 2187.5,
-      "RMSE": 3108.0,
-      "rata2_target": 2014.8
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_2_5",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 88,
+      "recall_pct": 100.0
     },
     {
-      "satuan_baku": "ml",
-      "baseline": "rata2_4_minggu",
-      "n_baris_test": 44,
-      "MAE": 1748.1,
-      "RMSE": 2333.9,
-      "rata2_target": 2014.8
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_3",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 88,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:penuh (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 432,
+      "tertangkap": 432,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:tepi_akhir (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 26,
+      "tertangkap": 26,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:tepi_awal (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 22,
+      "tertangkap": 22,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "titik bersih (alarm palsu)",
+      "diharapkan_tertangkap": false,
+      "n": 19872,
+      "tertangkap": 3,
+      "recall_pct": 0.02
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "PRECISION semua flag",
+      "diharapkan_tertangkap": null,
+      "n": 483,
+      "tertangkap": 480,
+      "recall_pct": 99.4
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_10_kurang_nol",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 82,
+      "recall_pct": 93.2
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_2_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 87,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_3",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 87,
+      "recall_pct": 98.9
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_10_dua_berurutan",
+      "diharapkan_tertangkap": true,
+      "n": 40,
+      "tertangkap": 40,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_10_salah_ketik_nol",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 80,
+      "recall_pct": 90.9
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_1_5_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 88,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_2_5",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 86,
+      "recall_pct": 97.7
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_3",
+      "diharapkan_tertangkap": true,
+      "n": 88,
+      "tertangkap": 82,
+      "recall_pct": 93.2
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:penuh (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 432,
+      "tertangkap": 431,
+      "recall_pct": 99.8
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:tepi_akhir (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 26,
+      "tertangkap": 26,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:tepi_awal (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 22,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "titik bersih (alarm palsu)",
+      "diharapkan_tertangkap": false,
+      "n": 19872,
+      "tertangkap": 3,
+      "recall_pct": 0.02
+    },
+    {
+      "skenario": "seri_sintetis_baru",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "PRECISION semua flag",
+      "diharapkan_tertangkap": null,
+      "n": 460,
+      "tertangkap": 457,
+      "recall_pct": 99.3
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_10_kurang_nol",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 94,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_2_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 93,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "bagi_3",
+      "diharapkan_tertangkap": true,
+      "n": 93,
+      "tertangkap": 93,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_10_dua_berurutan",
+      "diharapkan_tertangkap": true,
+      "n": 42,
+      "tertangkap": 42,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_10_salah_ketik_nol",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 94,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_1_5_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 93,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_2_5",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 94,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "kali_3",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 94,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:penuh (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 452,
+      "tertangkap": 452,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:tepi_akhir (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 29,
+      "tertangkap": 29,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "posisi:tepi_awal (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 30,
+      "tertangkap": 30,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "titik bersih (alarm palsu)",
+      "diharapkan_tertangkap": false,
+      "n": 21141,
+      "tertangkap": 5,
+      "recall_pct": 0.02
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "dua_sisi (cleaning)",
+      "kelompok": "PRECISION semua flag",
+      "diharapkan_tertangkap": null,
+      "n": 516,
+      "tertangkap": 511,
+      "recall_pct": 99.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_10_kurang_nol",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 88,
+      "recall_pct": 93.6
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_2_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 93,
+      "tertangkap": 2,
+      "recall_pct": 2.2
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "bagi_3",
+      "diharapkan_tertangkap": true,
+      "n": 93,
+      "tertangkap": 85,
+      "recall_pct": 91.4
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_10_dua_berurutan",
+      "diharapkan_tertangkap": true,
+      "n": 42,
+      "tertangkap": 42,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_10_salah_ketik_nol",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 89,
+      "recall_pct": 94.7
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_1_5_di_bawah_ambang",
+      "diharapkan_tertangkap": false,
+      "n": 93,
+      "tertangkap": 1,
+      "recall_pct": 1.1
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_2_5",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 88,
+      "recall_pct": 93.6
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "kali_3",
+      "diharapkan_tertangkap": true,
+      "n": 94,
+      "tertangkap": 87,
+      "recall_pct": 92.6
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:penuh (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 452,
+      "tertangkap": 450,
+      "recall_pct": 99.6
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:tepi_akhir (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 29,
+      "tertangkap": 29,
+      "recall_pct": 100.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "posisi:tepi_awal (anomali yang diharapkan tertangkap)",
+      "diharapkan_tertangkap": true,
+      "n": 30,
+      "tertangkap": 0,
+      "recall_pct": 0.0
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "titik bersih (alarm palsu)",
+      "diharapkan_tertangkap": false,
+      "n": 21141,
+      "tertangkap": 2,
+      "recall_pct": 0.01
+    },
+    {
+      "skenario": "injeksi_ke_riwayat_bersih",
+      "varian": "kausal (fitur/real-time)",
+      "kelompok": "PRECISION semua flag",
+      "diharapkan_tertangkap": null,
+      "n": 484,
+      "tertangkap": 482,
+      "recall_pct": 99.6
+    }
+  ],
+  "sensitivitas_ambang": [
+    {
+      "ambang_atas": 1.5,
+      "ambang_bawah": 0.67,
+      "dipakai_pipeline": false,
+      "recall_semua_anomali_pct": 91.6,
+      "recall_anomali_besar_pct": 100.0,
+      "alarm_palsu": 8,
+      "precision_pct": 98.7
+    },
+    {
+      "ambang_atas": 2.0,
+      "ambang_bawah": 0.4,
+      "dipakai_pipeline": true,
+      "recall_semua_anomali_pct": 73.3,
+      "recall_anomali_besar_pct": 100.0,
+      "alarm_palsu": 3,
+      "precision_pct": 99.4
+    },
+    {
+      "ambang_atas": 3.0,
+      "ambang_bawah": 0.33,
+      "dipakai_pipeline": false,
+      "recall_semua_anomali_pct": 44.3,
+      "recall_anomali_besar_pct": 60.4,
+      "alarm_palsu": 2,
+      "precision_pct": 99.3
     }
   ]
 }

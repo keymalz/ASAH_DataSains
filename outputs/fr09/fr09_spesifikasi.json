@@ -1,0 +1,54 @@
+{
+  "nama_dataset": "fr09_kuantitas_mingguan.csv",
+  "label_data": "DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant",
+  "is_simulasi": true,
+  "grain": "satu baris per id_bahan per minggu (Senin)",
+  "target": {
+    "kolom": "target_kuantitas_diminta",
+    "arti": "total kuantitas_diminta bahan itu pada minggu tsb, satuan = satuan_baku"
+  },
+  "fitur_boleh": [
+    "id_bahan",
+    "lag_1",
+    "lag_2",
+    "rata2_4_minggu_sebelumnya",
+    "harga_median_penawaran_minggu_lalu",
+    "bulan",
+    "is_ramadan"
+  ],
+  "kolom_bukan_fitur": {
+    "info_n_item_minggu_target": "dihitung dari minggu target itu sendiri (bocor bila dipakai sebagai fitur)",
+    "minggu": "hanya untuk mengurutkan dan split waktu",
+    "minggu_lengkap": "penanda kualitas; baris False tidak ikut train/test",
+    "split": "penanda pembagian data",
+    "satuan_baku": "kunci evaluasi per satuan (bukan fitur numerik)",
+    "sumber_data": "provenance"
+  },
+  "split": {
+    "aturan": "berdasarkan waktu; 20% minggu LENGKAP terakhir = test",
+    "cutoff_test_mulai": "2026-09-14",
+    "train_minggu": [
+      "2025-12-01",
+      "2026-09-07"
+    ],
+    "test_minggu": [
+      "2026-09-14",
+      "2026-11-23"
+    ],
+    "baris_per_split": {
+      "train": 2173,
+      "test": 583,
+      "dikecualikan_minggu_tidak_lengkap": 53
+    }
+  },
+  "aturan_pakai": [
+    "Jangan memakai baris test untuk tuning/pemilihan fitur. Untuk tuning pakai validasi waktu DI DALAM train (mis. TimeSeriesSplit atau 8 minggu terakhir train sebagai validasi).",
+    "Encoder/scaler (mis. one-hot id_bahan, StandardScaler) di-fit pada train saja.",
+    "Lag di baris test memakai target asli minggu sebelumnya = skenario prediksi 1 minggu ke depan dengan asumsi permintaan minggu lalu sudah diketahui.",
+    "Laporkan MAE/RMSE per satuan_baku (g, ml, butir, lembar); jangan dirata-rata lintas satuan.",
+    "Baris lag_1/lag_2/rata2 kosong (minggu awal) dibuang atau diisi dengan aturan yang di-fit di train.",
+    "Metrik ini mengukur kemampuan meniru aturan simulator, BUKAN akurasi di dapur Sultaf."
+  ],
+  "audit_kebocoran": "reports/audit_kebocoran_fr09.csv",
+  "dibuat_pada": "2026-12-04T17:18:44+07:00"
+}

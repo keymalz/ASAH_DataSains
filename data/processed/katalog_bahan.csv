@@ -1,62 +1,62 @@
-id_bahan,nama_bahan,alias_nama,spesifikasi,satuan_baku,dimensi_satuan,kategori,sumber_data,is_dummy,sumber_baris_excel
-B001,Beras basmati,basmati|beras india|beras panjang|nasi basmati,"Long grain, impor India/Pakistan, kemasan 1-5 kg",g,massa,bahan_pokok_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,2
-B002,Beras putih,beras|beras biasa|beras pulen|beras lokal,Beras medium/premium lokal,g,massa,bahan_pokok,"SINTETIS_v1 (Claude, 2 Des 2026)",True,3
-B003,Daging kambing,kambing|daging domba|mutton|iga kambing,"Potongan campur paha/iga, segar",g,massa,daging,"SINTETIS_v1 (Claude, 2 Des 2026)",True,4
-B004,Daging sapi,sapi|daging|has dalam|daging giling,"Potongan has luar / giling, segar",g,massa,daging,"SINTETIS_v1 (Claude, 2 Des 2026)",True,5
-B005,Ayam broiler,ayam|ayam potong|ayam negeri|chicken,"Karkas utuh 1-1,2 kg, dipotong",g,massa,unggas,"SINTETIS_v1 (Claude, 2 Des 2026)",True,6
-B006,Kapulaga hijau,kapulaga india|cardamom|hel|kapol ijo|kapulogo ijo,"Biji utuh hijau, impor India/Guatemala",g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,7
-B007,Kapulaga lokal,kapulaga putih|kapol|kapulogo|kapulaga jawa,"Biji utuh putih, lokal",g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,8
-B008,Kayu manis batang,kayu manis|cinnamon|kayumanis|dalchini,Batang/kulit kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,9
-B009,Cengkeh,cengkih|clove|cengke,Bunga kering utuh,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,10
-B010,Jintan putih,jinten|jintan|cumin|kammun,Biji utuh,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,11
-B011,Ketumbar biji,ketumbar|tumbar|coriander seed,Biji utuh kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,12
-B012,Lada hitam,merica hitam|black pepper|lada|mrico ireng,Butiran utuh,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,13
-B013,Kunyit bubuk,kunyit|kurkuma|turmeric|kunir bubuk,Bubuk kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,14
-B014,Pala biji,pala|nutmeg|biji pala,Biji utuh tanpa fuli,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,15
-B015,Bunga lawang,pekak|star anise|adas bintang,Utuh kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,16
-B016,Loomi (lemon kering),loomi|lumi|jeruk kering|limau kering|black lime,"Utuh kering, impor Timur Tengah",g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,18
-B017,Saffron,safron|kunyit iran|za'faran|zafaran,"Benang, impor Iran/Spanyol",g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,19
-B018,Bumbu baharat,baharat|bumbu kabsah|bumbu arab|bumbu kebuli instan,Bubuk campuran rempah Timur Tengah,g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,20
-B019,Sumac,sumak|summaq,Bubuk merah asam,g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,21
-B020,Za'atar,zaatar|zatar|thyme arab,"Campuran thyme, wijen, sumac",g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,22
-B021,Paprika bubuk,paprika|paprika powder,"Bubuk, kemasan botol",g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,23
-B022,Minyak samin,samin|ghee|minyak samin onta|mentega samin,Ghee/samin kaleng 1-2 kg,g,massa,minyak_lemak,"SINTETIS_v1 (Claude, 2 Des 2026)",True,24
-B023,Minyak zaitun,olive oil|zaitun|minyak zaitun extra virgin,"Extra virgin / pomace, botol",ml,volume,minyak_lemak,"SINTETIS_v1 (Claude, 2 Des 2026)",True,25
-B024,Minyak goreng,minyak|minyak sawit|migor,Sawit kemasan,ml,volume,minyak_lemak,"SINTETIS_v1 (Claude, 2 Des 2026)",True,26
-B025,Bawang bombay,bombay|onion|bawang bombai,"Ukuran sedang, kuning",g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,28
-B026,Bawang putih,bawput|garlic|bawang puteh,"Kating/sinco, kupas belum",g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,29
-B027,Bawang merah,bawmer|brambang|shallot,Lokal Brebes/Nganjuk,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,30
-B028,Tomat,tomato|tomat merah,Tomat sayur segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,31
-B029,Wortel,carrot|wortel lokal,Segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,32
-B030,Kentang,potato|kentang dieng,Kentang sayur ukuran sedang,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,33
-B031,Cabai merah besar,cabe merah|cabai merah|lombok abang|cabe besar,Segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,34
-B032,Cabai rawit,cabe rawit|rawit|lombok rawit|cengek,Rawit merah/hijau segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,35
-B033,Jeruk nipis,nipis|jeruk pecel|lime,,g,massa,buah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,36
-B034,Lemon,lemon lokal|jeruk lemon|lemon import,Segar,g,massa,buah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,37
-B035,Kacang arab,chickpea|kacang garbanzo|hummus kering|kacang humus,"Kering, impor",g,massa,kacang_biji,"SINTETIS_v1 (Claude, 2 Des 2026)",True,38
-B036,Tahini,pasta wijen|tahina|selai wijen,"Pasta wijen, jar 250-500 g",g,massa,olahan_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,39
-B037,Wijen putih,wijen|sesame,Biji sangrai/mentah,g,massa,kacang_biji,"SINTETIS_v1 (Claude, 2 Des 2026)",True,40
-B038,Kismis,kismis hitam|raisin|anggur kering,"Kering, curah",g,massa,buah_kering,"SINTETIS_v1 (Claude, 2 Des 2026)",True,41
-B039,Almond,almon|kacang almond,Utuh/slice tanpa kulit,g,massa,kacang_biji,"SINTETIS_v1 (Claude, 2 Des 2026)",True,42
-B040,Kurma,kurma sukari|kurma tunis|dates|tamar,Kurma curah/kotak,g,massa,buah_kering,"SINTETIS_v1 (Claude, 2 Des 2026)",True,44
-B041,Terong ungu,terong|terung|eggplant|terong panjang,Segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,45
-B042,Peterseli,parsley|seledri arab|daun peterseli,Daun segar,g,massa,sayur_daun,"SINTETIS_v1 (Claude, 2 Des 2026)",True,46
-B043,Daun mint,mint|pudina|daun mentol|na'na,Daun segar,g,massa,sayur_daun,"SINTETIS_v1 (Claude, 2 Des 2026)",True,47
-B044,Timun,mentimun|ketimun|cucumber,Segar,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,48
-B045,Selada,lettuce|selada keriting|daun selada|romaine,Segar,g,massa,sayur_daun,"SINTETIS_v1 (Claude, 2 Des 2026)",True,49
-B046,Tepung terigu,terigu|tepung|tepung protein sedang|segitiga,"Protein sedang, 1 kg",g,massa,bahan_pokok,"SINTETIS_v1 (Claude, 2 Des 2026)",True,50
-B047,Telur ayam,telur|telor|endog|eggs,"Telur ayam ras, ~16 butir/kg",butir,jumlah:butir,unggas,"SINTETIS_v1 (Claude, 2 Des 2026)",True,51
-B048,Susu cair,susu|susu full cream|susu uht|milk,UHT full cream,ml,volume,susu_olahan,"SINTETIS_v1 (Claude, 2 Des 2026)",True,52
-B049,Yoghurt plain,yogurt|yoghurt|laban|susu asam,Plain tanpa gula,g,massa,susu_olahan,"SINTETIS_v1 (Claude, 2 Des 2026)",True,53
-B050,Mentega,butter|margarin|mentega tawar,Butter/blue band,g,massa,minyak_lemak,"SINTETIS_v1 (Claude, 2 Des 2026)",True,54
-B051,Gula pasir,gula|gula putih|sugar,Kristal putih,g,massa,bahan_pokok,"SINTETIS_v1 (Claude, 2 Des 2026)",True,55
-B052,Garam,garam dapur|uyah|salt,Garam halus beryodium,g,massa,bahan_pokok,"SINTETIS_v1 (Claude, 2 Des 2026)",True,56
-B053,Teh hitam,teh|teh seduh|teh tubruk|black tea,Teh hitam curah/seduh,g,massa,minuman,"SINTETIS_v1 (Claude, 2 Des 2026)",True,57
-B054,Kopi arab,qahwa|kopi arabi|kopi kapulaga|gahwa,Bubuk sangrai ringan khas Arab,g,massa,minuman,"SINTETIS_v1 (Claude, 2 Des 2026)",True,58
-B055,Jahe,jahe emprit|ginger|jae,,g,massa,sayur,"SINTETIS_v1 (Claude, 2 Des 2026)",True,59
-B056,Roti pita,khubz|roti arab|pita bread|roti kebab,Isi 5 lembar per pak,lembar,jumlah:lembar,roti,"SINTETIS_v1 (Claude, 2 Des 2026)",True,60
-B057,Habbatussauda,jintan hitam|black seed|habbat|nigella,Biji utuh,g,massa,rempah_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,61
-B058,Ketumbar bubuk,ketumbar halus|tumbar bubuk,Bubuk kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,62
-B059,Cabai bubuk,cabe bubuk|chili powder|bubuk cabe,Bubuk kering,g,massa,rempah,"SINTETIS_v1 (Claude, 2 Des 2026)",True,63
-B060,Santan,santen|santan kara|santan kelapa,Santan kemasan 65 ml / 1 liter,ml,volume,bahan_pokok,"SINTETIS_v1 (Claude, 2 Des 2026)",True,64
-B061,Air mawar,rose water|ma'ward|air bunga mawar,"Botol 250 ml, impor",ml,volume,olahan_impor,"SINTETIS_v1 (Claude, 2 Des 2026)",True,65
+id_bahan,nama_bahan,alias_nama,spesifikasi,satuan_baku,dimensi_satuan,kategori,sumber_kategori,sumber_data,is_dummy,sumber_baris_excel,sumber_baris_excel_digabung
+B001,Beras basmati,basmati|beras india|beras panjang|nasi basmati,"Long grain, impor India/Pakistan, kemasan 1-5 kg",g,massa,bahan_pokok_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,2,
+B002,Beras putih,beras|beras biasa|beras pulen|beras lokal,Beras medium/premium lokal,g,massa,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,3,
+B003,Daging kambing,kambing|daging domba|mutton|iga kambing,"Potongan campur paha/iga, segar",g,massa,daging,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,4,
+B004,Daging sapi,sapi|daging|has dalam|daging giling,"Potongan has luar / giling, segar",g,massa,daging,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,5,
+B005,Ayam broiler,ayam|ayam potong|ayam negeri|chicken,"Karkas utuh 1-1,2 kg, dipotong",g,massa,unggas,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,6,
+B006,Kapulaga hijau,kapulaga india|cardamom|hel|kapol ijo|kapulogo ijo,"Biji utuh hijau, impor India/Guatemala",g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,7,
+B007,Kapulaga lokal,kapulaga putih|kapol|kapulogo|kapulaga jawa,"Biji utuh putih, lokal",g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,8,
+B008,Kayu manis batang,kayu manis|cinnamon|kayumanis|dalchini,Batang/kulit kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,9,
+B009,Cengkeh,cengkih|clove|cengke,Bunga kering utuh,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,10,
+B010,Jintan putih,jinten|jintan|cumin|kammun,Biji utuh,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,11,
+B011,Ketumbar biji,ketumbar|tumbar|coriander seed,Biji utuh kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,12,
+B012,Lada hitam,merica hitam|black pepper|lada|mrico ireng,Butiran utuh,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,13,
+B013,Kunyit bubuk,kunyit|kurkuma|turmeric|kunir bubuk,Bubuk kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,14,
+B014,Pala biji,pala|nutmeg|biji pala,Biji utuh tanpa fuli,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,15,
+B015,Bunga lawang,pekak|star anise|adas bintang,Utuh kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,16,"16,17"
+B016,Loomi (lemon kering),loomi|lumi|jeruk kering|limau kering|black lime,"Utuh kering, impor Timur Tengah",g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,18,
+B017,Saffron,safron|kunyit iran|za'faran|zafaran,"Benang, impor Iran/Spanyol",g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,19,
+B018,Bumbu baharat,baharat|bumbu kabsah|bumbu arab|bumbu kebuli instan,Bubuk campuran rempah Timur Tengah,g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,20,
+B019,Sumac,sumak|summaq,Bubuk merah asam,g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,21,
+B020,Za'atar,zaatar|zatar|thyme arab,"Campuran thyme, wijen, sumac",g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,22,
+B021,Paprika bubuk,paprika|paprika powder,"Bubuk, kemasan botol",g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,23,
+B022,Minyak samin,samin|ghee|minyak samin onta|mentega samin,Ghee/samin kaleng 1-2 kg,g,massa,minyak_lemak,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,24,
+B023,Minyak zaitun,olive oil|zaitun|minyak zaitun extra virgin,"Extra virgin / pomace, botol",ml,volume,minyak_lemak,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,25,
+B024,Minyak goreng,minyak|minyak sawit|migor,Sawit kemasan,ml,volume,minyak_lemak,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,26,"26,27"
+B025,Bawang bombay,bombay|onion|bawang bombai,"Ukuran sedang, kuning",g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,28,
+B026,Bawang putih,bawput|garlic|bawang puteh,"Kating/sinco, kupas belum",g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,29,
+B027,Bawang merah,bawmer|brambang|shallot,Lokal Brebes/Nganjuk,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,30,
+B028,Tomat,tomato|tomat merah,Tomat sayur segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,31,
+B029,Wortel,carrot|wortel lokal,Segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,32,
+B030,Kentang,potato|kentang dieng,Kentang sayur ukuran sedang,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,33,
+B031,Cabai merah besar,cabe merah|cabai merah|lombok abang|cabe besar,Segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,34,
+B032,Cabai rawit,cabe rawit|rawit|lombok rawit|cengek,Rawit merah/hijau segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,35,
+B033,Jeruk nipis,nipis|jeruk pecel|lime,,g,massa,buah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,36,
+B034,Lemon,lemon lokal|jeruk lemon|lemon import,Segar,g,massa,buah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,37,
+B035,Kacang arab,chickpea|kacang garbanzo|hummus kering|kacang humus,"Kering, impor",g,massa,kacang_biji,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,38,
+B036,Tahini,pasta wijen|tahina|selai wijen,"Pasta wijen, jar 250-500 g",g,massa,olahan_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,39,
+B037,Wijen putih,wijen|sesame,Biji sangrai/mentah,g,massa,kacang_biji,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,40,
+B038,Kismis,kismis hitam|raisin|anggur kering,"Kering, curah",g,massa,buah_kering,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,41,
+B039,Almond,almon|kacang almond,Utuh/slice tanpa kulit,g,massa,kacang_biji,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,42,"42,43"
+B040,Kurma,kurma sukari|kurma tunis|dates|tamar,Kurma curah/kotak,g,massa,buah_kering,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,44,
+B041,Terong ungu,terong|terung|eggplant|terong panjang,Segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,45,
+B042,Peterseli,parsley|seledri arab|daun peterseli,Daun segar,g,massa,sayur_daun,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,46,
+B043,Daun mint,mint|pudina|daun mentol|na'na,Daun segar,g,massa,sayur_daun,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,47,
+B044,Timun,mentimun|ketimun|cucumber,Segar,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,48,
+B045,Selada,lettuce|selada keriting|daun selada|romaine,Segar,g,massa,sayur_daun,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,49,
+B046,Tepung terigu,terigu|tepung|tepung protein sedang|segitiga,"Protein sedang, 1 kg",g,massa,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,50,
+B047,Telur ayam,telur|telor|endog|eggs,"Telur ayam ras, ~16 butir/kg",butir,jumlah:butir,unggas,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,51,
+B048,Susu cair,susu|susu full cream|susu uht|milk,UHT full cream,ml,volume,susu_olahan,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,52,
+B049,Yoghurt plain,yogurt|yoghurt|laban|susu asam,Plain tanpa gula,g,massa,susu_olahan,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,53,
+B050,Mentega,butter|margarin|mentega tawar,Butter/blue band,g,massa,minyak_lemak,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,54,
+B051,Gula pasir,gula|gula putih|sugar,Kristal putih,g,massa,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,55,
+B052,Garam,garam dapur|uyah|salt,Garam halus beryodium,g,massa,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,56,
+B053,Teh hitam,teh|teh seduh|teh tubruk|black tea,Teh hitam curah/seduh,g,massa,minuman,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,57,
+B054,Kopi arab,qahwa|kopi arabi|kopi kapulaga|gahwa,Bubuk sangrai ringan khas Arab,g,massa,minuman,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,58,
+B055,Jahe,jahe emprit|ginger|jae,,g,massa,sayur,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,59,
+B056,Roti pita,khubz|roti arab|pita bread|roti kebab,Isi 5 lembar per pak,lembar,jumlah:lembar,roti,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,60,
+B057,Habbatussauda,jintan hitam|black seed|habbat|nigella,Biji utuh,g,massa,rempah_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,61,
+B058,Ketumbar bubuk,ketumbar halus|tumbar bubuk,Bubuk kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,62,
+B059,Cabai bubuk,cabe bubuk|chili powder|bubuk cabe,Bubuk kering,g,massa,rempah,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,63,
+B060,Santan,santen|santan kara|santan kelapa,Santan kemasan 65 ml / 1 liter,ml,volume,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,64,
+B061,Air mawar,rose water|ma'ward|air bunga mawar,"Botol 250 ml, impor",ml,volume,olahan_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah),"SINTETIS_v1 (Claude, 2 Des 2026)",True,65,

@@ -1,4 +1,5 @@
-# Konversi kemasan/berat yang TIDAK bisa diturunkan dari satuan (mis. kg telur -> butir).
-# Isi hanya bila ada sumber yang bisa dipertanggungjawabkan (nota, label kemasan, konfirmasi Sultaf).
-# faktor = berapa satuan baku dalam 1 satuan harga. Contoh: B047,kg,butir,16,"asumsi v1 sintetis" (BELUM disetujui).
-id_bahan,dari_satuan,ke_satuan,faktor,sumber
+# Konversi kemasan/berat yang TIDAK bisa diturunkan dari satuan (mis. kg telur -> butir, pak roti pita -> lembar).
+# Keputusan supervisor Phase 2: menebak konversi ini DITOLAK. Baris hanya dipakai bila status_persetujuan = DISETUJUI
+# dan kolom sumber terisi (nota, label kemasan, atau konfirmasi tertulis Sultaf). Baris lain diabaikan dan dicatat di laporan QA.
+# faktor = berapa satuan baku dalam 1 satuan harga. Contoh format (JANGAN diisi tanpa sumber): B047,kg,butir,<angka>,<sumber>,DISETUJUI
+id_bahan,dari_satuan,ke_satuan,faktor,sumber,status_persetujuan

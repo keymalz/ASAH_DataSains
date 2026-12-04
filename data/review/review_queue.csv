@@ -21,107 +21,107 @@ Komposisi Resep,208,R020/B004,satuan_di_jumlah_beda_kolom,"jumlah='1.2 kg', kolo
 Komposisi Resep,213,R020/B044,satuan_di_jumlah_beda_kolom,"jumlah='0.2 kg', kolom satuan='g'","aturan: satuan yang menempel di angka dipakai, lalu dikonversi ke satuan baku"
 Supplier dan Penawaran,644 baris,B047,konversi_tidak_sah,harga per kg tidak bisa dikonversi ke butir tanpa data berat/isi kemasan,harga asli disimpan; harga_per_satuan_baku kosong. Isi config/konversi_khusus.csv bila ada sumber resmi
 Supplier dan Penawaran,53 baris,B056,konversi_tidak_sah,harga per pak tidak bisa dikonversi ke lembar tanpa data berat/isi kemasan,harga asli disimpan; harga_per_satuan_baku kosong. Isi config/konversi_khusus.csv bila ada sumber resmi
-Supplier dan Penawaran,261,T01/B007/2026-10-19,harga_outlier,"harga=33,300, rasio ke median lokal=2.77",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,405,T01/B011/2026-06-15,harga_outlier,"harga=500, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,658,T01/B018/2026-02-23,harga_outlier,"harga=2,050, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,1185,T01/B034/2025-12-22,harga_outlier,"harga=4,700, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,1574,T01/B045/2026-04-20,harga_outlier,"harga=3,100, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,1728,T01/B052/2026-03-09,harga_outlier,"harga=37,700, rasio ke median lokal=3.77",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,2960,T02/B046/2026-03-16,harga_outlier,"harga=1,300, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,3001,T02/B047/2025-12-15,harga_outlier,"harga=3,300, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,3239,T02/B058/2026-05-18,harga_outlier,"harga=700, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,3272,T02/B060/2025-12-29,harga_outlier,"harga=83,400, rasio ke median lokal=3.03",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,3785,T03/B013/2026-07-20,harga_outlier,"harga=33,800, rasio ke median lokal=3.98",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4077,T03/B028/2026-01-05,harga_outlier,"harga=1,550, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4249,T03/B031/2026-03-30,harga_outlier,"harga=227,200, rasio ke median lokal=4.21",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4530,T03/B044/2026-06-15,harga_outlier,"harga=25,600, rasio ke median lokal=2.77",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4677,T03/B058/2026-03-09,harga_outlier,"harga=650, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4890,T04/B005/2026-02-16,harga_outlier,"harga=144,300, rasio ke median lokal=3.75",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4904,T04/B005/2026-05-18,harga_outlier,"harga=3,700, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,4967,T04/B007/2026-07-13,harga_outlier,"harga=1,100, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,5059,T04/B009/2026-03-30,harga_outlier,"harga=53,100, rasio ke median lokal=3.22",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,5096,T04/B009/2026-11-30,harga_outlier,"harga=61,800, rasio ke median lokal=3.86",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,5369,T04/B015/2025-12-22,harga_outlier,"harga=1,350, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,5517,T04/B024/2026-10-12,harga_outlier,"harga=58,200, rasio ke median lokal=3.42",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,5872,T04/B032/2026-06-08,harga_outlier,"harga=165,000, rasio ke median lokal=2.89",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6032,T04/B037/2026-06-01,harga_outlier,"harga=4,700, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6122,T04/B042/2026-02-09,harga_outlier,"harga=850, rasio ke median lokal=0.11",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6162,T04/B042/2026-11-16,harga_outlier,"harga=31,100, rasio ke median lokal=3.66",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6386,T04/B047/2026-01-19,harga_outlier,"harga=76,300, rasio ke median lokal=2.68",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6410,T04/B047/2026-07-06,harga_outlier,"harga=2,950, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6472,T04/B051/2026-09-07,harga_outlier,"harga=1,700, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6758,T05/B003/2025-12-29,harga_outlier,"harga=518,900, rasio ke median lokal=3.73",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6771,T05/B003/2026-03-30,harga_outlier,"harga=625,300, rasio ke median lokal=4.05",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,6915,T05/B008/2025-12-15,harga_outlier,"harga=29,000, rasio ke median lokal=3.41",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7169,T05/B013/2026-09-07,harga_outlier,"harga=29,900, rasio ke median lokal=3.62",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7367,T05/B024/2026-06-01,harga_outlier,"harga=67,400, rasio ke median lokal=3.85",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7557,T05/B029/2025-12-29,harga_outlier,"harga=38,200, rasio ke median lokal=3.00",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7582,T05/B029/2026-06-22,harga_outlier,"harga=39,800, rasio ke median lokal=2.89",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7725,T05/B032/2026-03-02,harga_outlier,"harga=229,100, rasio ke median lokal=3.15",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,7834,T05/B041/2026-03-16,harga_outlier,"harga=47,200, rasio ke median lokal=3.63",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,8629,T06/B013/2026-02-09,harga_outlier,"harga=800, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,8757,T06/B015/2026-07-13,harga_outlier,"harga=1,550, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9055,T06/B029/2026-02-23,harga_outlier,"harga=34,000, rasio ke median lokal=2.83",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9085,T06/B029/2026-09-07,harga_outlier,"harga=36,500, rasio ke median lokal=3.11",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9307,T06/B041/2026-10-12,harga_outlier,"harga=39,600, rasio ke median lokal=3.52",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9373,T06/B044/2026-01-05,harga_outlier,"harga=1,000, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9470,T06/B045/2026-11-02,harga_outlier,"harga=3,000, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9570,T06/B047/2026-09-14,harga_outlier,"harga=2,650, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,9781,T06/B059/2026-08-31,harga_outlier,"harga=40,600, rasio ke median lokal=3.38",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,10131,T07/B010/2026-02-23,harga_outlier,"harga=1,100, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,10643,T07/B027/2026-10-12,harga_outlier,"harga=4,100, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,10770,T07/B033/2026-02-23,harga_outlier,"harga=2,250, rasio ke median lokal=0.12",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,10842,T07/B037/2026-07-06,harga_outlier,"harga=5,250, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,10996,T07/B052/2026-05-25,harga_outlier,"harga=30,500, rasio ke median lokal=2.77",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11072,T07/B060/2026-11-02,harga_outlier,"harga=79,000, rasio ke median lokal=2.63",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11078,T08/B002/2025-12-08,harga_outlier,"harga=53,500, rasio ke median lokal=3.24",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11663,T08/B027/2026-10-26,harga_outlier,"harga=5,100, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11754,T08/B031/2026-07-06,harga_outlier,"harga=3,950, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11857,T08/B041/2026-06-15,harga_outlier,"harga=1,350, rasio ke median lokal=0.11",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,11917,T08/B044/2026-08-03,harga_outlier,"harga=31,900, rasio ke median lokal=3.65",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,12193,T08/B059/2026-09-21,harga_outlier,"harga=1,400, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,12562,T09/B010/2026-08-10,harga_outlier,"harga=40,000, rasio ke median lokal=3.02",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,12901,T09/B027/2026-11-23,harga_outlier,"harga=4,600, rasio ke median lokal=0.08",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,13186,T09/B044/2026-03-30,harga_outlier,"harga=1,050, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,13201,T09/B044/2026-07-13,harga_outlier,"harga=39,800, rasio ke median lokal=3.62",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,13349,T09/B052/2026-03-30,harga_outlier,"harga=40,900, rasio ke median lokal=3.72",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,13602,T10/B005/2025-12-08,harga_outlier,"harga=4,540, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,14784,T10/B048/2026-01-19,harga_outlier,"harga=76,000, rasio ke median lokal=3.34",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,14797,T10/B048/2026-04-20,harga_outlier,"harga=69,700, rasio ke median lokal=2.99",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,14887,T10/B050/2025-12-22,harga_outlier,"harga=305,500, rasio ke median lokal=2.83",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15020,T10/B052/2026-06-08,harga_outlier,"harga=1,150, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15075,T10/B053/2026-06-15,harga_outlier,"harga=1,270, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15407,T11/B004/2026-09-21,harga_outlier,"harga=635,400, rasio ke median lokal=4.19",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15564,T11/B012/2026-08-24,harga_outlier,"harga=1,770, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15569,T11/B012/2026-09-28,harga_outlier,"harga=51,000, rasio ke median lokal=2.99",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15570,T11/B012/2026-10-05,harga_outlier,"harga=1,710, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15879,T11/B026/2026-08-03,harga_outlier,"harga=206,700, rasio ke median lokal=4.39",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,15946,T11/B027/2026-10-26,harga_outlier,"harga=4,350, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,16766,T11/B051/2026-02-16,harga_outlier,"harga=81,100, rasio ke median lokal=4.02",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,17547,T12/B021/2026-10-12,harga_outlier,"harga=1,690, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18146,T12/B034/2026-11-30,harga_outlier,"harga=4,790, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18283,T12/B042/2026-06-15,harga_outlier,"harga=910, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18517,T12/B046/2026-11-09,harga_outlier,"harga=43,700, rasio ke median lokal=2.87",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18528,T12/B047/2026-01-19,harga_outlier,"harga=3,050, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18687,T12/B050/2026-01-05,harga_outlier,"harga=10,720, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18773,T12/B051/2026-08-24,harga_outlier,"harga=80,900, rasio ke median lokal=4.00",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18803,T12/B052/2026-03-16,harga_outlier,"harga=34,600, rasio ke median lokal=3.19",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,18811,T12/B052/2026-05-11,harga_outlier,"harga=34,100, rasio ke median lokal=3.07",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,19057,T12/B060/2025-12-15,harga_outlier,"harga=110,000, rasio ke median lokal=3.41",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,19127,T13/B001/2026-04-13,harga_outlier,"harga=5,110, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,19708,T13/B025/2026-03-16,harga_outlier,"harga=80,500, rasio ke median lokal=3.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,19825,T13/B027/2026-05-11,harga_outlier,"harga=137,300, rasio ke median lokal=3.55",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,20087,T13/B034/2026-03-23,harga_outlier,"harga=3,690, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,20380,T13/B044/2026-09-07,harga_outlier,"harga=780, rasio ke median lokal=0.09",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,20571,T13/B049/2026-03-30,harga_outlier,"harga=124,100, rasio ke median lokal=2.93",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,20661,T13/B050/2026-11-30,harga_outlier,"harga=236,400, rasio ke median lokal=2.51",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,20859,T13/B058/2026-08-03,harga_outlier,"harga=23,200, rasio ke median lokal=3.39",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,21227,T14/B019/2026-06-29,harga_outlier,"harga=141,000, rasio ke median lokal=3.66",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,21438,T14/B036/2026-06-15,harga_outlier,"harga=16,950, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22139,T15/B022/2026-06-22,harga_outlier,"harga=305,300, rasio ke median lokal=3.27",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22341,T15/B038/2026-04-13,harga_outlier,"harga=7,200, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22399,T15/B039/2026-05-04,harga_outlier,"harga=16,850, rasio ke median lokal=0.10",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22518,T15/B054/2026-08-03,harga_outlier,"harga=741,000, rasio ke median lokal=3.75",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22569,T15/B057/2026-07-20,harga_outlier,"harga=54,300, rasio ke median lokal=3.19",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,22895,T16/B019/2026-08-17,harga_outlier,"harga=119,400, rasio ke median lokal=3.34",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
-Supplier dan Penawaran,23190,T16/B040/2026-02-09,harga_outlier,"harga=242,600, rasio ke median lokal=3.05",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,261,T01/B007/2026-10-19,harga_outlier,"harga=33,300, rasio ke median lokal=2.77, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,405,T01/B011/2026-06-15,harga_outlier,"harga=500, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,658,T01/B018/2026-02-23,harga_outlier,"harga=2,050, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,1185,T01/B034/2025-12-22,harga_outlier,"harga=4,700, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,1574,T01/B045/2026-04-20,harga_outlier,"harga=3,100, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,1728,T01/B052/2026-03-09,harga_outlier,"harga=37,700, rasio ke median lokal=3.77, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,2960,T02/B046/2026-03-16,harga_outlier,"harga=1,300, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,3001,T02/B047/2025-12-15,harga_outlier,"harga=3,300, rasio ke median lokal=0.10, jendela=tepi_awal",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,3239,T02/B058/2026-05-18,harga_outlier,"harga=700, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,3272,T02/B060/2025-12-29,harga_outlier,"harga=83,400, rasio ke median lokal=3.03, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,3785,T03/B013/2026-07-20,harga_outlier,"harga=33,800, rasio ke median lokal=3.98, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4077,T03/B028/2026-01-05,harga_outlier,"harga=1,550, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4249,T03/B031/2026-03-30,harga_outlier,"harga=227,200, rasio ke median lokal=4.21, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4530,T03/B044/2026-06-15,harga_outlier,"harga=25,600, rasio ke median lokal=2.77, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4677,T03/B058/2026-03-09,harga_outlier,"harga=650, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4890,T04/B005/2026-02-16,harga_outlier,"harga=144,300, rasio ke median lokal=3.75, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4904,T04/B005/2026-05-18,harga_outlier,"harga=3,700, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,4967,T04/B007/2026-07-13,harga_outlier,"harga=1,100, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,5059,T04/B009/2026-03-30,harga_outlier,"harga=53,100, rasio ke median lokal=3.22, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,5096,T04/B009/2026-11-30,harga_outlier,"harga=61,800, rasio ke median lokal=3.86, jendela=tepi_akhir",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,5369,T04/B015/2025-12-22,harga_outlier,"harga=1,350, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,5517,T04/B024/2026-10-12,harga_outlier,"harga=58,200, rasio ke median lokal=3.42, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,5872,T04/B032/2026-06-08,harga_outlier,"harga=165,000, rasio ke median lokal=2.89, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6032,T04/B037/2026-06-01,harga_outlier,"harga=4,700, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6122,T04/B042/2026-02-09,harga_outlier,"harga=850, rasio ke median lokal=0.11, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6162,T04/B042/2026-11-16,harga_outlier,"harga=31,100, rasio ke median lokal=3.66, jendela=tepi_akhir",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6386,T04/B047/2026-01-19,harga_outlier,"harga=76,300, rasio ke median lokal=2.68, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6410,T04/B047/2026-07-06,harga_outlier,"harga=2,950, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6472,T04/B051/2026-09-07,harga_outlier,"harga=1,700, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6758,T05/B003/2025-12-29,harga_outlier,"harga=518,900, rasio ke median lokal=3.73, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6771,T05/B003/2026-03-30,harga_outlier,"harga=625,300, rasio ke median lokal=4.05, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,6915,T05/B008/2025-12-15,harga_outlier,"harga=29,000, rasio ke median lokal=3.41, jendela=tepi_awal",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7169,T05/B013/2026-09-07,harga_outlier,"harga=29,900, rasio ke median lokal=3.62, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7367,T05/B024/2026-06-01,harga_outlier,"harga=67,400, rasio ke median lokal=3.85, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7557,T05/B029/2025-12-29,harga_outlier,"harga=38,200, rasio ke median lokal=3.00, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7582,T05/B029/2026-06-22,harga_outlier,"harga=39,800, rasio ke median lokal=2.89, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7725,T05/B032/2026-03-02,harga_outlier,"harga=229,100, rasio ke median lokal=3.15, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,7834,T05/B041/2026-03-16,harga_outlier,"harga=47,200, rasio ke median lokal=3.63, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,8629,T06/B013/2026-02-09,harga_outlier,"harga=800, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,8757,T06/B015/2026-07-13,harga_outlier,"harga=1,550, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9055,T06/B029/2026-02-23,harga_outlier,"harga=34,000, rasio ke median lokal=2.83, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9085,T06/B029/2026-09-07,harga_outlier,"harga=36,500, rasio ke median lokal=3.11, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9307,T06/B041/2026-10-12,harga_outlier,"harga=39,600, rasio ke median lokal=3.52, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9373,T06/B044/2026-01-05,harga_outlier,"harga=1,000, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9470,T06/B045/2026-11-02,harga_outlier,"harga=3,000, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9570,T06/B047/2026-09-14,harga_outlier,"harga=2,650, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,9781,T06/B059/2026-08-31,harga_outlier,"harga=40,600, rasio ke median lokal=3.38, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,10131,T07/B010/2026-02-23,harga_outlier,"harga=1,100, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,10643,T07/B027/2026-10-12,harga_outlier,"harga=4,100, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,10770,T07/B033/2026-02-23,harga_outlier,"harga=2,250, rasio ke median lokal=0.12, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,10842,T07/B037/2026-07-06,harga_outlier,"harga=5,250, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,10996,T07/B052/2026-05-25,harga_outlier,"harga=30,500, rasio ke median lokal=2.77, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11072,T07/B060/2026-11-02,harga_outlier,"harga=79,000, rasio ke median lokal=2.63, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11078,T08/B002/2025-12-08,harga_outlier,"harga=53,500, rasio ke median lokal=3.24, jendela=tepi_awal",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11663,T08/B027/2026-10-26,harga_outlier,"harga=5,100, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11754,T08/B031/2026-07-06,harga_outlier,"harga=3,950, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11857,T08/B041/2026-06-15,harga_outlier,"harga=1,350, rasio ke median lokal=0.11, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,11917,T08/B044/2026-08-03,harga_outlier,"harga=31,900, rasio ke median lokal=3.65, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,12193,T08/B059/2026-09-21,harga_outlier,"harga=1,400, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,12562,T09/B010/2026-08-10,harga_outlier,"harga=40,000, rasio ke median lokal=3.02, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,12901,T09/B027/2026-11-23,harga_outlier,"harga=4,600, rasio ke median lokal=0.08, jendela=tepi_akhir",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,13186,T09/B044/2026-03-30,harga_outlier,"harga=1,050, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,13201,T09/B044/2026-07-13,harga_outlier,"harga=39,800, rasio ke median lokal=3.62, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,13349,T09/B052/2026-03-30,harga_outlier,"harga=40,900, rasio ke median lokal=3.72, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,13602,T10/B005/2025-12-08,harga_outlier,"harga=4,540, rasio ke median lokal=0.10, jendela=tepi_awal",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,14784,T10/B048/2026-01-19,harga_outlier,"harga=76,000, rasio ke median lokal=3.34, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,14797,T10/B048/2026-04-20,harga_outlier,"harga=69,700, rasio ke median lokal=2.99, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,14887,T10/B050/2025-12-22,harga_outlier,"harga=305,500, rasio ke median lokal=2.83, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15020,T10/B052/2026-06-08,harga_outlier,"harga=1,150, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15075,T10/B053/2026-06-15,harga_outlier,"harga=1,270, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15407,T11/B004/2026-09-21,harga_outlier,"harga=635,400, rasio ke median lokal=4.19, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15564,T11/B012/2026-08-24,harga_outlier,"harga=1,770, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15569,T11/B012/2026-09-28,harga_outlier,"harga=51,000, rasio ke median lokal=2.99, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15570,T11/B012/2026-10-05,harga_outlier,"harga=1,710, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15879,T11/B026/2026-08-03,harga_outlier,"harga=206,700, rasio ke median lokal=4.39, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,15946,T11/B027/2026-10-26,harga_outlier,"harga=4,350, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,16766,T11/B051/2026-02-16,harga_outlier,"harga=81,100, rasio ke median lokal=4.02, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,17547,T12/B021/2026-10-12,harga_outlier,"harga=1,690, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18146,T12/B034/2026-11-30,harga_outlier,"harga=4,790, rasio ke median lokal=0.10, jendela=tepi_akhir",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18283,T12/B042/2026-06-15,harga_outlier,"harga=910, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18517,T12/B046/2026-11-09,harga_outlier,"harga=43,700, rasio ke median lokal=2.87, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18528,T12/B047/2026-01-19,harga_outlier,"harga=3,050, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18687,T12/B050/2026-01-05,harga_outlier,"harga=10,720, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18773,T12/B051/2026-08-24,harga_outlier,"harga=80,900, rasio ke median lokal=4.00, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18803,T12/B052/2026-03-16,harga_outlier,"harga=34,600, rasio ke median lokal=3.19, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,18811,T12/B052/2026-05-11,harga_outlier,"harga=34,100, rasio ke median lokal=3.07, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,19057,T12/B060/2025-12-15,harga_outlier,"harga=110,000, rasio ke median lokal=3.41, jendela=tepi_awal",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,19127,T13/B001/2026-04-13,harga_outlier,"harga=5,110, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,19708,T13/B025/2026-03-16,harga_outlier,"harga=80,500, rasio ke median lokal=3.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,19825,T13/B027/2026-05-11,harga_outlier,"harga=137,300, rasio ke median lokal=3.55, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,20087,T13/B034/2026-03-23,harga_outlier,"harga=3,690, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,20380,T13/B044/2026-09-07,harga_outlier,"harga=780, rasio ke median lokal=0.09, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,20571,T13/B049/2026-03-30,harga_outlier,"harga=124,100, rasio ke median lokal=2.93, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,20661,T13/B050/2026-11-30,harga_outlier,"harga=236,400, rasio ke median lokal=2.51, jendela=tepi_akhir",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,20859,T13/B058/2026-08-03,harga_outlier,"harga=23,200, rasio ke median lokal=3.39, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,21227,T14/B019/2026-06-29,harga_outlier,"harga=141,000, rasio ke median lokal=3.66, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,21438,T14/B036/2026-06-15,harga_outlier,"harga=16,950, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22139,T15/B022/2026-06-22,harga_outlier,"harga=305,300, rasio ke median lokal=3.27, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22341,T15/B038/2026-04-13,harga_outlier,"harga=7,200, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22399,T15/B039/2026-05-04,harga_outlier,"harga=16,850, rasio ke median lokal=0.10, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22518,T15/B054/2026-08-03,harga_outlier,"harga=741,000, rasio ke median lokal=3.75, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22569,T15/B057/2026-07-20,harga_outlier,"harga=54,300, rasio ke median lokal=3.19, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,22895,T16/B019/2026-08-17,harga_outlier,"harga=119,400, rasio ke median lokal=3.34, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga
+Supplier dan Penawaran,23190,T16/B040/2026-02-09,harga_outlier,"harga=242,600, rasio ke median lokal=3.05, jendela=penuh",harga disimpan tetapi ditandai; tidak dipakai di statistik harga

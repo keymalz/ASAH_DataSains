@@ -303,6 +303,27 @@ def parse_date(value) -> ParsedDate:
     return ParsedDate(None, "tidak_dikenali")
 
 
+def alternative_month_first(value) -> dt.date | None:
+    """Bacaan BULAN-hari-tahun untuk tanggal angka yang ambigu, untuk audit.
+
+    ``"03/02/2026"`` dibaca pipeline sebagai 3 Feb; bacaan alternatifnya 2 Mar.
+    Mengembalikan ``None`` bila teks bukan format angka hari-bulan, bila hari
+    atau bulan > 12 (tidak ambigu), atau bila hari == bulan (dua bacaan sama).
+    """
+    if is_blank(value) or not isinstance(value, str):
+        return None
+    m = re.fullmatch(r"(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", value.strip())
+    if not m:
+        return None
+    first, second, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if first > 12 or second > 12 or first == second:
+        return None
+    try:
+        return dt.date(year, first, second)
+    except ValueError:
+        return None
+
+
 def _from_serial(serial: float) -> ParsedDate:
     if not 36526 <= serial <= 73051:  # 2000-01-01 .. 2100-01-01
         return ParsedDate(None, "serial_di_luar_rentang")

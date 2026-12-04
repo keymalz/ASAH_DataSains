@@ -20,6 +20,7 @@ SPEC: dict[str, dict[str, tuple]] = {
         "satuan_baku": ("Satuan baku untuk kuantitas & harga per satuan (g, ml, butir, lembar)", "-", "tidak boleh kosong", "", S_MENTAH),
         "dimensi_satuan": ("Jenis satuan: massa, volume, atau jumlah:<unit>. Konversi hanya sah dalam dimensi yang sama", "-", "tidak boleh kosong", "", S_PIPE),
         "kategori": ("Kelompok bahan (rempah, daging, sayur, ...)", "-", "kosong bila tidak ada di enrichment", "", S_ENRICH),
+        "sumber_kategori": ("Asal nilai kategori (provenance enrichment)", "-", "kosong bila enrichment dimatikan", "", S_ENRICH),
         "sumber_data": ("Asal entri", "-", "tidak boleh kosong", "", S_MENTAH),
         "is_dummy": ("True = data sintetis/demo", "boolean", "tidak boleh kosong", "", S_MENTAH),
         "sumber_baris_excel": ("Nomor baris di sheet mentah (header = baris 1)", "-", "-", "", S_PIPE),
@@ -72,16 +73,58 @@ SPEC: dict[str, dict[str, tuple]] = {
         "harga_per_satuan": ("Harga PENAWARAN per satuan_harga (bukan pengeluaran)", "Rp per satuan_harga", "kosong/0/'-' = tidak diketahui (tidak diisi 0)", "", S_MENTAH),
         "satuan_harga": ("Satuan harga penawaran (kg, 100g, ons, l, pak, ...)", "-", "-", "", S_MENTAH),
         "faktor_ke_satuan_baku": ("1 satuan_harga = faktor x satuan_baku", "-", "kosong bila konversi tidak sah", "", S_PIPE),
+        "sumber_faktor_konversi": ("satuan_standar (g/kg/ml/l) atau konversi_khusus_disetujui", "-", "kosong bila tidak ada faktor sah", "", S_PIPE),
         "satuan_baku": ("Satuan baku bahan", "-", "-", "", S_PIPE),
         "harga_per_satuan_baku": ("harga_per_satuan / faktor_ke_satuan_baku", "Rp per satuan_baku", "kosong bila harga atau konversi tidak ada", "", S_PIPE),
         "flag_outlier_harga": ("True bila rasio ke median lokal >2,0 atau <0,4", "boolean", "-", "", S_PIPE),
-        "rasio_ke_median_lokal": ("Harga dibagi median deret toko-bahan ±3 minggu", "rasio", "kosong bila tidak bisa dihitung", "", S_PIPE),
+        "rasio_ke_median_lokal": ("Harga dibagi median deret toko-bahan ±3 minggu (dua sisi; QA retrospektif)", "rasio", "kosong bila tidak bisa dihitung", "", S_PIPE),
+        "jendela_outlier": ("penuh / tepi_awal / tepi_akhir. tepi_akhir = hanya tetangga masa lalu; flag SEMENTARA", "-", "-", "", S_PIPE),
+        "flag_outlier_kausal": ("Flag outlier memakai 6 minggu SEBELUMNYA saja; dipakai untuk fitur model (bebas data masa depan)", "boolean", "False bila riwayat < 3 titik", "", S_PIPE),
+        "rasio_ke_median_kausal": ("Harga dibagi median 6 minggu sebelumnya", "rasio", "kosong bila riwayat < 3 titik", "", S_PIPE),
+        "flag_tanggal_ambigu": ("True bila tanggal angka bisa dibaca hari-bulan ATAU bulan-hari (hari & bulan <= 12)", "boolean", "-", "", S_PIPE),
         "harga_sumber": ("Teks harga asli", "-", "-", "", S_MENTAH),
         "tanggal_sumber": ("Teks/serial tanggal asli", "-", "-", "", S_MENTAH),
         "aturan_tanggal": ("Aturan parsing tanggal yang dipakai", "-", "-", "", S_PIPE),
         "sumber_data": ("Asal entri", "-", "-", "", S_PIPE), "is_dummy": ("True = sintetis", "boolean", "-", "", S_PIPE),
         "sumber_baris_excel": ("Nomor baris mentah", "-", "-", "", S_PIPE),
         "sumber_baris_excel_digabung": ("Baris mentah yang digabung karena duplikat identik", "-", "-", "", S_PIPE),
+    },
+    "penawaran_terkini": {
+        "_grain": "1 baris = 1 pasangan (id_toko, id_bahan): observasi terakhir + harga valid terakhir",
+        "id_toko": ("ID toko", "-", "tidak boleh kosong", "PK1, FK toko", S_PIPE),
+        "id_bahan": ("ID bahan", "-", "tidak boleh kosong", "PK2, FK katalog_bahan", S_PIPE),
+        "nama_toko": ("Nama toko", "-", "-", "", S_PIPE), "nama_bahan": ("Nama bahan", "-", "-", "", S_PIPE),
+        "tanggal_observasi_terakhir": ("Tanggal penawaran terakhir pasangan ini", "tanggal", "-", "", S_PIPE),
+        "ketersediaan_observasi_terakhir": ("Status stok yang dilaporkan di observasi terakhir. SATU-SATUNYA kolom ketersediaan untuk tampilan", "-", "kosong = tidak diketahui", "", S_PIPE),
+        "harga_observasi_terakhir": ("Harga di observasi terakhir (bisa kosong atau outlier)", "Rp per satuan_harga", "kosong = tidak tercatat", "", S_PIPE),
+        "flag_outlier_observasi_terakhir": ("Harga observasi terakhir ditandai outlier", "boolean", "-", "", S_PIPE),
+        "jendela_outlier_observasi_terakhir": ("Selalu tepi_akhir untuk minggu terakhir: flag sementara", "-", "-", "", S_PIPE),
+        "status_harga": ("TERBARU_VALID / FALLBACK_HISTORIS_OUTLIER / FALLBACK_HISTORIS_HARGA_KOSONG / TIDAK_ADA_HARGA_VALID", "-", "-", "", S_PIPE),
+        "is_fallback_historis": ("True bila harga diambil dari observasi lebih lama. BUKAN harga terkini terverifikasi", "boolean", "-", "", S_PIPE),
+        "tanggal_harga": ("Tanggal observasi asal harga yang ditampilkan", "tanggal", "kosong bila tidak ada harga valid", "", S_PIPE),
+        "umur_harga_hari": ("tanggal_observasi_terakhir - tanggal_harga", "hari", "kosong bila tidak ada harga valid", "", S_PIPE),
+        "harga_per_satuan": ("Harga PENAWARAN valid terakhir per satuan_harga (bukan pengeluaran)", "Rp per satuan_harga", "kosong bila tidak ada", "", S_PIPE),
+        "satuan_harga": ("Satuan harga penawaran", "-", "-", "", S_PIPE),
+        "faktor_ke_satuan_baku": ("1 satuan_harga = faktor x satuan_baku", "-", "kosong bila konversi tidak sah", "", S_PIPE),
+        "harga_per_satuan_baku": ("Harga valid terakhir per satuan baku", "Rp per satuan_baku", "kosong bila harga/konversi tidak ada", "", S_PIPE),
+        "satuan_baku": ("Satuan baku bahan", "-", "-", "", S_PIPE),
+        "ketersediaan_saat_harga": ("Status stok pada tanggal_harga (bukan status hari ini)", "-", "-", "", S_PIPE),
+        "catatan_harga": ("Penjelasan untuk tampilan bila fallback / tanpa harga", "-", "kosong bila TERBARU_VALID", "", S_PIPE),
+        "sumber_baris_excel_observasi": ("Baris mentah observasi terakhir", "-", "-", "", S_PIPE),
+        "sumber_baris_excel_harga": ("Baris mentah asal harga", "-", "kosong bila tidak ada harga valid", "", S_PIPE),
+        "sumber_data": ("Asal entri", "-", "-", "", S_PIPE), "is_dummy": ("True = sintetis", "boolean", "-", "", S_PIPE),
+    },
+    "kasus_uji_draft": {
+        "_grain": "1 baris = 1 kandidat jawaban (resep/bahan) untuk 1 case_id. 45 case_id, 304 baris. KUNCI EVALUASI: tidak dibersihkan",
+        "sumber_baris_excel": ("Nomor baris mentah", "-", "-", "PK", S_MENTAH),
+        "case_id": ("ID kasus uji (bukan unik per baris)", "-", "-", "", S_MENTAH),
+        "pesan_koki": ("Pesan masukan koki", "-", "-", "", S_MENTAH),
+        "expected_recipe_id": ("Resep yang diharapkan dikenali", "-", "kosong bila bukan berbasis resep", "FK resep_standar", S_MENTAH),
+        "expected_id_bahan": ("Bahan yang diharapkan", "-", "kosong untuk status *_TIDAK_ADA / AMBIGU_MENU", "FK katalog_bahan", S_MENTAH),
+        "expected_jumlah": ("Jumlah yang diharapkan (satuan baku)", "satuan baku", "kosong bila jumlah tidak jelas", "", S_MENTAH),
+        "expected_satuan": ("Satuan expected_jumlah", "-", "-", "", S_MENTAH),
+        "expected_status": ("OK / AMBIGU_* / JUMLAH_TIDAK_JELAS / *_TIDAK_ADA / TIDAK_ADA_SUPPLIER", "-", "-", "", S_MENTAH),
+        "is_synthetic": ("Selalu True", "boolean", "-", "", S_PIPE),
     },
     "intent_berlabel": {
         "_grain": "1 baris = 1 kalimat berlabel (untuk Gen AI, BUKAN data transaksi)",
@@ -120,6 +163,9 @@ SPEC: dict[str, dict[str, tuple]] = {
 
 def build(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     rows = []
+    missing_tables = [t for t in tables if t not in SPEC]
+    if missing_tables:
+        raise ValueError(f"Tabel belum punya kamus data: {missing_tables}")
     for table, spec in SPEC.items():
         df = tables.get(table)
         for col, meta in spec.items():
@@ -138,6 +184,9 @@ def build(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
                              contoh=contoh[:60], pct_kosong=pct_kosong, aturan_kosong=kosong, kunci=kunci, sumber=sumber))
         if df is not None:
             undocumented = [c for c in df.columns if c not in spec]
+            stale = [c for c in spec if c != "_grain" and c not in df.columns]
+            if stale:
+                raise ValueError(f"Kamus data {table} memuat kolom yang tidak ada lagi: {stale}")
             if undocumented:
                 raise ValueError(f"Kolom {table} belum ada di kamus data: {undocumented}")
     return pd.DataFrame(rows)

@@ -6,6 +6,8 @@ DS tidak mengubah arsitektur atau kode di branch `AE_deployment`. Semua data di 
 
 ## 1. Data yang siap dipakai
 
+**Paket siap kirim:** `handoff/paket_ai_engineer/` (zip: jalankan `python scripts/build_paket_ai_engineer.py`). Isinya file-file di bawah, ditambah JSON yang sudah sesuai `GenerateRequest` AE (lolos validasi Pydantic) dan peta kode ↔ UUID. Panduan lengkap ada di `paket_ai_engineer/README.md`.
+
 | File | Isi | Catatan |
 |---|---|---|
 | `data/processed/katalog_bahan.csv` | 61 bahan: `id_bahan`, `nama_bahan`, `alias_nama` (dipisah `\|`), `spesifikasi`, `satuan_baku`, `kategori` | Bisa dikirim sebagai `catalog`. AE memakai UUID: lihat bagian 4 |

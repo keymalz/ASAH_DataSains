@@ -6,3 +6,6 @@ __pycache__/
 data/client_batches/*
 !data/client_batches/CONTOH_UJI_*.csv
 data/processed/client/
+
+# Zip paket handoff dibangun ulang dari scripts/build_paket_ai_engineer.py
+handoff/*.zip

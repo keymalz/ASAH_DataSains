@@ -1,0 +1,5 @@
+request_id,request_item_id,id_bahan,nama_bahan,kategori,satuan_baku,waktu_permintaan,kuantitas_diminta,urgensi,status,kuantitas_dibeli,harga_aktual_per_satuan,total_biaya_aktual,id_toko_aktual,id_toko_dicoba,alasan_ketidakpenuhan,catatan_harga,waktu_pembelian,sumber_data,is_simulasi
+REQ-UJI-001,REQ-UJI-001-01,B001,Beras basmati,bahan_pokok_impor,g,2026-12-01 07:00,5000,normal,TERBELI_PENUH,5000,55,275000,T01,T01,,tercatat,2026-12-01 10:00,UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf),True
+REQ-UJI-001,REQ-UJI-001-02,B006,Kapulaga hijau,rempah_impor,g,2026-12-01 07:00,500,urgent,TERBELI_SEBAGIAN,300,250,75000,T14,T14,stok_toko_terbatas,tercatat,2026-12-01 10:30,UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf),True
+REQ-UJI-001,REQ-UJI-001-03,B047,Telur ayam,unggas,butir,2026-12-01 07:00,30,normal,TERBELI_PENUH,30,,,T01,T01,,harga_belum_dicatat,2026-12-01 10:15,UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf),True
+REQ-UJI-001,REQ-UJI-001-04,B017,Saffron,rempah_impor,g,2026-12-01 07:00,10,urgent,GAGAL,0,,,,T15,stok_habis_di_toko,,,UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf),True

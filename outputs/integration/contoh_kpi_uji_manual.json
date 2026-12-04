@@ -1,0 +1,35 @@
+{
+  "schema_version": "0.1.0-usulan",
+  "nama_output": "contoh_kpi_uji_manual",
+  "status_kontrak": "USULAN DS - belum disepakati dengan Full-stack (Akyaz/Zaidaan/Gurat)",
+  "label_data": "DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant",
+  "is_simulasi": true,
+  "periode": {
+    "mulai": "2026-12-01",
+    "selesai": "2026-12-01"
+  },
+  "sumber_data": [
+    "UJI_MANUAL (contoh hitung tangan - bukan transaksi Sultaf)"
+  ],
+  "dibuat_pada": "2026-12-04T16:49:40+07:00",
+  "generator": "data_science/run_pipeline.py",
+  "definisi_metrik": {
+    "total_pengeluaran_tercatat_idr": "Jumlah total_biaya_aktual dari item TERBELI yang harganya tercatat. Item tanpa harga TIDAK dihitung sebagai 0, sehingga angka ini batas bawah.",
+    "cakupan_harga_pct": "item_terbeli_dengan_harga / item_terbeli x 100. Di bawah 100% berarti rekap Rp belum lengkap.",
+    "pct_terpenuhi_penuh": "item TERBELI_PENUH / item_selesai x 100.",
+    "pct_gagal": "item GAGAL / item_selesai x 100."
+  },
+  "data": {
+    "total_pengeluaran_tercatat_idr": 350000.0,
+    "item_total": 4,
+    "item_pending": 0,
+    "item_selesai": 4,
+    "item_terbeli": 3,
+    "item_terbeli_dengan_harga": 2,
+    "item_terbeli_tanpa_harga": 1,
+    "cakupan_harga_pct": 66.7,
+    "pct_terpenuhi_penuh": 50.0,
+    "pct_tidak_terpenuhi_penuh": 50.0,
+    "pct_gagal": 25.0
+  }
+}

@@ -1,0 +1,305 @@
+sumber_baris_excel,case_id,pesan_koki,expected_recipe_id,expected_id_bahan,expected_jumlah,expected_satuan,expected_status,is_synthetic
+2,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B001,5000,g,OK,True
+3,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B003,7500,g,OK,True
+4,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B022,500,g,OK,True
+5,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B025,1500,g,OK,True
+6,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B026,250,g,OK,True
+7,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B006,125,g,OK,True
+8,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B008,75,g,OK,True
+9,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B009,25,g,OK,True
+10,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B010,75,g,OK,True
+11,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B011,75,g,OK,True
+12,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B012,50,g,OK,True
+13,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B014,25,g,OK,True
+14,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B038,500,g,OK,True
+15,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B052,150,g,OK,True
+16,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B024,250,ml,OK,True
+17,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B028,1000,g,OK,True
+18,TC001,"besok masak nasi kebuli kambing 50 porsi, belanja apa aja",R001,B029,1000,g,OK,True
+19,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B001,500,g,OK,True
+20,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B005,1000,g,OK,True
+21,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B022,40,g,OK,True
+22,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B025,125,g,OK,True
+23,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B026,20,g,OK,True
+24,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B006,7.5,g,OK,True
+25,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B016,10,g,OK,True
+26,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B008,5,g,OK,True
+27,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B009,2.5,g,OK,True
+28,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B010,5,g,OK,True
+29,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B012,5,g,OK,True
+30,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B013,5,g,OK,True
+31,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B017,0.5,g,OK,True
+32,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B052,15,g,OK,True
+33,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B039,40,g,OK,True
+34,TC002,draft belanja nasi mandhi ayam 5 porsi,R002,B038,40,g,OK,True
+35,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B001,1500,g,OK,True
+36,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B005,3000,g,OK,True
+37,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B018,45,g,OK,True
+38,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B028,600,g,OK,True
+39,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B025,375,g,OK,True
+40,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B026,60,g,OK,True
+41,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B029,300,g,OK,True
+42,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B006,15,g,OK,True
+43,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B016,22.5,g,OK,True
+44,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B024,120,ml,OK,True
+45,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B052,45,g,OK,True
+46,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B038,120,g,OK,True
+47,TC003,pesanan nasi kabsah ayam buat 15 orang ya,R003,B039,75,g,OK,True
+48,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B001,2000,g,OK,True
+49,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B003,3000,g,OK,True
+50,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B049,800,g,OK,True
+51,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B025,800,g,OK,True
+52,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B026,100,g,OK,True
+53,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B055,80,g,OK,True
+54,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B031,100,g,OK,True
+55,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B006,20,g,OK,True
+56,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B009,10,g,OK,True
+57,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B008,20,g,OK,True
+58,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B015,10,g,OK,True
+59,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B013,20,g,OK,True
+60,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B017,2,g,OK,True
+61,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B043,60,g,OK,True
+62,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B022,200,g,OK,True
+63,TC004,nasi biryani kambing 20 porsi tolong hitungin,R004,B052,60,g,OK,True
+64,TC005,catering 100 pax maraq kambing,R005,B003,15000,g,OK,True
+65,TC005,catering 100 pax maraq kambing,R005,B030,5000,g,OK,True
+66,TC005,catering 100 pax maraq kambing,R005,B029,3000,g,OK,True
+67,TC005,catering 100 pax maraq kambing,R005,B028,3000,g,OK,True
+68,TC005,catering 100 pax maraq kambing,R005,B025,2000,g,OK,True
+69,TC005,catering 100 pax maraq kambing,R005,B026,400,g,OK,True
+70,TC005,catering 100 pax maraq kambing,R005,B018,200,g,OK,True
+71,TC005,catering 100 pax maraq kambing,R005,B013,100,g,OK,True
+72,TC005,catering 100 pax maraq kambing,R005,B012,100,g,OK,True
+73,TC005,catering 100 pax maraq kambing,R005,B016,100,g,OK,True
+74,TC005,catering 100 pax maraq kambing,R005,B052,250,g,OK,True
+75,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B003,750,g,OK,True
+76,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B060,500,ml,OK,True
+77,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B027,75,g,OK,True
+78,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B026,30,g,OK,True
+79,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B031,50,g,OK,True
+80,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B013,7.5,g,OK,True
+81,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B055,15,g,OK,True
+82,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B008,5,g,OK,True
+83,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B009,2.5,g,OK,True
+84,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B014,2.5,g,OK,True
+85,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B011,10,g,OK,True
+86,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B010,5,g,OK,True
+87,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B024,40,ml,OK,True
+88,TC006,"besok masak gulai kambing 5 porsi, belanja apa aja",R006,B052,12.5,g,OK,True
+89,TC007,draft belanja hummus 5 porsi,R007,B035,250,g,OK,True
+90,TC007,draft belanja hummus 5 porsi,R007,B036,75,g,OK,True
+91,TC007,draft belanja hummus 5 porsi,R007,B023,50,ml,OK,True
+92,TC007,draft belanja hummus 5 porsi,R007,B034,75,g,OK,True
+93,TC007,draft belanja hummus 5 porsi,R007,B026,10,g,OK,True
+94,TC007,draft belanja hummus 5 porsi,R007,B052,5,g,OK,True
+95,TC007,draft belanja hummus 5 porsi,R007,B010,2.5,g,OK,True
+96,TC007,draft belanja hummus 5 porsi,R007,B021,2.5,g,OK,True
+97,TC008,pesanan falafel buat 40 orang ya,R008,B035,2000,g,OK,True
+98,TC008,pesanan falafel buat 40 orang ya,R008,B025,600,g,OK,True
+99,TC008,pesanan falafel buat 40 orang ya,R008,B026,120,g,OK,True
+100,TC008,pesanan falafel buat 40 orang ya,R008,B042,240,g,OK,True
+101,TC008,pesanan falafel buat 40 orang ya,R008,B058,40,g,OK,True
+102,TC008,pesanan falafel buat 40 orang ya,R008,B010,40,g,OK,True
+103,TC008,pesanan falafel buat 40 orang ya,R008,B046,200,g,OK,True
+104,TC008,pesanan falafel buat 40 orang ya,R008,B024,4000,ml,OK,True
+105,TC008,pesanan falafel buat 40 orang ya,R008,B052,40,g,OK,True
+106,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B005,4500,g,OK,True
+107,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B056,30,lembar,OK,True
+108,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B049,600,g,OK,True
+109,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B026,120,g,OK,True
+110,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B018,60,g,OK,True
+111,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B021,45,g,OK,True
+112,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B034,300,g,OK,True
+113,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B044,900,g,OK,True
+114,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B028,900,g,OK,True
+115,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B045,600,g,OK,True
+116,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B052,45,g,OK,True
+117,TC009,shawarma ayam 30 porsi tolong hitungin,R009,B023,150,ml,OK,True
+118,TC010,catering 100 pax kofta daging,R010,B004,15000,g,OK,True
+119,TC010,catering 100 pax kofta daging,R010,B025,2000,g,OK,True
+120,TC010,catering 100 pax kofta daging,R010,B042,500,g,OK,True
+121,TC010,catering 100 pax kofta daging,R010,B018,200,g,OK,True
+122,TC010,catering 100 pax kofta daging,R010,B010,100,g,OK,True
+123,TC010,catering 100 pax kofta daging,R010,B012,100,g,OK,True
+124,TC010,catering 100 pax kofta daging,R010,B052,150,g,OK,True
+125,TC010,catering 100 pax kofta daging,R010,B047,20,butir,OK,True
+126,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B046,2000,g,OK,True
+127,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B047,4,butir,OK,True
+128,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B050,300,g,OK,True
+129,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B048,500,ml,OK,True
+130,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B051,100,g,OK,True
+131,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B052,20,g,OK,True
+132,TC011,"besok masak roti maryam 20 porsi, belanja apa aja",R011,B024,200,ml,OK,True
+133,TC012,draft belanja teh adeni 40 porsi,R012,B053,200,g,OK,True
+134,TC012,draft belanja teh adeni 40 porsi,R012,B048,4000,ml,OK,True
+135,TC012,draft belanja teh adeni 40 porsi,R012,B051,800,g,OK,True
+136,TC012,draft belanja teh adeni 40 porsi,R012,B006,40,g,OK,True
+137,TC012,draft belanja teh adeni 40 porsi,R012,B009,12,g,OK,True
+138,TC012,draft belanja teh adeni 40 porsi,R012,B008,20,g,OK,True
+139,TC013,pesanan kopi arab (qahwa) buat 50 orang ya,R013,B054,500,g,OK,True
+140,TC013,pesanan kopi arab (qahwa) buat 50 orang ya,R013,B006,100,g,OK,True
+141,TC013,pesanan kopi arab (qahwa) buat 50 orang ya,R013,B017,2.5,g,OK,True
+142,TC013,pesanan kopi arab (qahwa) buat 50 orang ya,R013,B040,1500,g,OK,True
+143,TC014,tabbouleh 20 porsi tolong hitungin,R014,B042,600,g,OK,True
+144,TC014,tabbouleh 20 porsi tolong hitungin,R014,B043,120,g,OK,True
+145,TC014,tabbouleh 20 porsi tolong hitungin,R014,B028,800,g,OK,True
+146,TC014,tabbouleh 20 porsi tolong hitungin,R014,B044,400,g,OK,True
+147,TC014,tabbouleh 20 porsi tolong hitungin,R014,B025,200,g,OK,True
+148,TC014,tabbouleh 20 porsi tolong hitungin,R014,B034,300,g,OK,True
+149,TC014,tabbouleh 20 porsi tolong hitungin,R014,B023,200,ml,OK,True
+150,TC014,tabbouleh 20 porsi tolong hitungin,R014,B052,20,g,OK,True
+151,TC015,catering 20 pax baba ganoush,R015,B041,3000,g,OK,True
+152,TC015,catering 20 pax baba ganoush,R015,B036,240,g,OK,True
+153,TC015,catering 20 pax baba ganoush,R015,B034,200,g,OK,True
+154,TC015,catering 20 pax baba ganoush,R015,B026,40,g,OK,True
+155,TC015,catering 20 pax baba ganoush,R015,B023,120,ml,OK,True
+156,TC015,catering 20 pax baba ganoush,R015,B052,20,g,OK,True
+157,TC015,catering 20 pax baba ganoush,R015,B021,10,g,OK,True
+158,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B045,800,g,OK,True
+159,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B028,600,g,OK,True
+160,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B044,600,g,OK,True
+161,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B056,8,lembar,OK,True
+162,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B019,30,g,OK,True
+163,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B043,60,g,OK,True
+164,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B034,200,g,OK,True
+165,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B023,160,ml,OK,True
+166,TC016,"besok masak fattoush 20 porsi, belanja apa aja",R016,B052,20,g,OK,True
+167,TC017,draft belanja martabak mutabbak 100 porsi,R017,B046,8000,g,OK,True
+168,TC017,draft belanja martabak mutabbak 100 porsi,R017,B047,100,butir,OK,True
+169,TC017,draft belanja martabak mutabbak 100 porsi,R017,B004,5000,g,OK,True
+170,TC017,draft belanja martabak mutabbak 100 porsi,R017,B025,2000,g,OK,True
+171,TC017,draft belanja martabak mutabbak 100 porsi,R017,B018,150,g,OK,True
+172,TC017,draft belanja martabak mutabbak 100 porsi,R017,B052,150,g,OK,True
+173,TC017,draft belanja martabak mutabbak 100 porsi,R017,B024,3000,ml,OK,True
+174,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B001,10000,g,OK,True
+175,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B003,15000,g,OK,True
+176,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B030,5000,g,OK,True
+177,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B049,3000,g,OK,True
+178,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B025,3000,g,OK,True
+179,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B026,500,g,OK,True
+180,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B055,300,g,OK,True
+181,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B006,100,g,OK,True
+182,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B009,50,g,OK,True
+183,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B008,100,g,OK,True
+184,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B013,100,g,OK,True
+185,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B022,800,g,OK,True
+186,TC018,pesanan nasi zurbian kambing buat 100 orang ya,R018,B052,300,g,OK,True
+187,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B001,2000,g,OK,True
+188,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B003,3000,g,OK,True
+189,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B022,200,g,OK,True
+190,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B025,500,g,OK,True
+191,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B026,80,g,OK,True
+192,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B006,30,g,OK,True
+193,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B016,40,g,OK,True
+194,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B008,20,g,OK,True
+195,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B009,10,g,OK,True
+196,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B010,20,g,OK,True
+197,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B012,20,g,OK,True
+198,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B013,20,g,OK,True
+199,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B017,2,g,OK,True
+200,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B052,60,g,OK,True
+201,TC019,nasi mandhi kambing 20 porsi tolong hitungin,R019,B039,160,g,OK,True
+202,TC020,catering 100 pax kebab daging sapi,R020,B004,12000,g,OK,True
+203,TC020,catering 100 pax kebab daging sapi,R020,B056,100,lembar,OK,True
+204,TC020,catering 100 pax kebab daging sapi,R020,B025,2000,g,OK,True
+205,TC020,catering 100 pax kebab daging sapi,R020,B028,3000,g,OK,True
+206,TC020,catering 100 pax kebab daging sapi,R020,B045,2000,g,OK,True
+207,TC020,catering 100 pax kebab daging sapi,R020,B044,2000,g,OK,True
+208,TC020,catering 100 pax kebab daging sapi,R020,B018,150,g,OK,True
+209,TC020,catering 100 pax kebab daging sapi,R020,B049,1500,g,OK,True
+210,TC020,catering 100 pax kebab daging sapi,R020,B059,100,g,OK,True
+211,TC020,catering 100 pax kebab daging sapi,R020,B052,150,g,OK,True
+212,TC020,catering 100 pax kebab daging sapi,R020,B024,800,ml,OK,True
+213,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B001,4000,g,OK,True
+214,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B003,6000,g,OK,True
+215,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B022,400,g,OK,True
+216,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B025,1200,g,OK,True
+217,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B026,200,g,OK,True
+218,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B006,100,g,OK,True
+219,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B008,60,g,OK,True
+220,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B009,20,g,OK,True
+221,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B010,60,g,OK,True
+222,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B011,60,g,OK,True
+223,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B012,40,g,OK,True
+224,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B014,20,g,OK,True
+225,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B038,400,g,OK,True
+226,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B052,120,g,OK,True
+227,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B024,200,ml,OK,True
+228,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B028,800,g,OK,True
+229,TC021,"besok masak nasi kebuli kambing 40 porsi, belanja apa aja",R001,B029,800,g,OK,True
+230,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B001,4000,g,OK,True
+231,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B005,8000,g,OK,True
+232,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B022,320,g,OK,True
+233,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B025,1000,g,OK,True
+234,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B026,160,g,OK,True
+235,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B006,60,g,OK,True
+236,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B016,80,g,OK,True
+237,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B008,40,g,OK,True
+238,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B009,20,g,OK,True
+239,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B010,40,g,OK,True
+240,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B012,40,g,OK,True
+241,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B013,40,g,OK,True
+242,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B017,4,g,OK,True
+243,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B052,120,g,OK,True
+244,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B039,320,g,OK,True
+245,TC022,draft belanja nasi mandhi ayam 40 porsi,R002,B038,320,g,OK,True
+246,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B001,3000,g,OK,True
+247,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B005,6000,g,OK,True
+248,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B018,90,g,OK,True
+249,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B028,1200,g,OK,True
+250,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B025,750,g,OK,True
+251,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B026,120,g,OK,True
+252,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B029,600,g,OK,True
+253,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B006,30,g,OK,True
+254,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B016,45,g,OK,True
+255,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B024,240,ml,OK,True
+256,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B052,90,g,OK,True
+257,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B038,240,g,OK,True
+258,TC023,pesanan nasi kabsah ayam buat 30 orang ya,R003,B039,150,g,OK,True
+259,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B001,1000,g,OK,True
+260,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B003,1500,g,OK,True
+261,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B049,400,g,OK,True
+262,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B025,400,g,OK,True
+263,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B026,50,g,OK,True
+264,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B055,40,g,OK,True
+265,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B031,50,g,OK,True
+266,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B006,10,g,OK,True
+267,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B009,5,g,OK,True
+268,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B008,10,g,OK,True
+269,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B015,5,g,OK,True
+270,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B013,10,g,OK,True
+271,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B017,1,g,OK,True
+272,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B043,30,g,OK,True
+273,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B022,100,g,OK,True
+274,TC024,nasi biryani kambing 10 porsi tolong hitungin,R004,B052,30,g,OK,True
+275,TC025,beli kapulaga hijau 2 ons,,B006,200,g,OK,True
+276,TC026,tolong beliin bawang bombay setengah kilo,,B025,500,g,OK,True
+277,TC027,butuh telur 2 kg,,B047,32,butir,OK,True
+278,TC028,"minyak zaitun 1,5 liter ya",,B023,1500,ml,OK,True
+279,TC029,samin 2 kilo sama basmati 5 kg,,B022,2000,g,OK,True
+280,TC029,samin 2 kilo sama basmati 5 kg,,B001,5000,g,OK,True
+281,TC030,habbatussauda 250 gram,,B057,250,g,OK,True
+282,TC031,kapol ijo 100 g,,B006,100,g,OK,True
+283,TC032,bikin nasi kambing 20 porsi,R001,,,,AMBIGU_MENU,True
+284,TC032,bikin nasi kambing 20 porsi,R004,,,,AMBIGU_MENU,True
+285,TC032,bikin nasi kambing 20 porsi,R018,,,,AMBIGU_MENU,True
+286,TC032,bikin nasi kambing 20 porsi,R019,,,,AMBIGU_MENU,True
+287,TC033,nasi mandhi 30 porsi,R002,,,,AMBIGU_MENU,True
+288,TC033,nasi mandhi 30 porsi,R019,,,,AMBIGU_MENU,True
+289,TC034,beli bawang 1 kg,,B025,1000,g,AMBIGU_BAHAN,True
+290,TC034,beli bawang 1 kg,,B026,1000,g,AMBIGU_BAHAN,True
+291,TC034,beli bawang 1 kg,,B027,1000,g,AMBIGU_BAHAN,True
+292,TC035,kapulaga 200 gram,,B006,200,g,AMBIGU_BAHAN,True
+293,TC035,kapulaga 200 gram,,B007,200,g,AMBIGU_BAHAN,True
+294,TC036,cabe 1 kilo,,B031,1000,g,AMBIGU_BAHAN,True
+295,TC036,cabe 1 kilo,,B032,1000,g,AMBIGU_BAHAN,True
+296,TC037,ketumbar 100 g,,B011,100,g,AMBIGU_BAHAN,True
+297,TC037,ketumbar 100 g,,B058,100,g,AMBIGU_BAHAN,True
+298,TC038,beli daging kambing secukupnya,,B003,,g,JUMLAH_TIDAK_JELAS,True
+299,TC039,hummus buat acara besok,R007,,,,JUMLAH_TIDAK_JELAS,True
+300,TC040,beli saffron dikit aja,,B017,,g,JUMLAH_TIDAK_JELAS,True
+301,TC041,belanja buat pizza margherita 10 porsi,,,,,MENU_TIDAK_ADA,True
+302,TC042,beli truffle 50 gram,,,,,BAHAN_TIDAK_ADA,True
+303,TC043,tolong beli keju mozarella 1 kg,,,,,BAHAN_TIDAK_ADA,True
+304,TC044,air mawar 500 ml buat kue,,B061,500,ml,TIDAK_ADA_SUPPLIER,True
+305,TC045,sushi 20 porsi,,,,,MENU_TIDAK_ADA,True

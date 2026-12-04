@@ -1,0 +1,3 @@
+# Peta nama/ID dari sumber client ke ID internal stabil. Isi saat data Sultaf datang.
+# entitas = bahan | toko. kunci_sumber = nama atau ID persis seperti di file client.
+sistem_sumber,entitas,kunci_sumber,id_internal,catatan

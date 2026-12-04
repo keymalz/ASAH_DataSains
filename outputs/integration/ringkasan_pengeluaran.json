@@ -1,0 +1,400 @@
+{
+  "schema_version": "0.1.0-usulan",
+  "nama_output": "ringkasan_pengeluaran",
+  "status_kontrak": "USULAN DS - belum disepakati dengan Full-stack (Akyaz/Zaidaan/Gurat)",
+  "label_data": "DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant",
+  "is_simulasi": true,
+  "periode": {
+    "mulai": "2025-12-01",
+    "selesai": "2026-11-30"
+  },
+  "sumber_data": [
+    "SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sultaf"
+  ],
+  "dibuat_pada": "2026-12-04T16:49:40+07:00",
+  "generator": "data_science/run_pipeline.py",
+  "definisi_metrik": {
+    "total_pengeluaran_tercatat_idr": "Jumlah total_biaya_aktual dari item TERBELI yang harganya tercatat. Item tanpa harga TIDAK dihitung sebagai 0, sehingga angka ini batas bawah.",
+    "item_terbeli": "Jumlah item berstatus TERBELI_PENUH atau TERBELI_SEBAGIAN.",
+    "item_terbeli_dengan_harga": "Item terbeli yang harga_aktual_per_satuan tidak kosong.",
+    "cakupan_harga_pct": "item_terbeli_dengan_harga / item_terbeli x 100. Di bawah 100% berarti rekap Rp belum lengkap.",
+    "item_selesai": "Item berstatus TERBELI_PENUH, TERBELI_SEBAGIAN, atau GAGAL (PENDING tidak dihitung).",
+    "pct_terpenuhi_penuh": "item TERBELI_PENUH / item_selesai x 100.",
+    "pct_tidak_terpenuhi_penuh": "(item TERBELI_SEBAGIAN + GAGAL) / item_selesai x 100.",
+    "pct_gagal": "item GAGAL / item_selesai x 100."
+  },
+  "data": {
+    "ringkasan": {
+      "total_pengeluaran_tercatat_idr": 369397389.0,
+      "item_total": 4405,
+      "item_pending": 18,
+      "item_selesai": 4387,
+      "item_terbeli": 4180,
+      "item_terbeli_dengan_harga": 3795,
+      "item_terbeli_tanpa_harga": 385,
+      "cakupan_harga_pct": 90.8,
+      "pct_terpenuhi_penuh": 87.8,
+      "pct_tidak_terpenuhi_penuh": 12.2,
+      "pct_gagal": 4.7
+    },
+    "per_kategori": [
+      {
+        "kategori": "daging",
+        "total_pengeluaran_tercatat_idr": 179142532.0,
+        "item_terbeli": 199,
+        "item_terbeli_dengan_harga": 178,
+        "cakupan_harga_pct": 89.4,
+        "porsi_dari_total_tercatat_pct": 48.5
+      },
+      {
+        "kategori": "bahan_pokok_impor",
+        "total_pengeluaran_tercatat_idr": 50658741.0,
+        "item_terbeli": 148,
+        "item_terbeli_dengan_harga": 138,
+        "cakupan_harga_pct": 93.2,
+        "porsi_dari_total_tercatat_pct": 13.7
+      },
+      {
+        "kategori": "rempah_impor",
+        "total_pengeluaran_tercatat_idr": 44581537.0,
+        "item_terbeli": 496,
+        "item_terbeli_dengan_harga": 460,
+        "cakupan_harga_pct": 92.7,
+        "porsi_dari_total_tercatat_pct": 12.1
+      },
+      {
+        "kategori": "unggas",
+        "total_pengeluaran_tercatat_idr": 23590452.0,
+        "item_terbeli": 138,
+        "item_terbeli_dengan_harga": 80,
+        "cakupan_harga_pct": 58.0,
+        "porsi_dari_total_tercatat_pct": 6.4
+      },
+      {
+        "kategori": "sayur",
+        "total_pengeluaran_tercatat_idr": 19018129.0,
+        "item_terbeli": 879,
+        "item_terbeli_dengan_harga": 827,
+        "cakupan_harga_pct": 94.1,
+        "porsi_dari_total_tercatat_pct": 5.1
+      },
+      {
+        "kategori": "minyak_lemak",
+        "total_pengeluaran_tercatat_idr": 12928047.0,
+        "item_terbeli": 365,
+        "item_terbeli_dengan_harga": 338,
+        "cakupan_harga_pct": 92.6,
+        "porsi_dari_total_tercatat_pct": 3.5
+      },
+      {
+        "kategori": "susu_olahan",
+        "total_pengeluaran_tercatat_idr": 8359165.0,
+        "item_terbeli": 141,
+        "item_terbeli_dengan_harga": 135,
+        "cakupan_harga_pct": 95.7,
+        "porsi_dari_total_tercatat_pct": 2.3
+      },
+      {
+        "kategori": "kacang_biji",
+        "total_pengeluaran_tercatat_idr": 7856591.0,
+        "item_terbeli": 132,
+        "item_terbeli_dengan_harga": 124,
+        "cakupan_harga_pct": 93.9,
+        "porsi_dari_total_tercatat_pct": 2.1
+      },
+      {
+        "kategori": "rempah",
+        "total_pengeluaran_tercatat_idr": 5217292.0,
+        "item_terbeli": 936,
+        "item_terbeli_dengan_harga": 875,
+        "cakupan_harga_pct": 93.5,
+        "porsi_dari_total_tercatat_pct": 1.4
+      },
+      {
+        "kategori": "sayur_daun",
+        "total_pengeluaran_tercatat_idr": 4250655.0,
+        "item_terbeli": 165,
+        "item_terbeli_dengan_harga": 148,
+        "cakupan_harga_pct": 89.7,
+        "porsi_dari_total_tercatat_pct": 1.2
+      },
+      {
+        "kategori": "buah_kering",
+        "total_pengeluaran_tercatat_idr": 4151461.0,
+        "item_terbeli": 122,
+        "item_terbeli_dengan_harga": 109,
+        "cakupan_harga_pct": 89.3,
+        "porsi_dari_total_tercatat_pct": 1.1
+      },
+      {
+        "kategori": "bahan_pokok",
+        "total_pengeluaran_tercatat_idr": 3804028.0,
+        "item_terbeli": 272,
+        "item_terbeli_dengan_harga": 248,
+        "cakupan_harga_pct": 91.2,
+        "porsi_dari_total_tercatat_pct": 1.0
+      },
+      {
+        "kategori": "olahan_impor",
+        "total_pengeluaran_tercatat_idr": 3035338.0,
+        "item_terbeli": 33,
+        "item_terbeli_dengan_harga": 33,
+        "cakupan_harga_pct": 100.0,
+        "porsi_dari_total_tercatat_pct": 0.8
+      },
+      {
+        "kategori": "minuman",
+        "total_pengeluaran_tercatat_idr": 1515922.0,
+        "item_terbeli": 36,
+        "item_terbeli_dengan_harga": 33,
+        "cakupan_harga_pct": 91.7,
+        "porsi_dari_total_tercatat_pct": 0.4
+      },
+      {
+        "kategori": "buah",
+        "total_pengeluaran_tercatat_idr": 1287499.0,
+        "item_terbeli": 77,
+        "item_terbeli_dengan_harga": 69,
+        "cakupan_harga_pct": 89.6,
+        "porsi_dari_total_tercatat_pct": 0.3
+      },
+      {
+        "kategori": "roti",
+        "total_pengeluaran_tercatat_idr": null,
+        "item_terbeli": 41,
+        "item_terbeli_dengan_harga": 0,
+        "cakupan_harga_pct": 0.0,
+        "porsi_dari_total_tercatat_pct": null
+      }
+    ],
+    "per_toko": [
+      {
+        "nama_toko": "Pasar Giwangan",
+        "total_pengeluaran_tercatat_idr": 91640048.0,
+        "item_terbeli": 952,
+        "item_terbeli_dengan_harga": 873,
+        "cakupan_harga_pct": 91.7,
+        "porsi_dari_total_tercatat_pct": 24.8
+      },
+      {
+        "nama_toko": "Toko Nur Abidin",
+        "total_pengeluaran_tercatat_idr": 40917609.0,
+        "item_terbeli": 343,
+        "item_terbeli_dengan_harga": 318,
+        "cakupan_harga_pct": 92.7,
+        "porsi_dari_total_tercatat_pct": 11.1
+      },
+      {
+        "nama_toko": "Indogrosir Yogyakarta",
+        "total_pengeluaran_tercatat_idr": 35125121.0,
+        "item_terbeli": 606,
+        "item_terbeli_dengan_harga": 568,
+        "cakupan_harga_pct": 93.7,
+        "porsi_dari_total_tercatat_pct": 9.5
+      },
+      {
+        "nama_toko": "Pasar Beringharjo",
+        "total_pengeluaran_tercatat_idr": 27620616.0,
+        "item_terbeli": 583,
+        "item_terbeli_dengan_harga": 539,
+        "cakupan_harga_pct": 92.5,
+        "porsi_dari_total_tercatat_pct": 7.5
+      },
+      {
+        "nama_toko": "Kavaa-na",
+        "total_pengeluaran_tercatat_idr": 26243948.0,
+        "item_terbeli": 274,
+        "item_terbeli_dengan_harga": 255,
+        "cakupan_harga_pct": 93.1,
+        "porsi_dari_total_tercatat_pct": 7.1
+      },
+      {
+        "nama_toko": "Pasar Demangan",
+        "total_pengeluaran_tercatat_idr": 23124975.0,
+        "item_terbeli": 122,
+        "item_terbeli_dengan_harga": 105,
+        "cakupan_harga_pct": 86.1,
+        "porsi_dari_total_tercatat_pct": 6.3
+      },
+      {
+        "nama_toko": "Pasar Lempuyangan",
+        "total_pengeluaran_tercatat_idr": 22586912.0,
+        "item_terbeli": 87,
+        "item_terbeli_dengan_harga": 79,
+        "cakupan_harga_pct": 90.8,
+        "porsi_dari_total_tercatat_pct": 6.1
+      },
+      {
+        "nama_toko": "Pasar Sentul",
+        "total_pengeluaran_tercatat_idr": 21146098.0,
+        "item_terbeli": 86,
+        "item_terbeli_dengan_harga": 78,
+        "cakupan_harga_pct": 90.7,
+        "porsi_dari_total_tercatat_pct": 5.7
+      },
+      {
+        "nama_toko": "Pamella Swalayan Kusumanegara",
+        "total_pengeluaran_tercatat_idr": 18839620.0,
+        "item_terbeli": 117,
+        "item_terbeli_dengan_harga": 107,
+        "cakupan_harga_pct": 91.5,
+        "porsi_dari_total_tercatat_pct": 5.1
+      },
+      {
+        "nama_toko": "Pasar Kotagede",
+        "total_pengeluaran_tercatat_idr": 15243181.0,
+        "item_terbeli": 154,
+        "item_terbeli_dengan_harga": 141,
+        "cakupan_harga_pct": 91.6,
+        "porsi_dari_total_tercatat_pct": 4.1
+      },
+      {
+        "nama_toko": "Super Indo Urip Sumoharjo",
+        "total_pengeluaran_tercatat_idr": 11686418.0,
+        "item_terbeli": 187,
+        "item_terbeli_dengan_harga": 123,
+        "cakupan_harga_pct": 65.8,
+        "porsi_dari_total_tercatat_pct": 3.2
+      },
+      {
+        "nama_toko": "Pasar Prawirotaman",
+        "total_pengeluaran_tercatat_idr": 9449926.0,
+        "item_terbeli": 181,
+        "item_terbeli_dengan_harga": 158,
+        "cakupan_harga_pct": 87.3,
+        "porsi_dari_total_tercatat_pct": 2.6
+      },
+      {
+        "nama_toko": "Manna Kampus (Mirota Kampus) Terban",
+        "total_pengeluaran_tercatat_idr": 8282504.0,
+        "item_terbeli": 118,
+        "item_terbeli_dengan_harga": 108,
+        "cakupan_harga_pct": 91.5,
+        "porsi_dari_total_tercatat_pct": 2.2
+      },
+      {
+        "nama_toko": "Toko Jazirah",
+        "total_pengeluaran_tercatat_idr": 6297639.0,
+        "item_terbeli": 91,
+        "item_terbeli_dengan_harga": 84,
+        "cakupan_harga_pct": 92.3,
+        "porsi_dari_total_tercatat_pct": 1.7
+      },
+      {
+        "nama_toko": "Pasar Terban",
+        "total_pengeluaran_tercatat_idr": 5825251.0,
+        "item_terbeli": 152,
+        "item_terbeli_dengan_harga": 147,
+        "cakupan_harga_pct": 96.7,
+        "porsi_dari_total_tercatat_pct": 1.6
+      },
+      {
+        "nama_toko": "Pasar Kranggan",
+        "total_pengeluaran_tercatat_idr": 5367523.0,
+        "item_terbeli": 127,
+        "item_terbeli_dengan_harga": 112,
+        "cakupan_harga_pct": 88.2,
+        "porsi_dari_total_tercatat_pct": 1.5
+      }
+    ],
+    "per_bulan": [
+      {
+        "bulan": "2025-12",
+        "total_pengeluaran_tercatat_idr": 33140774.0,
+        "item_terbeli": 414,
+        "item_terbeli_dengan_harga": 371,
+        "cakupan_harga_pct": 89.6,
+        "porsi_dari_total_tercatat_pct": 9.0
+      },
+      {
+        "bulan": "2026-01",
+        "total_pengeluaran_tercatat_idr": 28302955.0,
+        "item_terbeli": 332,
+        "item_terbeli_dengan_harga": 299,
+        "cakupan_harga_pct": 90.1,
+        "porsi_dari_total_tercatat_pct": 7.7
+      },
+      {
+        "bulan": "2026-02",
+        "total_pengeluaran_tercatat_idr": 31337344.0,
+        "item_terbeli": 325,
+        "item_terbeli_dengan_harga": 286,
+        "cakupan_harga_pct": 88.0,
+        "porsi_dari_total_tercatat_pct": 8.5
+      },
+      {
+        "bulan": "2026-03",
+        "total_pengeluaran_tercatat_idr": 39601256.0,
+        "item_terbeli": 370,
+        "item_terbeli_dengan_harga": 342,
+        "cakupan_harga_pct": 92.4,
+        "porsi_dari_total_tercatat_pct": 10.7
+      },
+      {
+        "bulan": "2026-04",
+        "total_pengeluaran_tercatat_idr": 34762527.0,
+        "item_terbeli": 336,
+        "item_terbeli_dengan_harga": 313,
+        "cakupan_harga_pct": 93.2,
+        "porsi_dari_total_tercatat_pct": 9.4
+      },
+      {
+        "bulan": "2026-05",
+        "total_pengeluaran_tercatat_idr": 33351806.0,
+        "item_terbeli": 325,
+        "item_terbeli_dengan_harga": 302,
+        "cakupan_harga_pct": 92.9,
+        "porsi_dari_total_tercatat_pct": 9.0
+      },
+      {
+        "bulan": "2026-06",
+        "total_pengeluaran_tercatat_idr": 33895064.0,
+        "item_terbeli": 366,
+        "item_terbeli_dengan_harga": 330,
+        "cakupan_harga_pct": 90.2,
+        "porsi_dari_total_tercatat_pct": 9.2
+      },
+      {
+        "bulan": "2026-07",
+        "total_pengeluaran_tercatat_idr": 26128165.0,
+        "item_terbeli": 321,
+        "item_terbeli_dengan_harga": 291,
+        "cakupan_harga_pct": 90.7,
+        "porsi_dari_total_tercatat_pct": 7.1
+      },
+      {
+        "bulan": "2026-08",
+        "total_pengeluaran_tercatat_idr": 27560618.0,
+        "item_terbeli": 359,
+        "item_terbeli_dengan_harga": 339,
+        "cakupan_harga_pct": 94.4,
+        "porsi_dari_total_tercatat_pct": 7.5
+      },
+      {
+        "bulan": "2026-09",
+        "total_pengeluaran_tercatat_idr": 27448301.0,
+        "item_terbeli": 346,
+        "item_terbeli_dengan_harga": 308,
+        "cakupan_harga_pct": 89.0,
+        "porsi_dari_total_tercatat_pct": 7.4
+      },
+      {
+        "bulan": "2026-10",
+        "total_pengeluaran_tercatat_idr": 24198754.0,
+        "item_terbeli": 342,
+        "item_terbeli_dengan_harga": 303,
+        "cakupan_harga_pct": 88.6,
+        "porsi_dari_total_tercatat_pct": 6.6
+      },
+      {
+        "bulan": "2026-11",
+        "total_pengeluaran_tercatat_idr": 29669825.0,
+        "item_terbeli": 344,
+        "item_terbeli_dengan_harga": 311,
+        "cakupan_harga_pct": 90.4,
+        "porsi_dari_total_tercatat_pct": 8.0
+      }
+    ],
+    "catatan_tampilan": "Tampilkan cakupan_harga_pct di samping total Rp. Jika < 100%, tulis 'tercatat dari X% item'."
+  }
+}

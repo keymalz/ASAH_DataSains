@@ -1,0 +1,17 @@
+id_toko,tipe_toko,alamat,kecamatan,kab_kota,sumber_alamat
+T01,pasar_tradisional,"Jl. Pabringan No.1, Gondomanan, Kota Yogyakarta 55122",Gondomanan,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T02,pasar_tradisional,"Jl. Diponegoro, Jetis, Kota Yogyakarta 55233",Jetis,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T03,pasar_tradisional,"Jl. Gejayan No.23, Gondokusuman, Kota Yogyakarta",Gondokusuman,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T04,pasar_induk,"Jl. Imogiri No.212, Umbulharjo, Kota Yogyakarta",Umbulharjo,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T05,pasar_tradisional,"Jl. Mondorakan, Kotagede, Kota Yogyakarta 55172",Kotagede,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T06,pasar_tradisional,"Jl. Parangtritis No.103, Mantrijeron, Kota Yogyakarta",Mantrijeron,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T07,pasar_tradisional,"Jl. C. Simanjuntak, Terban, Gondokusuman, Kota Yogyakarta",Gondokusuman,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T08,pasar_tradisional,"Jl. Sultan Agung No.52, Pakualaman, Kota Yogyakarta",Pakualaman,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T09,pasar_tradisional,"Jl. Hayam Wuruk, Lempuyangan, Kota Yogyakarta",Danurejan,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
+T10,swalayan,"Jl. C. Simanjuntak No.70, Terban, Gondokusuman, Kota Yogyakarta",Gondokusuman,Kota Yogyakarta,https://www.popbela.com/lifestyle/travel/nafi-khoiriyah/swalayan-murah-di-jogja
+T11,swalayan,"Jl. Kusumanegara No.141, Muja Muju, Umbulharjo, Kota Yogyakarta",Umbulharjo,Kota Yogyakarta,https://www.popbela.com/lifestyle/travel/nafi-khoiriyah/swalayan-murah-di-jogja
+T12,swalayan,"Jl. Urip Sumoharjo No.38A, Klitren, Gondokusuman, Kota Yogyakarta",Gondokusuman,Kota Yogyakarta,https://www.popbela.com/lifestyle/travel/nafi-khoiriyah/swalayan-murah-di-jogja
+T13,grosir,"Jl. Magelang KM 6, Sinduadi, Mlati, Kab. Sleman",Mlati,Kab. Sleman,https://www.popbela.com/lifestyle/travel/nafi-khoiriyah/swalayan-murah-di-jogja
+T14,toko_timur_tengah,"Jl. KH. Ahmad Dahlan No.49B, Ngupasan, Gondomanan, Kota Yogyakarta",Gondomanan,Kota Yogyakarta,https://www.popbela.com/career/inspiration/toko-oleh-oleh-haji-yogyakarta-n3v01-00-m9g5t-mdycx2/amp
+T15,toko_timur_tengah,"Jl. Nangka, Demangan Kidul, Gondokusuman, Kota Yogyakarta",Gondokusuman,Kota Yogyakarta,https://www.popbela.com/career/inspiration/toko-oleh-oleh-haji-yogyakarta-n3v01-00-m9g5t-mdycx2/amp
+T16,toko_timur_tengah,"Jl. Gambiran No.71, Pandeyan, Umbulharjo, Kota Yogyakarta",Umbulharjo,Kota Yogyakarta,https://www.popbela.com/career/inspiration/toko-oleh-oleh-haji-yogyakarta-n3v01-00-m9g5t-mdycx2/amp

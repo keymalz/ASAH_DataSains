@@ -1,0 +1,22 @@
+sheet,kode_perubahan,jumlah_baris,detail
+Katalog Bahan,nama_dirapikan,12,spasi/karakter nyasar di tepi dibuang; nama SELURUH kapital/kecil diubah ke huruf kalimat
+Katalog Bahan,alias_diseragamkan,13,"pemisah alias ',', '/', ' / ' diganti '|' dan huruf kecil"
+Katalog Bahan,satuan_diseragamkan,21,g/gr/gram/G/Gram -> g; ml/mL/mili -> ml; Lembar -> lembar
+Katalog Bahan,is_dummy_diseragamkan,63,Y/Ya/Yes/1/TRUE -> True
+Katalog Bahan,duplikat_dihapus,3,kunci ['id_bahan']: 3 baris duplikat digabung (0 grup bertentangan)
+Resep Standar,nama_menu_dirapikan,3,"spasi tepi, garis bawah nyasar, nama kapital semua -> Huruf Judul"
+Resep Standar,porsi_teks_diparse,8,'10 porsi'/'10 pax' -> 10
+Resep Standar,duplikat_dihapus,2,kunci ['recipe_id']: 2 baris duplikat digabung (0 grup bertentangan)
+Komposisi Resep,jumlah_berunit_diparse,25,angka seperti '0.5 kg' dipisah dan dikonversi ke satuan baku
+Komposisi Resep,duplikat_dihapus,6,"kunci ['recipe_id', 'id_bahan']: 6 baris duplikat digabung (0 grup bertentangan)"
+Supplier dan Penawaran,varian_nama_toko_digabung,944,"varian huruf besar/kecil, spasi, '...', '/' pada nama toko disatukan per id_toko"
+Supplier dan Penawaran,harga_teks_diparse,12280,"'Rp 55.000', 'Rp55,000', '55rb', '55000.00' -> angka Rupiah"
+Supplier dan Penawaran,harga_nol_jadi_kosong,290,"harga 0 diperlakukan tidak diketahui, bukan gratis"
+Supplier dan Penawaran,harga_kosong_tetap_kosong,889,"'-', 'N/a', kosong -> NaN (tidak diisi 0)"
+Supplier dan Penawaran,ketersediaan_diseragamkan,23223,ada/ready/Y/tersedia -> tersedia; limited/sedikit -> terbatas; N/kosong/out of stock -> habis
+Supplier dan Penawaran,ketersediaan_tidak_diketahui,116,"'?', 'N/a', kosong -> NaN"
+Supplier dan Penawaran,tanggal_campuran_diparse,23339,"serial Excel, YYYY-MM-DD, YYYY/MM/DD, DD/MM/YYYY, DD-MM-YYYY, DD Mon YYYY -> tanggal"
+Supplier dan Penawaran,duplikat_dihapus,231,"kunci ['id_toko', 'id_bahan', 'tanggal']: 231 baris duplikat digabung (0 grup bertentangan)"
+Supplier dan Penawaran,tersedia_tanpa_harga,318,stok tersedia/terbatas tetapi harga tidak tercatat; harga tetap kosong
+Kalimat Intent Berlabel,label_diseragamkan,71,"huruf besar, spasi, spasi di akhir -> snake_case kecil (isi label tidak diubah)"
+Kalimat Intent Berlabel,duplikat_dihapus,17,kunci ['text']: 17 baris duplikat digabung (0 grup bertentangan)

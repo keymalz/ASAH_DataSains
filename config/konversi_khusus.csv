@@ -1,0 +1,4 @@
+# Konversi kemasan/berat yang TIDAK bisa diturunkan dari satuan (mis. kg telur -> butir).
+# Isi hanya bila ada sumber yang bisa dipertanggungjawabkan (nota, label kemasan, konfirmasi Sultaf).
+# faktor = berapa satuan baku dalam 1 satuan harga. Contoh: B047,kg,butir,16,"asumsi v1 sintetis" (BELUM disetujui).
+id_bahan,dari_satuan,ke_satuan,faktor,sumber

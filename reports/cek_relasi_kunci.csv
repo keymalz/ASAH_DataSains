@@ -1,0 +1,17 @@
+relasi,baris_dicek,baris_putus
+komposisi_resep.recipe_id -> resep_standar,211,0
+komposisi_resep.id_bahan -> katalog_bahan,211,0
+riwayat_penawaran.id_bahan -> katalog_bahan,23108,0
+riwayat_penawaran.id_toko -> toko,23108,0
+kasus_uji.expected_id_bahan -> katalog_bahan,293,0
+kasus_uji.expected_recipe_id -> resep_standar,280,0
+histori_simulasi.id_bahan -> katalog_bahan,4405,0
+histori_simulasi.id_toko_aktual -> toko,4180,0
+"kunci unik katalog_bahan ('id_bahan',)",61,0
+"kunci unik resep_standar ('recipe_id',)",20,0
+"kunci unik komposisi_resep ('recipe_id', 'id_bahan')",211,0
+"kunci unik toko ('id_toko',)",16,0
+"kunci unik riwayat_penawaran ('id_toko', 'id_bahan', 'tanggal_harga')",23108,0
+"kunci unik penawaran_terkini ('id_toko', 'id_bahan')",436,0
+"kunci unik intent_berlabel ('text',)",578,0
+kunci unik histori_simulasi request_item_id,4405,0

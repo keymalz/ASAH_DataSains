@@ -1,0 +1,9 @@
+satuan_baku,baseline,n_baris_test,MAE,RMSE,rata2_target
+butir,naif_minggu_lalu,11,18.5,23.7,18.5
+butir,rata2_4_minggu,11,17.9,21.1,18.5
+g,naif_minggu_lalu,517,1320.9,3295.4,1900.5
+g,rata2_4_minggu,517,1087.2,2837.8,1900.5
+lembar,naif_minggu_lalu,11,20.7,25.7,24.5
+lembar,rata2_4_minggu,11,15.3,19.1,24.5
+ml,naif_minggu_lalu,44,2187.5,3108.0,2014.8
+ml,rata2_4_minggu,44,1748.1,2333.9,2014.8

@@ -1,0 +1,21 @@
+recipe_id,nama_menu,porsi_dasar,satuan_porsi,sumber_data,is_dummy,sumber_baris_excel
+R001,Nasi Kebuli Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,2
+R002,Nasi Mandhi Ayam,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,3
+R003,Nasi Kabsah Ayam,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,4
+R004,Nasi Biryani Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,5
+R005,Maraq Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,6
+R006,Gulai Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,7
+R007,Hummus,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,8
+R008,Falafel,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,9
+R009,Shawarma Ayam,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,10
+R010,Kofta Daging,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,11
+R011,Roti Maryam,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,12
+R012,Teh Adeni,20,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,13
+R013,Kopi Arab (Qahwa),20,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,15
+R014,Tabbouleh,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,16
+R015,Baba Ganoush,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,17
+R016,Fattoush,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,18
+R017,Martabak Mutabbak,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,19
+R018,Nasi Zurbian Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,21
+R019,Nasi Mandhi Kambing,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,22
+R020,Kebab Daging Sapi,10,porsi,SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx),True,23

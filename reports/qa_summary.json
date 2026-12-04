@@ -1,0 +1,254 @@
+{
+  "dibuat_pada": "2026-12-04T16:49:40+07:00",
+  "input": {
+    "file": "dataset_sintetis_sultaf_jogja_MENTAH.xlsx",
+    "sha256": "d4b564a006eddb3d2e445fdfb1f17ba64946d24def7373cf014b5493136df88b",
+    "baris_mentah_per_sheet": {
+      "Katalog Bahan": 64,
+      "Resep Standar": 22,
+      "Komposisi Resep": 217,
+      "Supplier dan Penawaran": 23339,
+      "Kalimat Intent Berlabel": 595,
+      "Kasus Uji Draft Belanja": 304,
+      "README": 5
+    }
+  },
+  "output_baris": {
+    "katalog_bahan": 61,
+    "resep_standar": 20,
+    "komposisi_resep": 211,
+    "toko": 16,
+    "riwayat_penawaran": 23108,
+    "penawaran_terkini": 436,
+    "intent_berlabel": 578,
+    "kasus_uji_draft": 304
+  },
+  "review_per_isu": [
+    {
+      "sheet": "Katalog Bahan",
+      "kode_isu": "is_dummy_kosong",
+      "jumlah": 1
+    },
+    {
+      "sheet": "Katalog Bahan",
+      "kode_isu": "spesifikasi_kosong",
+      "jumlah": 2
+    },
+    {
+      "sheet": "Komposisi Resep",
+      "kode_isu": "konversi_tidak_sah",
+      "jumlah": 1
+    },
+    {
+      "sheet": "Komposisi Resep",
+      "kode_isu": "satuan_di_jumlah_beda_kolom",
+      "jumlah": 9
+    },
+    {
+      "sheet": "Komposisi Resep",
+      "kode_isu": "satuan_kosong",
+      "jumlah": 7
+    },
+    {
+      "sheet": "Supplier dan Penawaran",
+      "kode_isu": "harga_outlier",
+      "jumlah": 104
+    },
+    {
+      "sheet": "Supplier dan Penawaran",
+      "kode_isu": "konversi_tidak_sah",
+      "jumlah": 2
+    }
+  ],
+  "relasi_dan_kunci": [
+    {
+      "relasi": "komposisi_resep.recipe_id -> resep_standar",
+      "baris_dicek": 211,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "komposisi_resep.id_bahan -> katalog_bahan",
+      "baris_dicek": 211,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "riwayat_penawaran.id_bahan -> katalog_bahan",
+      "baris_dicek": 23108,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "riwayat_penawaran.id_toko -> toko",
+      "baris_dicek": 23108,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kasus_uji.expected_id_bahan -> katalog_bahan",
+      "baris_dicek": 293,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kasus_uji.expected_recipe_id -> resep_standar",
+      "baris_dicek": 280,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "histori_simulasi.id_bahan -> katalog_bahan",
+      "baris_dicek": 4405,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "histori_simulasi.id_toko_aktual -> toko",
+      "baris_dicek": 4180,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik katalog_bahan ('id_bahan',)",
+      "baris_dicek": 61,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik resep_standar ('recipe_id',)",
+      "baris_dicek": 20,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik komposisi_resep ('recipe_id', 'id_bahan')",
+      "baris_dicek": 211,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik toko ('id_toko',)",
+      "baris_dicek": 16,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik riwayat_penawaran ('id_toko', 'id_bahan', 'tanggal_harga')",
+      "baris_dicek": 23108,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik penawaran_terkini ('id_toko', 'id_bahan')",
+      "baris_dicek": 436,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik intent_berlabel ('text',)",
+      "baris_dicek": 578,
+      "baris_putus": 0
+    },
+    {
+      "relasi": "kunci unik histori_simulasi request_item_id",
+      "baris_dicek": 4405,
+      "baris_putus": 0
+    }
+  ],
+  "verifikasi_kasus_uji": {
+    "dicek": 273,
+    "cocok": 272
+  },
+  "simulasi": {
+    "baris": 4405,
+    "permintaan": 181,
+    "status": [
+      {
+        "status": "TERBELI_PENUH",
+        "jumlah": 3850
+      },
+      {
+        "status": "TERBELI_SEBAGIAN",
+        "jumlah": 330
+      },
+      {
+        "status": "GAGAL",
+        "jumlah": 207
+      },
+      {
+        "status": "PENDING",
+        "jumlah": 18
+      }
+    ]
+  },
+  "output_integrasi": {
+    "ringkasan": {
+      "total_pengeluaran_tercatat_idr": 369397389.0,
+      "item_total": 4405,
+      "item_pending": 18,
+      "item_selesai": 4387,
+      "item_terbeli": 4180,
+      "item_terbeli_dengan_harga": 3795,
+      "item_terbeli_tanpa_harga": 385,
+      "cakupan_harga_pct": 90.8,
+      "pct_terpenuhi_penuh": 87.8,
+      "pct_tidak_terpenuhi_penuh": 12.2,
+      "pct_gagal": 4.7
+    },
+    "n_prioritas": 11,
+    "n_belum_terpenuhi_14_hari": 45
+  },
+  "baseline_fr09": [
+    {
+      "satuan_baku": "butir",
+      "baseline": "naif_minggu_lalu",
+      "n_baris_test": 11,
+      "MAE": 18.5,
+      "RMSE": 23.7,
+      "rata2_target": 18.5
+    },
+    {
+      "satuan_baku": "butir",
+      "baseline": "rata2_4_minggu",
+      "n_baris_test": 11,
+      "MAE": 17.9,
+      "RMSE": 21.1,
+      "rata2_target": 18.5
+    },
+    {
+      "satuan_baku": "g",
+      "baseline": "naif_minggu_lalu",
+      "n_baris_test": 517,
+      "MAE": 1320.9,
+      "RMSE": 3295.4,
+      "rata2_target": 1900.5
+    },
+    {
+      "satuan_baku": "g",
+      "baseline": "rata2_4_minggu",
+      "n_baris_test": 517,
+      "MAE": 1087.2,
+      "RMSE": 2837.8,
+      "rata2_target": 1900.5
+    },
+    {
+      "satuan_baku": "lembar",
+      "baseline": "naif_minggu_lalu",
+      "n_baris_test": 11,
+      "MAE": 20.7,
+      "RMSE": 25.7,
+      "rata2_target": 24.5
+    },
+    {
+      "satuan_baku": "lembar",
+      "baseline": "rata2_4_minggu",
+      "n_baris_test": 11,
+      "MAE": 15.3,
+      "RMSE": 19.1,
+      "rata2_target": 24.5
+    },
+    {
+      "satuan_baku": "ml",
+      "baseline": "naif_minggu_lalu",
+      "n_baris_test": 44,
+      "MAE": 2187.5,
+      "RMSE": 3108.0,
+      "rata2_target": 2014.8
+    },
+    {
+      "satuan_baku": "ml",
+      "baseline": "rata2_4_minggu",
+      "n_baris_test": 44,
+      "MAE": 1748.1,
+      "RMSE": 2333.9,
+      "rata2_target": 2014.8
+    }
+  ]
+}

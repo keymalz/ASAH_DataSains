@@ -1,0 +1,212 @@
+recipe_id,id_bahan,jumlah_untuk_porsi_dasar,satuan,jumlah_sumber,satuan_sumber,flag_cleaning,sumber_baris_excel,sumber_baris_excel_digabung,is_dummy
+R001,B001,1000.0,g,1000,gram,,2,,True
+R001,B003,1500.0,g,1500,g,,3,,True
+R001,B006,25.0,g,25,gr,,8,,True
+R001,B008,15.0,g,15,g,,9,,True
+R001,B009,5.0,g,5,g,,10,,True
+R001,B010,15.0,g,15,gr,,11,,True
+R001,B011,15.0,g,15,G,,12,,True
+R001,B012,10.0,g,10,g,,13,,True
+R001,B014,5.0,g,5,g,,14,,True
+R001,B022,100.0,g,100,g,,4,,True
+R001,B024,50.0,ml,50,mili,,17,,True
+R001,B025,300.0,g,300,gram,,5,,True
+R001,B026,50.0,g,50,,satuan_kosong_diisi_satuan_baku,6,"6,7",True
+R001,B028,200.0,g,200,Gram,,18,,True
+R001,B029,200.0,g,200,g,,19,,True
+R001,B038,100.0,g,100,g,,15,,True
+R001,B052,30.0,g,30,g,,16,,True
+R002,B001,1000.0,g,1000,g,,20,,True
+R002,B005,2000.0,g,2000,g,,21,,True
+R002,B006,15.0,g,15,gr,,26,,True
+R002,B008,10.0,g,10,g,,28,,True
+R002,B009,5.0,g,5,G,,29,,True
+R002,B010,10.0,g,10,g,,30,,True
+R002,B012,10.0,g,10,g,,31,,True
+R002,B013,10.0,g,10,g,,32,,True
+R002,B016,20.0,g,20,g,,27,,True
+R002,B017,1.0,g,1,G,,33,,True
+R002,B022,80.0,g,80,g,,22,,True
+R002,B025,250.0,g,250,,satuan_kosong_diisi_satuan_baku,23,"23,24",True
+R002,B026,40.0,g,40,g,,25,,True
+R002,B038,80.0,g,80,g,,36,,True
+R002,B039,80.0,g,80,g,,35,,True
+R002,B052,30.0,g,30,Gram,,34,,True
+R003,B001,1000.0,g,1000,g,,37,,True
+R003,B005,2000.0,g,2000,g,,38,,True
+R003,B006,10.0,g,10,g,,45,,True
+R003,B016,15.0,g,15 g,G,,46,,True
+R003,B018,30.0,g,30,G,,39,,True
+R003,B024,80.0,ml,80 ml,mL,,47,,True
+R003,B025,250.0,g,250,g,,41,,True
+R003,B026,40.0,g,40,g,,42,"42,43",True
+R003,B028,400.0,g,400,Gram,,40,,True
+R003,B029,200.0,g,200,g,,44,,True
+R003,B038,80.0,g,80,g,,49,,True
+R003,B039,50.0,g,50,g,,50,,True
+R003,B052,30.0,g,30 g,g,,48,,True
+R004,B001,1000.0,g,1000,g,,51,,True
+R004,B003,1500.0,g,1500,g,,52,,True
+R004,B006,10.0,g,10,gram,,58,,True
+R004,B008,10.0,g,10,g,,60,,True
+R004,B009,5.0,g,5,g,,59,,True
+R004,B013,10.0,g,10,g,,62,,True
+R004,B015,5.0,g,5,g,,61,,True
+R004,B017,1.0,g,1,Gram,,63,,True
+R004,B022,100.0,g,100,G,,65,,True
+R004,B025,400.0,g,0.4 kg,g,satuan_di_jumlah_beda_kolom,54,,True
+R004,B026,50.0,g,50,g,,55,,True
+R004,B031,50.0,g,50 g,gr,,57,,True
+R004,B043,30.0,g,30,g,,64,,True
+R004,B049,400.0,g,400,gram,,53,,True
+R004,B052,30.0,g,30,g,,66,,True
+R004,B055,40.0,g,40,g,,56,,True
+R005,B003,1500.0,g,1500,g,,67,,True
+R005,B012,10.0,g,10,G,,75,,True
+R005,B013,10.0,g,10 g,g,,74,,True
+R005,B016,10.0,g,10,g,,76,,True
+R005,B018,20.0,g,20 g,g,,73,,True
+R005,B025,200.0,g,200,gram,,71,,True
+R005,B026,40.0,g,40,g,,72,,True
+R005,B028,300.0,g,300,g,,70,,True
+R005,B029,300.0,g,300,g,,69,,True
+R005,B030,500.0,g,500,gr,,68,,True
+R005,B052,25.0,g,25,g,,77,,True
+R006,B003,1500.0,g,1500,g,,78,,True
+R006,B008,10.0,g,10,G,,85,,True
+R006,B009,5.0,g,5,,satuan_kosong_diisi_satuan_baku,86,,True
+R006,B010,10.0,g,10,g,,89,,True
+R006,B011,20.0,g,20,g,,88,,True
+R006,B013,15.0,g,15,G,,83,,True
+R006,B014,5.0,g,5,g,,87,,True
+R006,B024,80.0,ml,80,ml,,90,,True
+R006,B026,60.0,g,60,G,,81,,True
+R006,B027,150.0,g,150,g,,80,,True
+R006,B031,100.0,g,100,G,,82,,True
+R006,B052,25.0,g,25,Gram,,91,,True
+R006,B055,30.0,g,30,g,,84,,True
+R006,B060,1000.0,ml,1000,ml,,79,,True
+R007,B010,5.0,g,5,g,,98,,True
+R007,B021,5.0,g,5,g,,99,"99,100",True
+R007,B023,100.0,ml,100,ml,,94,,True
+R007,B026,20.0,g,20,g,,96,,True
+R007,B034,150.0,g,150,g,,95,,True
+R007,B035,500.0,g,0.5 kg,Gram,satuan_di_jumlah_beda_kolom,92,,True
+R007,B036,150.0,g,150,g,,93,,True
+R007,B052,10.0,g,10 g,g,,97,,True
+R008,B010,10.0,g,10 g,gr,,106,,True
+R008,B024,1000.0,ml,1000,ml,,108,,True
+R008,B025,150.0,g,150,g,,102,,True
+R008,B026,30.0,g,30,Gram,,103,,True
+R008,B035,500.0,g,500,g,,101,,True
+R008,B042,60.0,g,60,g,,104,,True
+R008,B046,50.0,g,50,g,,107,,True
+R008,B052,10.0,g,10,Gram,,109,,True
+R008,B058,10.0,g,10 g,g,,105,,True
+R009,B005,1500.0,g,1500,g,,110,,True
+R009,B018,20.0,g,20,g,,114,,True
+R009,B021,15.0,g,15,g,,115,,True
+R009,B023,50.0,ml,50,ml,,121,,True
+R009,B026,40.0,g,40,g,,113,,True
+R009,B028,300.0,g,300,gr,,118,,True
+R009,B034,100.0,g,0.1 kg,G,satuan_di_jumlah_beda_kolom,116,,True
+R009,B044,300.0,g,300,g,,117,,True
+R009,B045,200.0,g,0.2 kg,g,satuan_di_jumlah_beda_kolom,119,,True
+R009,B049,200.0,g,200,gram,,112,,True
+R009,B052,15.0,g,15,g,,120,,True
+R009,B056,,lembar,10,pcs,konversi_tidak_sah,111,,True
+R010,B004,1500.0,g,1500,gr,,122,,True
+R010,B010,10.0,g,10,gram,,127,,True
+R010,B012,10.0,g,10,gram,,128,,True
+R010,B018,20.0,g,20 g,g,,126,,True
+R010,B025,200.0,g,200,g,,123,"123,124",True
+R010,B042,50.0,g,50,g,,125,,True
+R010,B047,2.0,butir,2,butir,,130,,True
+R010,B052,15.0,g,15,g,,129,,True
+R011,B024,100.0,ml,100,ml,,137,,True
+R011,B046,1000.0,g,1000,g,,131,,True
+R011,B047,2.0,butir,2,butir,,132,,True
+R011,B048,250.0,ml,250,ml,,134,,True
+R011,B050,150.0,g,150,g,,133,,True
+R011,B051,50.0,g,50,g,,135,,True
+R011,B052,10.0,g,10,g,,136,,True
+R012,B006,20.0,g,20,g,,141,,True
+R012,B008,10.0,g,10,gr,,143,,True
+R012,B009,6.0,g,6,g,,142,,True
+R012,B048,2000.0,ml,2000 ml,ml,,139,,True
+R012,B051,400.0,g,400,g,,140,,True
+R012,B053,100.0,g,100,g,,138,,True
+R013,B006,40.0,g,40,g,,145,,True
+R013,B017,1.0,g,1,g,,146,,True
+R013,B040,600.0,g,600,g,,147,,True
+R013,B054,200.0,g,0.2 kg,g,satuan_di_jumlah_beda_kolom,144,,True
+R014,B023,100.0,ml,100,mili,,154,,True
+R014,B025,100.0,g,100,gram,,152,,True
+R014,B028,400.0,g,0.4 kg,g,satuan_di_jumlah_beda_kolom,150,,True
+R014,B034,150.0,g,150,g,,153,,True
+R014,B042,300.0,g,300,g,,148,,True
+R014,B043,60.0,g,60,g,,149,,True
+R014,B044,200.0,g,200,g,,151,,True
+R014,B052,10.0,g,10,g,,155,,True
+R015,B021,5.0,g,5,gram,,162,,True
+R015,B023,60.0,ml,60,ml,,160,,True
+R015,B026,20.0,g,20,g,,159,,True
+R015,B034,100.0,g,100,g,,158,,True
+R015,B036,120.0,g,120,g,,157,,True
+R015,B041,1500.0,g,1500,,satuan_kosong_diisi_satuan_baku,156,,True
+R015,B052,10.0,g,10,g,,161,,True
+R016,B019,15.0,g,15,g,,167,"167,168",True
+R016,B023,80.0,ml,80,mili,,171,,True
+R016,B028,300.0,g,300,g,,164,,True
+R016,B034,100.0,g,100,g,,170,,True
+R016,B043,30.0,g,30 g,g,,169,,True
+R016,B044,300.0,g,300,g,,165,,True
+R016,B045,400.0,g,0.4 kg,,,163,,True
+R016,B052,10.0,g,10,g,,172,,True
+R016,B056,4.0,lembar,4,lembar,,166,,True
+R017,B004,500.0,g,500,g,,175,,True
+R017,B018,15.0,g,15,g,,177,,True
+R017,B024,300.0,ml,300,ml,,179,,True
+R017,B025,200.0,g,200,gr,,176,,True
+R017,B046,800.0,g,800,g,,173,,True
+R017,B047,10.0,butir,10,butir,,174,,True
+R017,B052,15.0,g,15,gram,,178,,True
+R018,B001,1000.0,g,1000,g,,180,,True
+R018,B003,1500.0,g,1500,G,,181,,True
+R018,B006,10.0,g,10,g,,187,,True
+R018,B008,10.0,g,10,gr,,189,,True
+R018,B009,5.0,g,5,g,,188,,True
+R018,B013,10.0,g,10,g,,190,,True
+R018,B022,80.0,g,80,,satuan_kosong_diisi_satuan_baku,191,,True
+R018,B025,300.0,g,300,g,,184,,True
+R018,B026,50.0,g,50 g,g,,185,,True
+R018,B030,500.0,g,500,gr,,182,,True
+R018,B049,300.0,g,0.3 kg,g,satuan_di_jumlah_beda_kolom,183,,True
+R018,B052,30.0,g,30,g,,192,,True
+R018,B055,30.0,g,30 g,G,,186,,True
+R019,B001,1000.0,g,1000,g,,193,,True
+R019,B003,1500.0,g,1500,g,,194,,True
+R019,B006,15.0,g,15,g,,198,,True
+R019,B008,10.0,g,10,gr,,200,,True
+R019,B009,5.0,g,5,G,,201,,True
+R019,B010,10.0,g,10,G,,202,,True
+R019,B012,10.0,g,10,g,,203,,True
+R019,B013,10.0,g,10,gram,,204,,True
+R019,B016,20.0,g,20,gr,,199,,True
+R019,B017,1.0,g,1,Gram,,205,,True
+R019,B022,100.0,g,100,g,,195,,True
+R019,B025,250.0,g,250,g,,196,,True
+R019,B026,40.0,g,40,g,,197,,True
+R019,B039,80.0,g,80,g,,207,,True
+R019,B052,30.0,g,30 g,g,,206,,True
+R020,B004,1200.0,g,1.2 kg,G,satuan_di_jumlah_beda_kolom,208,,True
+R020,B018,15.0,g,15,g,,214,,True
+R020,B024,80.0,ml,80,mili,,218,,True
+R020,B025,200.0,g,200,g,,210,,True
+R020,B028,300.0,g,300,g,,211,,True
+R020,B044,200.0,g,0.2 kg,g,satuan_di_jumlah_beda_kolom,213,,True
+R020,B045,200.0,g,200,g,,212,,True
+R020,B049,150.0,g,150,g,,215,,True
+R020,B052,15.0,g,15,G,,217,,True
+R020,B056,10.0,lembar,10,lembar,,209,,True
+R020,B059,10.0,g,10,g,,216,,True

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# Data asli Sultaf (nota, harga kontrak, kontak supplier) JANGAN di-commit ke repo publik.
+data/client_batches/*
+!data/client_batches/CONTOH_UJI_*.csv
+data/processed/client/

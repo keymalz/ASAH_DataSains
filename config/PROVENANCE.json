@@ -20,17 +20,17 @@
     }
   },
   "dibuat_oleh": "scripts/build_enrichment_from_v1.py --write",
-  "dibuat_pada": "2026-12-04T17:12:33+07:00",
+  "dibuat_pada": "2026-12-04T17:31:23+07:00",
   "file": {
     "enrichment_katalog.csv": {
       "baris": 61,
       "sumber": "v1 katalog_bahan",
-      "sha256": "3b0f22e7ce725e3f462fef5afcfd69631c75712138d3afeaa5f95f70b08aa8e9"
+      "sha256": "828288c40b1fec3f6eba5242dcdb1a366bf8c898b9253f40721aeb0822e0dc7a"
     },
     "enrichment_toko.csv": {
       "baris": 16,
       "sumber": "v1 toko (alamat dari sumber publik, belum dicek lapangan)",
-      "sha256": "197ab19abc47f2a1e7a697f61b159fa56a696f3d4ceb5f28d4235c2c6b7def85"
+      "sha256": "37d7e815c76cab53856503dcc0a3fee59699d538877a404b5e482c372b778c16"
     },
     "konversi_khusus.csv": {
       "baris": 0,

@@ -1,3 +1,4 @@
+# DATA SINTETIS: kategori bahan diekstrak dari workbook sintetis v1 (bukan data Sultaf). Asal-usul: config/PROVENANCE.json
 id_bahan,kategori,sumber_enrichment
 B001,bahan_pokok_impor,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah)
 B002,bahan_pokok,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah)

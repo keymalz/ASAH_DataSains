@@ -1,4 +1,4 @@
-# Bukti Main Quest Data Science: Checkpoint 2 (per 4 Des 2026, Phase 2)
+# Bukti Main Quest Data Science: Checkpoint 2 (per 4 Des 2026, diperbarui Phase 3)
 
 **Sumber requirement.**
 - Teks requirement **disalin persis** dari kolom Data Science, sheet "Tech Stack - 3 LP", `[Asah 2026] Checklist Tech Stack (1).xlsx`: sel F3–F9 untuk Main Quest dan F12–F27 untuk Side Quest.
@@ -16,7 +16,7 @@
 
 ```
 python run_pipeline.py                     -> exit 0, 8 langkah, "Selesai" (dijalankan 3x; 25 file output identik selain stempel waktu)
-python -m unittest discover -s tests -v    -> Ran 68 tests in 40.354s, OK  (24 tes lama + 44 tes baru Phase 2)
+python -m unittest discover -s tests -v    -> Phase 2: Ran 68 tests, OK. Phase 3 (pra-push): lihat reports/hasil_tes_phase3.txt
 python notebooks/build_notebook.py         -> 39 sel, 0 error
 python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA dengan ekstraksi v1
 ```
@@ -25,12 +25,12 @@ python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA 
 
 | # | Requirement (persis) | Implementasi sekarang | Bukti (file & lokasi) | Hasil uji aktual | Status | Pekerjaan tersisa |
 |---|---|---|---|---|---|---|
-| F3 | Mengidentifikasi dan menganalisis bersama tim masalah UMKM yang akan diselesaikan dan menjelaskan peran data dalam solusi tersebut. | Masalah diambil dari wawancara 22 Okt (pencatatan manual, keliling pasar, sold out). Peran data dirumuskan dalam 3 bentuk: katalog, direktori supplier + riwayat, catatan hasil belanja. | `notebooks/01_audit_cleaning_eda.ipynb` bagian 1; `reports/sumber_dan_scope.md` | Tidak ada tes otomatis; isi dicek terhadap PDF Use Case | **sebagian** | Rumusan masih dari DS. Kata "bersama tim" belum ada buktinya (notulen/persetujuan tim). |
+| F3 | Mengidentifikasi dan menganalisis bersama tim masalah UMKM yang akan diselesaikan dan menjelaskan peran data dalam solusi tersebut. | Masalah diambil dari wawancara 22 Okt (pencatatan manual, keliling pasar, sold out). Peran data dirumuskan dalam 3 bentuk: katalog, direktori supplier + riwayat, catatan hasil belanja. | `notebooks/01_audit_cleaning_eda.ipynb` bagian 1; `reports/sumber_dan_scope.md` | Tidak ada tes otomatis; isi dicek terhadap PDF Use Case | **sebagian** | Rumusan masih dari DS. "Bersama tim" belum ada buktinya: draf pesan ke tim (`handoff/PESAN_TIM_DRAFT.md`) **belum dikirim**. Status naik setelah ada notulen/persetujuan tim. |
 | F4 | Merumuskan pertanyaan bisnis yang dapat dijawab melalui analisis data. | 3 pertanyaan bisnis beserta definisi metrik dan denominatornya | Notebook bagian 1, 4, 5, 6 | Setiap pertanyaan dijawab oleh sel yang jalan tanpa error | **terpenuhi** | Validasi relevansi ke Sultaf (mentoring) |
 | F5 | Melakukan seluruh tahapan pengolahan data (data wrangling). | Gathering (workbook mentah, sha256 dicek), assessing (audit tipe, kunci, duplikat, kosong, format), cleaning (harga, tanggal, satuan, dedupe, outlier), lineage per baris | `run_pipeline.py`; `src/sultaf_ds/cleaning.py`; `reports/qa_report.md`; `reports/rekonsiliasi_baris.csv`; `data/review/lineage_baris_mentah.csv`; `data/review/review_queue.csv` (126 baris) | `selisih` = 0 di 6 sheet: 24.541 baris mentah = 24.282 dipertahankan + 259 duplikat identik + 0 dikeluarkan. Tes `TestPhase2Hardening.test_rekonsiliasi_semua_cocok` dan `test_lineage_satu_status_per_baris_mentah` OK. Workbook mentah tidak berubah (sha256 dites). | **terpenuhi** (data sintetis) | Data primer Sultaf belum ada; alur impor siap (`client_import.py`) |
 | F6 | Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis, disertai penjelasan proses dan hasilnya. | Analisis pada histori belanja simulasi berseed (4.405 item) dengan KPI tervalidasi | Notebook bagian 3–6; `src/sultaf_ds/kpi.py` | 17 tes KPI edge case (`tests/test_kpi_edge.py`) cocok dengan hitungan tangan: total Rp190.000, cakupan 75,0%, penuh/sebagian/gagal 60/20/20 | **terpenuhi** (pada data simulasi) | Jawaban berlaku untuk skenario simulasi, bukan kondisi Sultaf |
-| F7 | Menyajikan temuan dan rekomendasi yang mudah dipahami serta relevan dengan solusi tim. | Blok "Temuan (simulasi)" + "Keputusan pengguna" untuk tiap pertanyaan; `bahan_prioritas` punya kolom `alasan` dalam teks | Notebook bagian 4–6; `outputs/integration/bahan_prioritas.json` | Notebook jalan, 0 error; angka di teks dicek ulang terhadap output 2026-12-04 | **sebagian** | Belum dipresentasikan ke tim/Sultaf; belum tampil di web |
-| F8 | Menyediakan data atau hasil analisis dalam bentuk yang dapat digunakan oleh anggota tim lain, disertai penjelasan cara penggunaannya. | Tabel bersih CSV, output JSON beramplop kontrak, dataset FR-09 + spesifikasi, kamus data, kontrak data PROPOSED + contoh JSON | `data/processed/`; `outputs/integration/`; `outputs/fr09/fr09_spesifikasi.json`; `reports/data_dictionary.md`; `contracts/KONTRAK_DATA_ANALITIK.md`; `contracts/contoh/`; `reports/handoff.md`; README | JSON ditulis dengan `allow_nan=False`; tes relasi kunci 0 putus; kamus data gagal bila ada tabel tanpa spesifikasi | **sebagian** | Kontrak masih **PROPOSED**; belum dipakai oleh app/AE/Fariz |
+| F7 | Menyajikan temuan dan rekomendasi yang mudah dipahami serta relevan dengan solusi tim. | Blok "Temuan (simulasi)" + "Keputusan pengguna" untuk tiap pertanyaan; `bahan_prioritas` punya kolom `alasan` dalam teks | Notebook bagian 4–6; `outputs/integration/bahan_prioritas.json` | Notebook jalan, 0 error; angka di teks dicek ulang terhadap output 2026-12-04 | **sebagian** | Belum dipresentasikan ke tim/Sultaf; belum tampil di web. Bahan presentasi siap: `KEMAL_DS_BRIEFING.md` |
+| F8 | Menyediakan data atau hasil analisis dalam bentuk yang dapat digunakan oleh anggota tim lain, disertai penjelasan cara penggunaannya. | Tabel bersih CSV, output JSON beramplop kontrak, dataset FR-09 + spesifikasi, kamus data, kontrak data PROPOSED + contoh JSON | `data/processed/`; `outputs/integration/`; `outputs/fr09/fr09_spesifikasi.json`; `reports/data_dictionary.md`; `contracts/KONTRAK_DATA_ANALITIK.md`; `contracts/contoh/`; `reports/handoff.md`; README | JSON ditulis dengan `allow_nan=False`; tes relasi kunci 0 putus; kamus data gagal bila ada tabel tanpa spesifikasi | **sebagian** | **READY FOR HANDOFF**, belum HANDOFF COMPLETED. Paket `handoff/FULLSTACK_HANDOFF.md`, `handoff/FARIZ_FR09_HANDOFF.md`, `handoff/GENAI_OKTAVIAN_HANDOFF.md` siap, tetapi belum diterima atau dipakai anggota tim. Kontrak masih **PROPOSED** |
 | F9 | Memeriksa ketepatan data dan hasil analisis sebelum digunakan dalam solusi akhir. | (1) Pembanding v1, ditandai in-sample. (2) Evaluasi outlier **independen** pada seri sintetis baru. (3) Audit kebocoran FR-09. (4) Rekonsiliasi 304 kasus uji Gen AI. (5) KPI vs hitung tangan. (6) Determinisme. | `reports/perbandingan_v1.csv`; `reports/validasi_independen_outlier.csv`; `reports/sensitivitas_ambang_outlier.csv`; `reports/audit_kebocoran_fr09.csv`; `reports/rekonsiliasi_kasus_uji.csv`; `reports/hasil_tes_phase2.txt` | 68/68 tes OK. Outlier independen: anomali ≥2,5x atau ≤1/3 tertangkap 100% (dua sisi), alarm palsu 3 dari 19.872 titik bersih (0,02%); ×1,5 dan ×0,5 tertangkap 0% (batas yang dilaporkan). Kasus uji: 272 cocok + 1 tidak cocok (TC009), 7 cocok + 1 tidak bisa diverifikasi (TC027), 23 konsisten. FR-09: 300/300 fitur sampel sama saat dihitung ulang dari data masa lalu. | **terpenuhi** | Akurasi lapangan tidak bisa diklaim dari data sintetis |
 
 ## B. Side Quest resmi (Checklist Opsional): yang tersentuh
@@ -57,3 +57,13 @@ python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA 
 | FR-16 dashboard Streamlit | SRS (Should) | - | belum | HOLD |
 | FR-17 label prioritas di dashboard | SRS | `bahan_prioritas.json` | sebagian | Belum tampil di app |
 | Target 40% hemat waktu, 0% sold out | Use Case / SRS | - | **target, bukan hasil** | Tidak bisa diukur dari data sintetis |
+
+## D. Status handoff (Phase 3)
+
+| Penerima | Paket | Status |
+|---|---|---|
+| Full-stack | `handoff/FULLSTACK_HANDOFF.md` + `contracts/` | READY FOR HANDOFF (belum dikirim/dibahas) |
+| Fariz | `handoff/FARIZ_FR09_HANDOFF.md` + `src/sultaf_ds/fr09_loader.py` | READY FOR HANDOFF (pembagian kerja belum disepakati) |
+| Oktavian | `handoff/GENAI_OKTAVIAN_HANDOFF.md` + `data/evaluation/kasus_uji_usulan_revisi.csv` | READY FOR HANDOFF (mapping intent masih usulan) |
+
+HANDOFF COMPLETED baru boleh ditulis setelah ada konfirmasi dari penerima, misalnya balasan chat, notulen, atau pemakaian file di branch mereka.

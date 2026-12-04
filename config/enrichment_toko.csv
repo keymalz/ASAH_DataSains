@@ -1,3 +1,4 @@
+# DATA DEMO: nama & alamat toko dari sumber publik (belum dicek lapangan); dipakai bersama harga/stok SINTETIS. Asal-usul: config/PROVENANCE.json
 id_toko,tipe_toko,alamat,kecamatan,kab_kota,sumber_alamat
 T01,pasar_tradisional,"Jl. Pabringan No.1, Gondomanan, Kota Yogyakarta 55122",Gondomanan,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta
 T02,pasar_tradisional,"Jl. Diponegoro, Jetis, Kota Yogyakarta 55233",Jetis,Kota Yogyakarta,https://www.investasiku.id/eduvest/glimpse/pasar-tradisional-di-yogyakarta

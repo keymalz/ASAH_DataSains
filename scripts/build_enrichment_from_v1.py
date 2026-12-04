@@ -25,6 +25,10 @@ V1 = ROOT / "data/reference/dataset_sintetis_sultaf_jogja_v1.xlsx"
 CONFIG = ROOT / "config"
 SUMBER_KAT = "dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (atribut tidak ada di workbook mentah)"
 TOKO_COLS = ["id_toko", "tipe_toko", "alamat", "kecamatan", "kab_kota", "sumber_alamat"]
+LABEL = {
+    "enrichment_katalog.csv": "# DATA SINTETIS: kategori bahan diekstrak dari workbook sintetis v1 (bukan data Sultaf). Asal-usul: config/PROVENANCE.json\n",
+    "enrichment_toko.csv": "# DATA DEMO: nama & alamat toko dari sumber publik (belum dicek lapangan); dipakai bersama harga/stok SINTETIS. Asal-usul: config/PROVENANCE.json\n",
+}
 
 
 def _norm_sha(path: Path) -> str:
@@ -52,13 +56,13 @@ def main() -> int:
     if args.check:
         ok = True
         for name, df in frames.items():
-            cur = pd.read_csv(CONFIG / name, dtype=str).sort_values(df.columns[0]).reset_index(drop=True)
+            cur = pd.read_csv(CONFIG / name, dtype=str, comment="#").sort_values(df.columns[0]).reset_index(drop=True)
             same = cur.fillna("").equals(df.fillna(""))
             ok &= same
             print(f"{name}: {'SAMA dengan ekstraksi v1' if same else 'BERBEDA dari ekstraksi v1'} ({len(df)} baris)")
         return 0 if ok else 1
     for name, df in frames.items():
-        df.to_csv(CONFIG / name, index=False, lineterminator="\n")
+        (CONFIG / name).write_text(LABEL[name] + df.to_csv(index=False, lineterminator="\n"), encoding="utf-8")
     manifest = {
         "keterangan": "Asal-usul file config yang dipakai pipeline. sha256 dihitung dengan akhir baris dinormalisasi ke LF.",
         "persetujuan": "Supervisor Phase 2 (4 Des 2026): v1 boleh dipakai untuk enrichment kategori bahan & atribut supplier; "

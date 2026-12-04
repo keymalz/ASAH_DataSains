@@ -66,6 +66,10 @@ Opsi: `--raw <path>`, `--reference <path>`, `--tanpa-enrichment`.
 | `data/simulation/` | `histori_belanja_simulasi.csv` + `asumsi_simulasi.json` |
 | `outputs/integration/` | Output untuk web (format mengikuti kontrak PROPOSED) |
 | `contracts/` | `KONTRAK_DATA_ANALITIK.md` (v0.2.0, PROPOSED) + `contoh/*.json` |
+| `handoff/` | Paket handoff per tim (Full-stack, Fariz, Oktavian), draf pesan, draf deskripsi PR |
+| `data/evaluation/` | Kasus uji usulan (TC027-R1, PROPOSED). Fixture asli tetap di `data/processed/kasus_uji_draft.csv` |
+| `KEMAL_DS_BRIEFING.md` | Panduan belajar + 10 tanya-jawab mentor |
+| `src/sultaf_ds/fr09_loader.py` | Loader FR-09 yang hanya mengembalikan fitur allowlist |
 | `scripts/` | `build_enrichment_from_v1.py`, `build_contract_examples.py` |
 | `outputs/fr09/` | Dataset mingguan untuk eksperimen model + baseline + `fr09_spesifikasi.json` |
 | `reports/` | Laporan QA, kamus data, perbandingan v1, cek relasi, rekonsiliasi baris & kasus uji, validasi independen outlier, sensitivitas ambang, audit kebocoran FR-09, log tes, bukti Main Quest, handoff |

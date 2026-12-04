@@ -135,7 +135,7 @@ def main() -> None:
     print("[5/8] dataset FR-09 + audit kebocoran")
     fr09 = outputs.build_fr09_dataset(sim, t["riwayat_penawaran"], ROOT / "outputs/fr09/fr09_kuantitas_mingguan.csv")
     base = outputs.baseline_fr09(fr09)
-    base.to_csv(ROOT / "outputs/fr09/baseline_test.csv", index=False)
+    base.assign(label_data=outputs.LABEL_SIMULASI).to_csv(ROOT / "outputs/fr09/baseline_test.csv", index=False)
     (ROOT / "outputs/fr09/fr09_spesifikasi.json").write_text(
         json.dumps(outputs.fr09_spesifikasi(fr09, now), ensure_ascii=False, indent=2), encoding="utf-8")
     leak_rows, leak = outputs.audit_kebocoran_fr09(fr09, sim, t["riwayat_penawaran"])

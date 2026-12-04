@@ -28,7 +28,7 @@ class TestClientImport(unittest.TestCase):
         self.toko = pd.read_csv(PROC / "toko.csv")
         self.mapping = pd.read_csv(ROOT / "config/id_mapping.csv", comment="#")
         self.mapping = pd.concat([self.mapping, pd.DataFrame([dict(sistem_sumber="contoh_uji", entitas="toko",
-                                                                    kunci_sumber="Toko Arab Langganan Pak Arif",
+                                                                    kunci_sumber="Toko Arab Langganan (contoh)",
                                                                     id_internal="T14", catatan="contoh")])])
 
     def tearDown(self):

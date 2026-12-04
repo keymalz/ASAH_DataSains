@@ -1,5 +1,7 @@
 # Handoff DS → Fariz: eksperimen FR-09
 
+> **Paket siap kirim:** `handoff/paket_fariz_fr09/` (zip: `python scripts/build_paket_tim.py`). Panduan lengkap ada di `paket_fariz_fr09/README.md`.
+
 **Status: READY FOR HANDOFF.** Handoff belum selesai karena pembagian kerja belum dikoordinasikan dengan Fariz.
 
 DS (Kemal) **tidak** melatih model baru sebelum ada kesepakatan pembagian kerja. Pekerjaan model (LR vs Decision Tree) tetap milik Fariz.

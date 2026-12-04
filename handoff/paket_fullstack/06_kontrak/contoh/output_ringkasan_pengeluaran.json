@@ -1,0 +1,80 @@
+{
+  "kontrak": {
+    "nama": "sultaf-analitik-ds",
+    "versi": "0.2.0",
+    "status": "PROPOSED",
+    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+  },
+  "nama_output": "ringkasan_pengeluaran",
+  "jenis_data": "SIMULASI",
+  "is_simulasi": true,
+  "label_data": "DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant",
+  "periode": {
+    "mulai": "2025-12-01",
+    "selesai": "2026-11-30",
+    "zona_waktu": "Asia/Jakarta (WIB)",
+    "basis": "waktu_permintaan"
+  },
+  "terakhir_diperbarui": "2026-12-04T17:18:44+07:00",
+  "generator": "data_science/run_pipeline.py",
+  "sumber_data": [
+    "SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sultaf"
+  ],
+  "aturan_null": "null = tidak diketahui / belum tercatat, BUKAN 0. Angka 0 berarti benar-benar nol (mis. kuantitas_dibeli item GAGAL). Frontend wajib menampilkan null sebagai '-' / 'belum tercatat'.",
+  "definisi_metrik": {
+    "total_pengeluaran_tercatat_idr": "Jumlah total_biaya_aktual dari item TERBELI yang harganya tercatat. Item tanpa harga TIDAK dihitung sebagai 0, sehingga angka ini batas bawah.",
+    "item_terbeli": "Jumlah item berstatus TERBELI_PENUH atau TERBELI_SEBAGIAN.",
+    "item_terbeli_dengan_harga": "Item terbeli yang harga_aktual_per_satuan tidak kosong.",
+    "cakupan_harga_pct": "item_terbeli_dengan_harga / item_terbeli x 100. Di bawah 100% berarti rekap Rp belum lengkap.",
+    "item_selesai": "Item berstatus TERBELI_PENUH, TERBELI_SEBAGIAN, atau GAGAL (PENDING tidak dihitung).",
+    "pct_terpenuhi_penuh": "item TERBELI_PENUH / item_selesai x 100.",
+    "pct_tidak_terpenuhi_penuh": "(item TERBELI_SEBAGIAN + GAGAL) / item_selesai x 100.",
+    "pct_terbeli_sebagian": "item TERBELI_SEBAGIAN / item_selesai x 100.",
+    "pct_gagal": "item GAGAL / item_selesai x 100. pct_terpenuhi_penuh + pct_terbeli_sebagian + pct_gagal = 100 (selisih pembulatan <= 0,1).",
+    "pengeluaran_per_kelompok": "Sama dengan total_pengeluaran_tercatat_idr tetapi per kategori/toko/bulan. Kelompok tanpa satu pun harga tercatat = kosong (tidak diketahui), BUKAN Rp0. porsi_dari_total_tercatat_pct memakai total kelompok yang diketahui."
+  },
+  "data": {
+    "ringkasan": {
+      "total_pengeluaran_tercatat_idr": 369397389.0,
+      "item_total": 4405,
+      "item_pending": 18,
+      "item_selesai": 4387,
+      "item_terbeli": 4180,
+      "item_terbeli_dengan_harga": 3795,
+      "item_terbeli_tanpa_harga": 385,
+      "cakupan_harga_pct": 90.8,
+      "pct_terpenuhi_penuh": 87.8,
+      "pct_tidak_terpenuhi_penuh": 12.2,
+      "pct_terbeli_sebagian": 7.5,
+      "pct_gagal": 4.7
+    },
+    "per_kategori": [
+      {
+        "kategori": "daging",
+        "total_pengeluaran_tercatat_idr": 179142532.0,
+        "item_terbeli": 199,
+        "item_terbeli_dengan_harga": 178,
+        "cakupan_harga_pct": 89.4,
+        "porsi_dari_total_tercatat_pct": 48.5
+      },
+      {
+        "kategori": "bahan_pokok_impor",
+        "total_pengeluaran_tercatat_idr": 50658741.0,
+        "item_terbeli": 148,
+        "item_terbeli_dengan_harga": 138,
+        "cakupan_harga_pct": 93.2,
+        "porsi_dari_total_tercatat_pct": 13.7
+      }
+    ],
+    "per_toko": [
+      {
+        "nama_toko": "Pasar Giwangan",
+        "total_pengeluaran_tercatat_idr": 91640048.0,
+        "item_terbeli": 952,
+        "item_terbeli_dengan_harga": 873,
+        "cakupan_harga_pct": 91.7,
+        "porsi_dari_total_tercatat_pct": 24.8
+      }
+    ]
+  }
+}

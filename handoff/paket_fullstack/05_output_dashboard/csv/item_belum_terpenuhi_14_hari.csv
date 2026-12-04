@@ -1,0 +1,46 @@
+request_id,request_item_id,id_bahan,nama_bahan,waktu_permintaan,urgensi,kuantitas_diminta,kuantitas_dibeli,satuan_baku,status,alasan_ketidakpenuhan,id_toko_dicoba,kekurangan,label_data
+REQ-20261130-181,REQ-20261130-181-18,B054,Kopi arab,2026-11-30 08:54:00,normal,460.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-09,B016,Loomi (lemon kering),2026-11-30 08:54:00,urgent,60.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-01,B001,Beras basmati,2026-11-30 08:54:00,urgent,2700.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-02,B005,Ayam broiler,2026-11-30 08:54:00,urgent,5400.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-04,B008,Kayu manis batang,2026-11-30 08:54:00,urgent,30.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-05,B009,Cengkeh,2026-11-30 08:54:00,normal,20.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-06,B010,Jintan putih,2026-11-30 08:54:00,normal,30.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-07,B012,Lada hitam,2026-11-30 08:54:00,normal,30.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-08,B013,Kunyit bubuk,2026-11-30 08:54:00,normal,30.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-03,B006,Kapulaga hijau,2026-11-30 08:54:00,normal,140.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-10,B017,Saffron,2026-11-30 08:54:00,normal,10.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-12,B025,Bawang bombay,2026-11-30 08:54:00,normal,680.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-13,B026,Bawang putih,2026-11-30 08:54:00,urgent,110.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-14,B038,Kismis,2026-11-30 08:54:00,normal,220.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-15,B039,Almond,2026-11-30 08:54:00,normal,220.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-16,B040,Kurma,2026-11-30 08:54:00,normal,1400.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-17,B052,Garam,2026-11-30 08:54:00,normal,90.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261130-181,REQ-20261130-181-11,B022,Minyak samin,2026-11-30 08:54:00,normal,220.0,,g,PENDING,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261127-180,REQ-20261127-180-27,B046,Tepung terigu,2026-11-27 06:07:00,urgent,2900.0,1900.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,1000.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261127-180,REQ-20261127-180-21,B027,Bawang merah,2026-11-27 06:07:00,urgent,510.0,250.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,260.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261127-180,REQ-20261127-180-22,B031,Cabai merah besar,2026-11-27 06:07:00,urgent,340.0,110.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T13,230.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261127-180,REQ-20261127-180-29,B052,Garam,2026-11-27 06:07:00,normal,260.0,110.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T06,150.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261126-179,REQ-20261126-179-22,B054,Kopi arab,2026-11-26 08:06:00,normal,470.0,0.0,g,GAGAL,stok_habis_di_toko,T16,470.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261126-179,REQ-20261126-179-18,B044,Timun,2026-11-26 08:06:00,normal,1200.0,520.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T13,680.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261126-179,REQ-20261126-179-17,B043,Daun mint,2026-11-26 08:06:00,normal,120.0,0.0,g,GAGAL,stok_habis_di_toko,T06,120.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261126-179,REQ-20261126-179-09,B022,Minyak samin,2026-11-26 08:06:00,normal,300.0,150.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T13,150.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261125-178,REQ-20261125-178-19,B052,Garam,2026-11-25 07:52:00,normal,150.0,0.0,g,GAGAL,stok_habis_di_toko,T06,150.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261125-178,REQ-20261125-178-12,B022,Minyak samin,2026-11-25 07:52:00,normal,400.0,210.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T13,190.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261125-178,REQ-20261125-178-07,B010,Jintan putih,2026-11-25 07:52:00,normal,30.0,20.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T02,10.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261125-178,REQ-20261125-178-04,B006,Kapulaga hijau,2026-11-25 07:52:00,urgent,70.0,30.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T01,40.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261123-177,REQ-20261123-177-22,B043,Daun mint,2026-11-23 08:48:00,normal,80.0,0.0,g,GAGAL,stok_habis_di_toko,T01,80.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261123-177,REQ-20261123-177-09,B013,Kunyit bubuk,2026-11-23 08:48:00,urgent,50.0,40.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,10.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261123-177,REQ-20261123-177-24,B045,Selada,2026-11-23 08:48:00,normal,960.0,650.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,310.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261123-177,REQ-20261123-177-28,B054,Kopi arab,2026-11-23 08:48:00,normal,290.0,180.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T16,110.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261123-177,REQ-20261123-177-29,B055,Jahe,2026-11-23 08:48:00,normal,130.0,0.0,g,GAGAL,stok_habis_di_toko,T01,130.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261120-176,REQ-20261120-176-29,B055,Jahe,2026-11-20 06:30:00,urgent,400.0,230.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T01,170.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261120-176,REQ-20261120-176-21,B035,Kacang arab,2026-11-20 06:30:00,normal,2400.0,1300.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T01,1100.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261120-176,REQ-20261120-176-07,B010,Jintan putih,2026-11-20 06:30:00,normal,140.0,0.0,g,GAGAL,stok_habis_di_toko,T14,140.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261119-175,REQ-20261119-175-16,B024,Minyak goreng,2026-11-19 08:11:00,normal,480.0,0.0,ml,GAGAL,stok_habis_di_toko,T04,480.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261119-175,REQ-20261119-175-11,B014,Pala biji,2026-11-19 08:11:00,urgent,20.0,10.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T01,10.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261119-175,REQ-20261119-175-09,B012,Lada hitam,2026-11-19 08:11:00,urgent,80.0,50.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,30.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261119-175,REQ-20261119-175-01,B001,Beras basmati,2026-11-19 08:11:00,normal,11500.0,0.0,g,GAGAL,stok_habis_di_toko,T15,11500.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261118-174,REQ-20261118-174-23,B047,Telur ayam,2026-11-18 07:36:00,normal,5.0,4.0,butir,TERBELI_SEBAGIAN,stok_toko_terbatas,T01,1.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261118-174,REQ-20261118-174-22,B045,Selada,2026-11-18 07:36:00,normal,640.0,230.0,g,TERBELI_SEBAGIAN,stok_toko_terbatas,T04,410.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+REQ-20261118-174,REQ-20261118-174-12,B018,Bumbu baharat,2026-11-18 07:36:00,normal,100.0,0.0,g,GAGAL,stok_habis_di_toko,T01,100.0,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant

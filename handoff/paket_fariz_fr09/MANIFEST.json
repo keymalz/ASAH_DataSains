@@ -1,0 +1,85 @@
+{
+  "paket": "paket_fariz_fr09",
+  "versi": "0.1.0",
+  "label_data": "DATA SINTETIS/SIMULASI untuk development/demo, bukan data Sultaf",
+  "sumber": "data_science/ run_pipeline.py (branch ds/kemal-data-audit)",
+  "ringkasan": {
+    "baris": 2809,
+    "bahan": 53,
+    "minggu": 53,
+    "split": {
+      "train": 2173,
+      "test": 583,
+      "dikecualikan_minggu_tidak_lengkap": 53
+    },
+    "kosong": {
+      "lag_1": 53,
+      "lag_2": 106,
+      "rata2_4_minggu_sebelumnya": 212,
+      "harga_median_penawaran_minggu_lalu": 160
+    },
+    "target_nol_pct": 26.8,
+    "test_per_satuan": {
+      "g": 517,
+      "ml": 44,
+      "butir": 11,
+      "lembar": 11
+    }
+  },
+  "files": [
+    {
+      "file": "01_dataset/fr09_kuantitas_mingguan.csv",
+      "bytes": 598136,
+      "baris_data": 2809,
+      "sha256": "32389d5eb466118999771ccad5472393b8b19d187399ff9c26af4e64f505c3ec"
+    },
+    {
+      "file": "02_spesifikasi/audit_kebocoran_fr09.csv",
+      "bytes": 34381,
+      "baris_data": 300,
+      "sha256": "cf03bc80a7dec531b369c16447cc966a8bc90387bac0a2be7485f44d81746116"
+    },
+    {
+      "file": "02_spesifikasi/baseline_test.csv",
+      "bytes": 1009,
+      "baris_data": 8,
+      "sha256": "e8c34dacd5e7477e79d71e07624d67c84618fa8c999dd39e41fb9350c12e5bca"
+    },
+    {
+      "file": "02_spesifikasi/fr09_spesifikasi.json",
+      "bytes": 2188,
+      "baris_data": null,
+      "sha256": "67eba866fcb1f81ff7bc0ac5bb5b5ab03775c12ce94ab6b069b728d0a869451a"
+    },
+    {
+      "file": "03_konteks/asumsi_simulasi.json",
+      "bytes": 1401,
+      "baris_data": null,
+      "sha256": "d0b64ae886a2bdde3aa975d15d4a7670f216a5eabb266039b5c87f39d214bc23"
+    },
+    {
+      "file": "03_konteks/katalog_bahan.csv",
+      "bytes": 6234,
+      "baris_data": 61,
+      "sha256": "a65e57b15392f65d54f697e920b521d3d23ff7d3ebdee6122b66aaf69c488e9a"
+    },
+    {
+      "file": "cek_baseline.py",
+      "bytes": 995,
+      "baris_data": null,
+      "sha256": "6e51663cf99d57790f9cf1adcb9c2db0e0261eb3dc7ce6e7c29bef4b9ed59f25"
+    },
+    {
+      "file": "muat_fr09.py",
+      "bytes": 1478,
+      "baris_data": null,
+      "sha256": "5ea194574c73fb9155ad036ac5cfc3bd41df55a62ac5080fd917787dad5335d3"
+    },
+    {
+      "file": "README.md",
+      "bytes": 7725,
+      "baris_data": null,
+      "sha256": "52876bd7e87d492eedf2c143d3bb79553bf802d08bdb11a2a7a60011f32d9141"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+model,median_MAE_relatif_per_bahan,validation_minggu_awal,validation_minggu_akhir,n_validation
+Linear Regression,0.6383782421886834,2026-07-20,2026-09-07,424
+Decision Tree Regressor (best),0.6507276507276508,2026-07-20,2026-09-07,424

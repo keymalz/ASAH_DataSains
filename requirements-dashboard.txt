@@ -1,0 +1,4 @@
+# Dashboard Streamlit (FR-16, lokal). Pasang: pip install -r requirements-dashboard.txt -c requirements-lock.txt
+-r requirements.txt
+streamlit==1.68.0
+altair==6.4.0

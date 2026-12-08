@@ -1,0 +1,98 @@
+test_alur_batch (test_client_import.TestClientImport.test_alur_batch) ... ok
+test_filter_bahan_item_sebagian (test_dashboard.TestFilterKpi.test_filter_bahan_item_sebagian) ... ok
+test_filter_kategori_dan_tanggal_inklusif (test_dashboard.TestFilterKpi.test_filter_kategori_dan_tanggal_inklusif) ... ok
+test_hasil_kosong (test_dashboard.TestFilterKpi.test_hasil_kosong) ... ok
+test_item_tanpa_harga_tetap_masuk_cakupan (test_dashboard.TestFilterKpi.test_item_tanpa_harga_tetap_masuk_cakupan) ... ok
+test_semua_pending_tidak_error (test_dashboard.TestFilterKpi.test_semua_pending_tidak_error) ... ok
+test_tanpa_filter_sama_dengan_contoh_manual (test_dashboard.TestFilterKpi.test_tanpa_filter_sama_dengan_contoh_manual) ... ok
+test_baris_salah_punya_alasan (test_dashboard.TestImporItem.test_baris_salah_punya_alasan) ... ok
+test_bentuk_kontrak_full_stack_diterima (test_dashboard.TestImporItem.test_bentuk_kontrak_full_stack_diterima) ... ok
+test_file_salah_dan_label_campur_ditolak (test_dashboard.TestImporItem.test_file_salah_dan_label_campur_ditolak) ... ok
+test_isi_sama_nama_file_beda_tidak_menambah (test_dashboard.TestImporItem.test_isi_sama_nama_file_beda_tidak_menambah) ... ok
+test_pratinjau_tidak_menulis (test_dashboard.TestImporItem.test_pratinjau_tidak_menulis) ... ok
+test_update_mengubah_kpi_dan_impor_ulang_tidak_menggandakan (test_dashboard.TestImporItem.test_update_mengubah_kpi_dan_impor_ulang_tidak_menggandakan) ... ok
+test_filter_bulan_sama_dengan_hitung_langsung (test_dashboard.TestSimulasi.test_filter_bulan_sama_dengan_hitung_langsung) ... ok
+test_tanpa_filter_sama_dengan_output_pipeline (test_dashboard.TestSimulasi.test_tanpa_filter_sama_dengan_output_pipeline) ... ok
+test_angka_awal_dan_berubah_saat_difilter (test_dashboard_app.TestApp.test_angka_awal_dan_berubah_saat_difilter) ... 2026-12-08 18:18:57.753 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_label_simulasi_tampil (test_dashboard_app.TestApp.test_label_simulasi_tampil) ... 2026-12-08 18:19:00.939 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_sumber_kosong (test_dashboard_app.TestApp.test_sumber_kosong) ... 2026-12-08 18:19:03.046 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_unggah_validasi_terapkan_lalu_kpi_berubah (test_dashboard_app.TestApp.test_unggah_validasi_terapkan_lalu_kpi_berubah) ... 2026-12-08 18:19:05.265 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_pembagi_hanya_status_diketahui (test_kpi_edge.TestKetersediaanSupplier.test_pembagi_hanya_status_diketahui) ... ok
+test_riwayat_kosong (test_kpi_edge.TestKetersediaanSupplier.test_riwayat_kosong) ... ok
+test_semua_status_kosong (test_kpi_edge.TestKetersediaanSupplier.test_semua_status_kosong) ... ok
+test_dataset_kosong (test_kpi_edge.TestKpiEdge.test_dataset_kosong) ... ok
+test_hanya_pending_denominator_nol (test_kpi_edge.TestKpiEdge.test_hanya_pending_denominator_nol) ... ok
+test_harga_nol_ditolak (test_kpi_edge.TestKpiEdge.test_harga_nol_ditolak) ... ok
+test_kolom_wajib (test_kpi_edge.TestKpiEdge.test_kolom_wajib) ... ok
+test_kuantitas_diminta_nol_tidak_inf (test_kpi_edge.TestKpiEdge.test_kuantitas_diminta_nol_tidak_inf) ... ok
+test_satuan_campur_ditolak (test_kpi_edge.TestKpiEdge.test_satuan_campur_ditolak) ... ok
+test_semua_harga_hilang (test_kpi_edge.TestKpiEdge.test_semua_harga_hilang) ... ok
+test_status_dan_kuantitas_tidak_konsisten_ditolak (test_kpi_edge.TestKpiEdge.test_status_dan_kuantitas_tidak_konsisten_ditolak) ... ok
+test_total_tidak_sama_harga_kali_kuantitas_ditolak (test_kpi_edge.TestKpiEdge.test_total_tidak_sama_harga_kali_kuantitas_ditolak) ... ok
+test_transaksi_ganda_ditolak (test_kpi_edge.TestKpiEdge.test_transaksi_ganda_ditolak) ... ok
+test_pemenuhan_per_bahan_partial (test_kpi_edge.TestKpiManual2.test_pemenuhan_per_bahan_partial) ... ok
+test_per_kategori_konsisten_dengan_total (test_kpi_edge.TestKpiManual2.test_per_kategori_konsisten_dengan_total) ... ok
+test_per_toko (test_kpi_edge.TestKpiManual2.test_per_toko) ... ok
+test_ringkasan (test_kpi_edge.TestKpiManual2.test_ringkasan) ... ok
+test_format_harga_kotor (test_parsers.TestHarga.test_format_harga_kotor) ... ok
+test_format_harga_tepi_phase2 (test_parsers.TestHarga.test_format_harga_tepi_phase2) ... ok
+test_kosong_dan_nol_tidak_jadi_angka (test_parsers.TestHarga.test_kosong_dan_nol_tidak_jadi_angka) ... ok
+test_jumlah_dengan_satuan_menempel (test_parsers.TestSatuan.test_jumlah_dengan_satuan_menempel) ... ok
+test_konversi_lintas_dimensi_ditolak (test_parsers.TestSatuan.test_konversi_lintas_dimensi_ditolak) ... ok
+test_konversi_sah (test_parsers.TestSatuan.test_konversi_sah) ... ok
+test_porsi (test_parsers.TestSatuan.test_porsi) ... ok
+test_variasi_satuan (test_parsers.TestSatuan.test_variasi_satuan) ... ok
+test_bacaan_alternatif_bulan_dulu (test_parsers.TestTanggal.test_bacaan_alternatif_bulan_dulu) ... ok
+test_format_campuran (test_parsers.TestTanggal.test_format_campuran) ... ok
+test_nama_bulan_indonesia (test_parsers.TestTanggal.test_nama_bulan_indonesia) ... ok
+test_tidak_valid (test_parsers.TestTanggal.test_tidak_valid) ... ok
+test_alias (test_parsers.TestTeks.test_alias) ... ok
+test_boolean_dan_ketersediaan (test_parsers.TestTeks.test_boolean_dan_ketersediaan) ... ok
+test_karakter_nyasar_dan_huruf (test_parsers.TestTeks.test_karakter_nyasar_dan_huruf) ... ok
+test_harga_kosong_tidak_diisi_nol (test_pipeline.TestCleaning.test_harga_kosong_tidak_diisi_nol) ... ok
+test_jumlah_baris (test_pipeline.TestCleaning.test_jumlah_baris) ... ok
+test_konflik_satuan_resep_dikonversi (test_pipeline.TestCleaning.test_konflik_satuan_resep_dikonversi) ... ok
+test_konversi_tidak_sah_tidak_ditebak (test_pipeline.TestCleaning.test_konversi_tidak_sah_tidak_ditebak) ... ok
+test_relasi_tidak_putus (test_pipeline.TestCleaning.test_relasi_tidak_putus) ... ok
+test_riwayat_harga_tidak_hilang_saat_dedupe (test_pipeline.TestCleaning.test_riwayat_harga_tidak_hilang_saat_dedupe) ... ok
+test_simulasi_deterministik_dan_lengkap (test_pipeline.TestCleaning.test_simulasi_deterministik_dan_lengkap) ... ok
+test_workbook_mentah_tidak_berubah (test_pipeline.TestCleaning.test_workbook_mentah_tidak_berubah) ... ok
+test_config_hilang_berhenti_jelas (test_pipeline.TestKonfigurasi.test_config_hilang_berhenti_jelas) ... ok
+test_hanya_konversi_disetujui_bersumber_yang_lolos (test_pipeline.TestKonfigurasi.test_hanya_konversi_disetujui_bersumber_yang_lolos) ... ok
+test_konversi_belum_disetujui_diabaikan (test_pipeline.TestKonfigurasi.test_konversi_belum_disetujui_diabaikan) ... ok
+test_tanpa_enrichment_jalan_dan_kategori_kosong (test_pipeline.TestKonfigurasi.test_tanpa_enrichment_jalan_dan_kategori_kosong) ... ok
+test_angka_sama_dengan_hitung_tangan (test_pipeline.TestKpiManual.test_angka_sama_dengan_hitung_tangan) ... ok
+test_kelompok_tanpa_harga_bukan_nol (test_pipeline.TestKpiManual.test_kelompok_tanpa_harga_bukan_nol) ... ok
+test_audit_tanggal_ambigu (test_pipeline.TestPhase2Hardening.test_audit_tanggal_ambigu) ... ok
+test_kasus_uji_dipertahankan_dan_direkonsiliasi (test_pipeline.TestPhase2Hardening.test_kasus_uji_dipertahankan_dan_direkonsiliasi) ... ok
+test_kategori_dari_enrichment_tercatat_sumbernya (test_pipeline.TestPhase2Hardening.test_kategori_dari_enrichment_tercatat_sumbernya) ... ok
+test_lineage_satu_status_per_baris_mentah (test_pipeline.TestPhase2Hardening.test_lineage_satu_status_per_baris_mentah) ... ok
+test_penawaran_terkini_fallback_tidak_mengaku_terkini (test_pipeline.TestPhase2Hardening.test_penawaran_terkini_fallback_tidak_mengaku_terkini) ... ok
+test_rekonsiliasi_semua_cocok (test_pipeline.TestPhase2Hardening.test_rekonsiliasi_semua_cocok) ... ok
+test_modul_inti_tidak_merujuk_workbook_v1 (test_pipeline.TestRuntimeTidakMembacaV1.test_modul_inti_tidak_merujuk_workbook_v1) ... ok
+test_dua_anomali_berurutan (test_validation.TestDetektorOutlier.test_dua_anomali_berurutan) ... ok
+test_dua_sisi_memang_melihat_masa_depan (test_validation.TestDetektorOutlier.test_dua_sisi_memang_melihat_masa_depan) ... ok
+test_harga_kosong_tidak_ditandai_dan_tidak_merusak_tetangga (test_validation.TestDetektorOutlier.test_harga_kosong_tidak_ditandai_dan_tidak_merusak_tetangga) ... ok
+test_kausal_tidak_melihat_masa_depan (test_validation.TestDetektorOutlier.test_kausal_tidak_melihat_masa_depan) ... ok
+test_kenaikan_wajar_tidak_ditandai (test_validation.TestDetektorOutlier.test_kenaikan_wajar_tidak_ditandai) ... ok
+test_salah_ketik_nol_tertangkap (test_validation.TestDetektorOutlier.test_salah_ketik_nol_tertangkap) ... ok
+test_titik_pertama_dan_terakhir (test_validation.TestDetektorOutlier.test_titik_pertama_dan_terakhir) ... ok
+test_alarm_palsu_rendah (test_validation.TestEvaluasiIndependen.test_alarm_palsu_rendah) ... ok
+test_anomali_besar_tertangkap (test_validation.TestEvaluasiIndependen.test_anomali_besar_tertangkap) ... ok
+test_batas_detektor_dilaporkan_jujur (test_validation.TestEvaluasiIndependen.test_batas_detektor_dilaporkan_jujur) ... ok
+test_seed_independen_berbeda_dari_seed_simulasi (test_validation.TestEvaluasiIndependen.test_seed_independen_berbeda_dari_seed_simulasi) ... ok
+test_asli_tetap_dan_usulan_minta_klarifikasi (test_validation.TestKasusUjiUsulanTC027.test_asli_tetap_dan_usulan_minta_klarifikasi) ... ok
+test_kolom_minggu_target_bukan_fitur (test_validation.TestKebocoranFR09.test_kolom_minggu_target_bukan_fitur) ... ok
+test_split_waktu_dan_minggu_tidak_lengkap (test_validation.TestKebocoranFR09.test_split_waktu_dan_minggu_tidak_lengkap) ... ok
+test_ubah_masa_depan_tidak_mengubah_fitur_masa_lalu (test_validation.TestKebocoranFR09.test_ubah_masa_depan_tidak_mengubah_fitur_masa_lalu) ... ok
+test_kolom_terlarang_ditolak (test_validation.TestLoaderFR09.test_kolom_terlarang_ditolak) ... ok
+test_muat_split_hanya_allowlist_dan_tanpa_minggu_tidak_lengkap (test_validation.TestLoaderFR09.test_muat_split_hanya_allowlist_dan_tanpa_minggu_tidak_lengkap) ... ok
+
+----------------------------------------------------------------------
+Ran 89 tests in 138.444s
+
+OK

@@ -1,0 +1,2 @@
+request_id,request_item_id,id_bahan,satuan_baku,waktu_permintaan,kuantitas_diminta,status,kuantitas_dibeli,harga_aktual_per_satuan,total_biaya_aktual,id_toko_aktual,alasan_ketidakpenuhan,waktu_pembelian
+REQ-E2E-002,REQ-E2E-002-01,B001,g,2026-12-02 07:00,2000,TERBELI_PENUH,2000,55,110000,T01,,2026-12-02 10:00

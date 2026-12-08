@@ -156,6 +156,9 @@ def pemenuhan_per_bahan(items: pd.DataFrame) -> pd.DataFrame:
         kuantitas_diminta=("kuantitas_diminta", "sum"),
         kuantitas_dibeli=("kuantitas_dibeli", "sum"),
     ).reset_index()
+    # tanpa item selesai (mis. semua PENDING) agg menghasilkan dtype teks; paksa numerik
+    g = g.astype({c: "int64" for c in ["item_selesai", "item_penuh", "item_sebagian", "item_gagal"]})
+    g = g.astype({c: "float64" for c in ["kuantitas_diminta", "kuantitas_dibeli"]})
     g["pct_tidak_terpenuhi_penuh"] = (100 * (g["item_sebagian"] + g["item_gagal"]) / g["item_selesai"]).round(1)
     g["pct_gagal"] = (100 * g["item_gagal"] / g["item_selesai"]).round(1)
     # pembagi 0 (mis. kuantitas_diminta 0) -> NaN, bukan inf

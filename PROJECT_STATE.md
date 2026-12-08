@@ -4,7 +4,7 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 
 | | |
 |---|---|
-| Diperbarui | 2026-12-04 |
+| Diperbarui | 2026-12-08 |
 | Fase sekarang | **Phase 3 (Team Handoff & Checkpoint Readiness): persiapan selesai.** Phase 2 APPROVED. Phase 4 butuh persetujuan supervisor. |
 | Branch | `ds/kemal-data-audit`, **sudah di-push** ke origin dengan upstream (4 Des 2026). https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science. `main` tidak disentuh; belum ada PR |
 | Commit | Setelah author ditulis ulang (sebelum push pertama): Phase 1 `5ff0d80`, Phase 2 `1975617`, Phase 3 `9833965`, lalu commit dokumentasi pasca-push. Hash lama `abc51dd`/`5fc9ba9`/`214ba4d` tidak dipakai lagi; cadangannya ada di branch lokal `backup/pre-author-rewrite-214ba4d` |
@@ -42,7 +42,7 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 
 ## Selesai di Phase 2
 
-1. **Git safety.** Baseline commit `abc51dd`; `.gitignore` mencakup venv, cache, dan data client.
+1. **Git safety.** Baseline commit `5ff0d80`; `.gitignore` mencakup venv, cache, dan data client.
 2. **Reproducibility.**
    - Enrichment dipisah dari cleaning dan punya provenance.
    - Ada flag `--tanpa-enrichment` dan `ConfigError` yang jelas.
@@ -121,11 +121,19 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 - `reports/qa_report.md`, `reports/main_quest_bukti.md`, `reports/handoff.md`, `reports/hasil_tes_phase2.txt`
 - `outputs/integration/`, `outputs/fr09/`, `data/review/lineage_baris_mentah.csv`
 
+## Setelah Phase 3 (4–8 Des)
+
+- Paket dataset untuk AI Engineer, Fariz, dan Full-stack (`handoff/paket_*`), commit `620bd55`, `b9e6e92`.
+- Eksperimen FR-09 masuk ke branch (`1f36684`, akun `saasina`). Review DS: `reports/review_fr09_fariz.md`. Model belum terbukti mengungguli rata-rata 4 minggu.
+- Branch baru tim: `feature/supabase-auth`, `feature/login-ui` (Prisma + PostgreSQL). Review: `reports/review_integrasi_skema_2026-12-08.md`. Risiko: data terbelah PostgreSQL/SQLite.
+- Draf pesan ke Fariz dan Full-stack ada di kedua file review, **belum dikirim**.
+- Seed dan kontrak Full-stack perlu v0.2 setelah skema basis dipastikan.
+
 ## Langkah berikutnya yang disarankan
 
-1. Bagikan tautan branch ke tim bersama draf pesan. PR baru dibuka setelah branch basis integrasi disepakati.
-2. User mengirim draf pesan tim secara manual.
-3. User mereview dan mengirim laporan kemajuan sebelum 6 Des 23.59 WIB.
+1. Kirim draf pesan review ke Fariz dan Full-stack (manual).
+2. Pastikan basis skema; setelah itu perbarui seed dan kontrak Full-stack ke v0.2.
+3. Minta balasan Oktavian soal pemetaan intent, TC009, TC027-R1.
 4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.
 
 Jangan memulai Phase 4 sebelum disetujui supervisor.

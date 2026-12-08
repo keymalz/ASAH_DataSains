@@ -1,0 +1,9 @@
+jendela,prediktor,median_mae_relatif,label_data
+validasi,naif_minggu_lalu,0.8435,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+validasi,rata2_4_minggu,0.6234,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+validasi,Linear Regression,0.6384,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+validasi,Decision Tree Regressor (best),0.6507,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+test,naif_minggu_lalu,0.9062,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+test,rata2_4_minggu,0.7148,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+test,prediksi_lr,0.707,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+test,prediksi_dt,0.7305,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant

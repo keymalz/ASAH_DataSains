@@ -1,0 +1,17 @@
+satuan_baku,prediktor,n,n_minggu,mae,selisih_mae_vs_rata4,ci95_bawah,ci95_atas,kesimpulan,label_data
+butir,naif_minggu_lalu,11,11,14.8,-2.5,-9.4,4.5,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+butir,rata2_4_minggu,11,11,17.3,,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+butir,prediksi_lr,11,11,80.8,63.5,43.0,83.6,lebih buruk,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+butir,prediksi_dt,11,11,18.7,1.4,-5.4,8.1,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,naif_minggu_lalu,517,11,1352.8,260.1,54.7,460.2,lebih buruk,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,rata2_4_minggu,517,11,1092.7,,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,prediksi_lr,517,11,1096.4,3.7,-170.2,173.2,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+g,prediksi_dt,517,11,1079.3,-13.3,-211.8,172.4,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,naif_minggu_lalu,11,11,24.1,6.5,-0.1,14.3,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,rata2_4_minggu,11,11,17.5,,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,prediksi_lr,11,11,71.7,54.2,33.3,72.2,lebih buruk,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+lembar,prediksi_dt,11,11,12.5,-5.0,-10.3,-0.7,lebih baik,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,naif_minggu_lalu,44,11,2237.0,434.8,-13.7,917.3,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,rata2_4_minggu,44,11,1802.2,,,,,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,prediksi_lr,44,11,1828.0,25.8,-358.6,427.1,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant
+ml,prediksi_dt,44,11,1829.3,27.1,-370.7,447.6,tidak bisa dibedakan,DATA SIMULASI/DEMO - bukan data operasional atau keuangan Sultaf Restaurant

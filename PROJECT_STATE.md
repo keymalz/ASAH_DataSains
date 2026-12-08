@@ -104,7 +104,7 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 - Kunci kasus uji TC009 (pcs vs lembar) dan TC027 (telur kg→butir) perlu keputusan Oktavian/Sultaf.
 - Data primer Sultaf belum ada (daftar minimum ada di `reports/handoff.md` bagian 5).
 - Model FR-09 (LR vs Decision Tree) milik Fariz; DS hanya menyediakan dataset, baseline, dan spesifikasi.
-- Dasbor (F12/F13/F16) belum dikerjakan karena HOLD.
+- Dasbor: lihat "Dashboard lokal (8 Des)" di bawah. F16 belum.
 
 ## Batasan yang diketahui
 
@@ -129,6 +129,17 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 - Draf pesan ke Fariz dan Full-stack ada di kedua file review, **belum dikirim**.
 - Seed dan kontrak Full-stack perlu v0.2 setelah skema basis dipastikan.
 
+## Dashboard lokal (8 Des)
+
+**Dasar:** keputusan user "buat di local laptopku dulu". Ini **bukan** persetujuan supervisor untuk Phase 4. Tidak di-push, tidak di-deploy, tidak di-merge.
+
+- `dashboard/app.py`, `src/sultaf_ds/dashboard_data.py`, `src/sultaf_ds/item_import.py`, `requirements-dashboard.txt` (streamlit 1.68.0), `.streamlit/config.toml`.
+- Skenario e2e + usulan pemetaan Prisma: `contracts/contoh/skenario_e2e/`.
+- Perbaikan bug: `kpi.pemenuhan_per_bahan` error bila tidak ada item selesai.
+- Tes: `reports/hasil_tes_dashboard.txt`.
+- Terbuka: F16 (keputusan Full-stack), F24 uji pengaruh fitur (koordinasi dengan Fariz; belum ada model dilatih), keputusan Oktavian.
+- Draf pesan: `reports/draf_pesan_tim_2026-12-08.md` (belum dikirim).
+
 ## Langkah berikutnya yang disarankan
 
 1. Kirim draf pesan review ke Fariz dan Full-stack (manual).
@@ -136,4 +147,4 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 3. Minta balasan Oktavian soal pemetaan intent, TC009, TC027-R1.
 4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.
 
-Jangan memulai Phase 4 sebelum disetujui supervisor.
+Jangan push, deploy, atau memperluas Phase 4 sebelum disetujui supervisor.

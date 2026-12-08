@@ -1,0 +1,10 @@
+# Demo lokal: hanya bisa dibuka dari komputer ini, tanpa kirim statistik pemakaian.
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#2a78d6"

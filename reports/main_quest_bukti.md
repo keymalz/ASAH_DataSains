@@ -37,16 +37,18 @@ python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA 
 
 | # | Requirement (persis) | Bukti | Status | Tersisa |
 |---|---|---|---|---|
-| F12 | Mengembangkan dasbor interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai. | - | belum terpenuhi | Ditahan: implementasi frontend/dasbor HOLD oleh supervisor |
-| F13 | Menampilkan indikator bisnis dan menyediakan filter yang relevan untuk membantu pengguna memahami kondisi bisnis. | KPI + definisi siap (`outputs/integration/`), belum ada UI | belum terpenuhi | Butuh dasbor/app |
-| F14 | Menyediakan pembaruan data melalui unggahan file atau koneksi ke sumber data. | `src/sultaf_ds/client_import.py` (batch berversi, impor ulang idempoten), `tests/test_client_import.py` OK | sebagian | Belum ada UI unggah |
+| F12 | Mengembangkan dasbor interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai. | `dashboard/app.py`; `tests/test_dashboard_app.py`; dibuka dan dilihat di browser lokal 8 Des | terpenuhi (lokal, data simulasi) | Belum di-deploy; belum direview supervisor |
+| F13 | Menampilkan indikator bisnis dan menyediakan filter yang relevan untuk membantu pengguna memahami kondisi bisnis. | KPI pengeluaran, cakupan harga, penuh, gagal; filter tanggal, kategori, bahan; `src/sultaf_ds/dashboard_data.py`; `tests/test_dashboard.py` cocok dengan hitungan tangan | terpenuhi (lokal, data simulasi) | Belum dicoba pengguna Sultaf |
+| F14 | Menyediakan pembaruan data melalui unggahan file atau koneksi ke sumber data. | Unggah CSV item belanja di dashboard: validasi dulu, baru diterapkan; `src/sultaf_ds/item_import.py`; skenario `contracts/contoh/skenario_e2e/` (impor ulang tidak menggandakan) | terpenuhi (unggahan file, lokal) | Belum diuji dengan file dari Sultaf. FR-18 di timeline atas nama Fariz: perlu diberi tahu |
 | F15 | Memprioritaskan penggunaan data primer yang diperoleh langsung dari UMKM. Jika data primer tidak tersedia atau belum mencukupi, boleh menggunakan data dummy atau data publik yang sesuai dengan karakteristik data asli. | Data primer belum diterima; data sintetis dipakai dan diberi label di setiap output | sebagian | Daftar data minimum ke Sultaf (`reports/handoff.md` bagian 4) |
-| F16 | Mengintegrasikan dasbor ke aplikasi web bersama tim Full-stack. | - | belum terpenuhi | HOLD |
+| F16 | Mengintegrasikan dasbor ke aplikasi web bersama tim Full-stack. | Skenario dan usulan pemetaan ke Prisma: `contracts/contoh/skenario_e2e/README.md` | belum terpenuhi | Menunggu keputusan Full-stack; belum ada integrasi |
 | F18 | Menyepakati kebutuhan dan format data bersama tim Gen AI. Jika data primer tidak mencukupi, boleh menggunakan data dummy atau data publik. Penggunaan data dummy atau data publik harus diberi label yang jelas, disertai penjelasan sumber atau cara pembuatannya serta keterbatasan penggunaannya. | Label `jenis_data`/`is_simulasi`/`label_data` di semua output; `data/simulation/asumsi_simulasi.json`; pemetaan ke `SupplierOffer` AE di kontrak bagian 5.3 | sebagian | Belum **disepakati** dengan Oktavian (ID UUID, 7 vs 4 intent) |
 | F19 | Melakukan pelabelan, transformasi, atau feature engineering sesuai kebutuhan model. | Fitur FR-09 kausal (lag, rata-rata 4 minggu, harga minggu lalu dengan flag outlier kausal, bulan, Ramadan) + spesifikasi | sebagian | Fitur sudah dipakai di eksperimen FR-09 (`1f36684`); pengaruh tiap fitur belum diuji |
 | F20 | Menyusun kamus data (data dictionary) atau penjelasan isi dataset agar mudah digunakan. | `reports/data_dictionary.md`/`.csv`, mencakup semua tabel termasuk `penawaran_terkini` dan `kasus_uji_draft` | terpenuhi | - |
 | F21 | Menyiapkan pembagian data yang sesuai untuk training dan testing model serta mencegah kebocoran data. | Split waktu (cutoff 2026-09-14; train 2.173, test 583, minggu tidak lengkap 53 dikecualikan); audit kebocoran + 3 tes kebocoran OK | terpenuhi (data simulasi) | - |
 | F23–F27 | Model prediksi (mengembangkan, feature engineering, menguji, membandingkan, mengintegrasikan) | Eksperimen LR vs Decision Tree oleh Fariz (`handoff/paket_fariz_fr09/LAPORAN_HASIL_EKSPERIMEN.md`), direview DS (`reports/review_fr09_fariz.md`) | sebagian | Model belum terbukti mengungguli rata-rata 4 minggu; belum diintegrasikan ke aplikasi |
+
+**Pembaruan 8 Des (F12-F16).** Dashboard dibangun **lokal** atas keputusan pemilik pekerjaan DS ("buat di local laptopku dulu"), bukan persetujuan Phase 4 dari supervisor. Hasil tes: `reports/hasil_tes_dashboard.txt`. F27 belum dihitung karena prediksi belum tampil di web.
 
 ## C. Komitmen tambahan Project Plan / SRS (bukan checklist resmi)
 
@@ -54,8 +56,8 @@ python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA 
 |---|---|---|---|---|
 | FR-09 prediksi (LR vs Decision Tree, MAE/RMSE, test 20%) | SRS (Must), Project Plan | Dataset + split + baseline + spesifikasi + audit kebocoran | sebagian | "Kapan stok habis" tidak layak (tanpa data stok/pemakaian). `barang_digunakan` di API-test bisa membuka jalan bila diisi. |
 | FR-12 kamus data | SRS (Should) | lihat F20 | terpenuhi | - |
-| FR-16 dashboard Streamlit | SRS (Should) | - | belum | HOLD |
-| FR-17 label prioritas di dashboard | SRS | `bahan_prioritas.json` | sebagian | Belum tampil di app |
+| FR-16 dashboard Streamlit | SRS (Should) | lihat F12-F14 | sebagian | Jalan lokal; belum di-deploy. Di timeline dikerjakan bersama Fariz |
+| FR-17 label prioritas di dashboard | SRS | `bahan_prioritas.json`; tabel di dashboard Streamlit berlabel "aturan, bukan prediksi model" | sebagian | Belum tampil di web app; belum ada prediksi model |
 | Target 40% hemat waktu, 0% sold out | Use Case / SRS | - | **target, bukan hasil** | Tidak bisa diukur dari data sintetis |
 
 ## D. Status handoff (Phase 3)

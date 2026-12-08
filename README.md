@@ -42,6 +42,22 @@ Opsi: `--raw <path>`, `--reference <path>`, `--tanpa-enrichment`.
 - `--check` memastikan CSV di `config/` masih sama dengan ekstraksi v1. `--write` membuatnya ulang.
 - Kolom `sumber_kategori` dan `sumber_alamat` menandai asal setiap nilai.
 
+## Dashboard lokal (FR-16)
+
+Hanya berjalan di komputer sendiri (`localhost`). Belum di-deploy dan belum terhubung ke aplikasi web.
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-dashboard.txt -c requirements-lock.txt
+.\.venv\Scripts\python -m streamlit run dashboard\app.py
+```
+
+Lalu buka http://localhost:8501. Skenario uji unggah dan angka yang harus muncul: `contracts/contoh/skenario_e2e/README.md`.
+
+- Sumber awal adalah histori **simulasi**; semua angka dihitung oleh `src/sultaf_ds/kpi.py`.
+- Tab **Perbarui data** menerima CSV item belanja. Ledger disimpan di `data/client_batches/` (tidak masuk git).
+- `client_import.py` berbeda: ia mengimpor harga penawaran dan tidak mengubah KPI belanja.
+- Daftar prioritas adalah aturan, bukan prediksi model, dan memakai data penawaran sintetis.
+
 ## Struktur
 
 | Lokasi | Isi |

@@ -1,0 +1,6 @@
+request_id,request_item_id,id_bahan,satuan_baku,waktu_permintaan,kuantitas_diminta,status,kuantitas_dibeli,harga_aktual_per_satuan,total_biaya_aktual,id_toko_aktual,alasan_ketidakpenuhan,waktu_pembelian
+REQ-E2E-001,REQ-E2E-001-01,B001,g,2026-12-01 07:00,5000,TERBELI_PENUH,5000,55,275000,T01,,2026-12-01 10:00
+REQ-E2E-001,REQ-E2E-001-02,B006,g,2026-12-01 07:00,500,TERBELI_SEBAGIAN,300,250,75000,T14,stok_toko_terbatas,2026-12-01 10:30
+REQ-E2E-001,REQ-E2E-001-03,B047,butir,2026-12-01 07:00,30,TERBELI_PENUH,30,,,T01,,2026-12-01 10:15
+REQ-E2E-001,REQ-E2E-001-04,B017,g,2026-12-01 07:00,10,GAGAL,0,,,,stok_habis_di_toko,
+REQ-E2E-002,REQ-E2E-002-01,B001,g,2026-12-02 07:00,2000,PENDING,,,,,,

@@ -152,3 +152,9 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.
 
 Jangan push, deploy, atau memperluas Phase 4 sebelum disetujui supervisor.
+
+## 8 Des (malam): push dan integrasi
+
+- Push ditahan: persetujuan supervisor belum tercatat. Draf permintaan: `reports/draf_pesan_tim_2026-12-08.md`.
+- F16/F27 belum terintegrasi (jalur belum disepakati). Telusur lokal: `scripts/bukti_f16_f27.py`.
+

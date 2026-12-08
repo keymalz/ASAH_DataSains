@@ -8,6 +8,8 @@ S_MENTAH = "dataset_sintetis_sultaf_jogja_MENTAH.xlsx"
 S_ENRICH = "config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah)"
 S_PIPE = "dihitung pipeline"
 S_SIM = "simulate.py (SIMULASI, seed 20261204)"
+S_CSV = "CSV item belanja yang diunggah"
+S_IMPOR = "diisi item_import.py saat impor"
 
 # kolom: (arti, satuan, aturan_kosong, kunci, sumber)
 SPEC: dict[str, dict[str, tuple]] = {
@@ -157,6 +159,31 @@ SPEC: dict[str, dict[str, tuple]] = {
         "waktu_pembelian": ("Waktu pembelian dalam skenario", "datetime WIB", "kosong bila gagal/pending", "", S_SIM),
         "minggu_penawaran_acuan": ("Minggu penawaran yang dipakai skenario", "tanggal", "-", "", S_SIM),
         "sumber_data": ("Label sumber simulasi", "-", "-", "", S_SIM), "is_simulasi": ("Selalu True", "boolean", "-", "", S_SIM),
+    },
+    "ledger_item_belanja": {
+        "_grain": ("1 baris = 1 VERSI isi satu request_item_id. Paling banyak satu versi aktif per request_item_id; "
+                   "KPI hanya membaca versi aktif. Isi berubah -> baris baru aktif, baris lama dinonaktifkan (tidak "
+                   "dihapus). Isi sama atau file sama -> tidak ada baris baru. Contoh di sini dari fixture uji"),
+        "request_id": ("ID permintaan", "-", "tidak boleh kosong", "", S_CSV),
+        "request_item_id": ("ID item permintaan; kunci pembaruan", "-", "tidak boleh kosong", "PK1", S_CSV),
+        "id_bahan": ("ID bahan (nama kontrak: kode_bahan)", "-", "tidak boleh kosong", "FK katalog_bahan", S_CSV),
+        "satuan_baku": ("Satuan kuantitas & harga; harus sama dengan katalog (nama kontrak: satuan)", "-", "tidak boleh kosong", "", S_CSV),
+        "waktu_permintaan": ("Waktu koki mengajukan; basis filter tanggal", "datetime WIB", "tidak boleh kosong", "", S_CSV),
+        "kuantitas_diminta": ("Kuantitas yang diminta, harus > 0", "satuan_baku", "tidak boleh kosong", "", S_CSV),
+        "status": ("TERBELI_PENUH / TERBELI_SEBAGIAN / GAGAL / PENDING (nama kontrak: status_item)", "-", "tidak boleh kosong", "", S_CSV),
+        "kuantitas_dibeli": ("Kuantitas terbeli; 0 = gagal", "satuan_baku", "kosong = PENDING", "", S_CSV),
+        "harga_aktual_per_satuan": ("Harga beli realisasi per satuan baku; 0 ditolak (nama kontrak: harga_beli_aktual_per_satuan)", "Rp per satuan_baku", "kosong = tidak diketahui, bukan 0", "", S_CSV),
+        "total_biaya_aktual": ("kuantitas_dibeli x harga (toleransi Rp1)", "Rp", "kosong bila harga tidak diketahui", "", S_CSV),
+        "id_toko_aktual": ("Toko tempat membeli (nama kontrak: kode_toko_aktual)", "-", "boleh kosong", "FK toko", S_CSV),
+        "alasan_ketidakpenuhan": ("Alasan tidak terpenuhi (nama kontrak: alasan_tidak_penuh)", "-", "boleh kosong", "", S_CSV),
+        "waktu_pembelian": ("Waktu pembelian; belum divalidasi formatnya", "datetime WIB", "boleh kosong", "", S_CSV),
+        "batch_id": ("Nama file + 10 karakter awal sha256", "-", "tidak boleh kosong", "", S_IMPOR),
+        "file_sha256": ("Sidik jari isi file; file yang sama tidak diimpor dua kali", "-", "tidak boleh kosong", "PK2", S_IMPOR),
+        "diimpor_pada": ("Waktu impor menurut jam komputer", "datetime lokal", "tidak boleh kosong", "", S_IMPOR),
+        "sumber_data": ("Asal batch, diisi pengunggah", "-", "tidak boleh kosong", "", S_IMPOR),
+        "is_simulasi": ("True = uji/simulasi, False = data lapangan. Satu ledger tidak boleh campur", "boolean", "tidak boleh kosong", "", S_IMPOR),
+        "aktif": ("True = versi yang dipakai KPI", "boolean", "tidak boleh kosong", "", S_IMPOR),
+        "digantikan_oleh_batch": ("batch_id yang menggantikan versi ini", "-", "kosong bila masih aktif", "", S_IMPOR),
     },
 }
 

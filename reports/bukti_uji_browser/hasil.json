@@ -1,0 +1,74 @@
+{
+  "dijalankan": "2026-12-08T18:33:59",
+  "browser": "Microsoft Edge 158.0.4370.61 (headless)",
+  "data": "UJI - contracts/contoh/skenario_e2e, bukan transaksi Sultaf",
+  "hasil": "LULUS",
+  "langkah": [
+    {
+      "langkah": "validasi batch awal",
+      "metrik": {
+        "Baris sah": "5",
+        "Ditolak": "0",
+        "Item baru": "5",
+        "Diperbarui": "0",
+        "Tidak berubah": "0"
+      }
+    },
+    {
+      "langkah": "setelah terapkan batch awal",
+      "metrik": {
+        "Pengeluaran tercatat": "Rp350.000",
+        "Cakupan harga": "66,7%",
+        "Item terpenuhi penuh": "2",
+        "Item tidak terpenuhi (gagal)": "1"
+      }
+    },
+    {
+      "langkah": "validasi update",
+      "metrik": {
+        "Baris sah": "1",
+        "Ditolak": "0",
+        "Item baru": "0",
+        "Diperbarui": "1",
+        "Tidak berubah": "0"
+      }
+    },
+    {
+      "langkah": "setelah terapkan update",
+      "metrik": {
+        "Pengeluaran tercatat": "Rp460.000",
+        "Cakupan harga": "75,0%",
+        "Item terpenuhi penuh": "3",
+        "Item tidak terpenuhi (gagal)": "1"
+      }
+    },
+    {
+      "langkah": "unggah ulang batch awal",
+      "metrik": {
+        "Baris sah": "5",
+        "Ditolak": "0",
+        "Item baru": "0",
+        "Diperbarui": "0",
+        "Tidak berubah": "0"
+      }
+    },
+    {
+      "langkah": "setelah unggah ulang",
+      "metrik": {
+        "Pengeluaran tercatat": "Rp460.000",
+        "Cakupan harga": "75,0%",
+        "Item terpenuhi penuh": "3",
+        "Item tidak terpenuhi (gagal)": "1"
+      }
+    },
+    {
+      "langkah": "filter bahan B001",
+      "metrik": {
+        "Pengeluaran tercatat": "Rp385.000",
+        "Cakupan harga": "100,0%",
+        "Item terpenuhi penuh": "2",
+        "Item tidak terpenuhi (gagal)": "0"
+      }
+    }
+  ]
+}

@@ -136,9 +136,11 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 - `dashboard/app.py`, `src/sultaf_ds/dashboard_data.py`, `src/sultaf_ds/item_import.py`, `requirements-dashboard.txt` (streamlit 1.68.0), `.streamlit/config.toml`.
 - Skenario e2e + usulan pemetaan Prisma: `contracts/contoh/skenario_e2e/`.
 - Perbaikan bug: `kpi.pemenuhan_per_bahan` error bila tidak ada item selesai.
-- Tes: `reports/hasil_tes_dashboard.txt`.
+- Tes: `reports/hasil_tes_dashboard.txt`. Uji browser: `scripts/uji_browser_dashboard.py` (butuh `playwright` + Edge, di luar requirements), bukti `reports/bukti_uji_browser/`.
+- Kamus data memuat `ledger_item_belanja` (contoh dari fixture uji).
+- Rancangan F24 (belum dijalankan): `reports/rancangan_uji_F24.md`.
 - Terbuka: F16 (keputusan Full-stack), F24 uji pengaruh fitur (koordinasi dengan Fariz; belum ada model dilatih), keputusan Oktavian.
-- Draf pesan: `reports/draf_pesan_tim_2026-12-08.md` (belum dikirim).
+- Draf final pesan: `reports/draf_pesan_tim_2026-12-08.md` (**belum dikirim**).
 
 ## Langkah berikutnya yang disarankan
 

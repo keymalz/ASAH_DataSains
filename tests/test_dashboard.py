@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from sultaf_ds import dashboard_data as D  # noqa: E402
+from sultaf_ds import dictionary  # noqa: E402
 from sultaf_ds import item_import as I  # noqa: E402
 
 E2E = ROOT / "contracts" / "contoh" / "skenario_e2e"
@@ -86,6 +87,15 @@ class TestSimulasi(unittest.TestCase):
                                nov["total_biaya_aktual"].sum(), places=2)
         self.assertAlmostEqual(D.hitung(f)["per_kategori"]["total_pengeluaran_tercatat_idr"].sum(),
                                nov["total_biaya_aktual"].sum(), delta=5)
+
+
+class TestKamusLedger(unittest.TestCase):
+    def test_semua_kolom_ledger_tercakup(self):
+        kolom = I.ISI + I.META
+        self.assertEqual([c for c in dictionary.SPEC["ledger_item_belanja"] if c != "_grain"], kolom)
+        kamus = pd.read_csv(ROOT / "reports" / "data_dictionary.csv")
+        self.assertEqual(list(kamus.loc[kamus["tabel"] == "ledger_item_belanja", "kolom"]), kolom)
+        self.assertIn("ledger_item_belanja", (ROOT / "reports" / "data_dictionary.md").read_text("utf-8"))
 
 
 class TestImporItem(unittest.TestCase):

@@ -79,6 +79,13 @@ def pilih(page, judul: str, opsi: str) -> None:
     page.get_by_role("option", name=opsi).click()
 
 
+def tanggal_mulai(page, hari: str) -> None:
+    """Ketik hari pada tanggal awal filter sidebar."""
+    page.get_by_role("spinbutton", name="day, Tanggal permintaan start date").click()
+    page.keyboard.type(hari)
+    page.keyboard.press("Enter")
+
+
 def ringkasan(page, nama_bukti: str, total: str) -> dict:
     tab(page, "Ringkasan")
     expect(page.locator('[data-testid="stMetricValue"]:visible').first).to_have_text(total)
@@ -106,6 +113,14 @@ def jalankan(page) -> list[dict]:
 
     langkah.append({"langkah": "unggah ulang batch awal", "metrik": unggah(page, "01_batch_awal.csv", False)})
     langkah.append({"langkah": "setelah unggah ulang", "metrik": ringkasan(page, "kpi_unggah_ulang", "Rp460.000")})
+
+    # filter tanggal: hanya 02/12 = 2.000 g x 55 = Rp110.000, lalu kembalikan ke seluruh periode
+    tanggal_mulai(page, "02")
+    langkah.append({"langkah": "filter tanggal 02/12", "metrik": ringkasan(page, "filter_tanggal", "Rp110.000")})
+    page.get_by_role("spinbutton", name="day, Tanggal permintaan start date").press("ArrowDown")
+    page.keyboard.press("Enter")
+    page.get_by_role("heading").first.click()  # tutup kalender supaya nilai diterapkan
+    expect(page.locator('[data-testid="stMetricValue"]:visible').first).to_have_text("Rp460.000")
 
     # filter satu bahan: B001 = 5.000 g x 55 + 2.000 g x 55 = Rp385.000
     page.locator('[data-testid="stSidebar"] [data-testid="stMultiSelect"]').nth(1).locator("input").click()

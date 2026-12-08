@@ -1,5 +1,5 @@
 {
-  "dijalankan": "2026-12-08T18:33:59",
+  "dijalankan": "2026-12-08T18:45:07",
   "browser": "Microsoft Edge 158.0.4370.61 (headless)",
   "data": "UJI - contracts/contoh/skenario_e2e, bukan transaksi Sultaf",
   "hasil": "LULUS",
@@ -68,6 +68,45 @@
         "Cakupan harga": "100,0%",
         "Item terpenuhi penuh": "2",
         "Item tidak terpenuhi (gagal)": "0"
+      }
+    },
+    {
+      "langkah": "filter kosong (unggas + B001)",
+      "metrik": {}
+    },
+    {
+      "langkah": "pratinjau batch bermasalah",
+      "metrik": {
+        "Baris sah": "1",
+        "Ditolak": "5",
+        "Item baru": "1",
+        "Diperbarui": "0",
+        "Tidak berubah": "0"
+      }
+    },
+    {
+      "langkah": "keputusan belanja: daging, cabai bubuk, saffron",
+      "metrik": {
+        "Pengeluaran kategori": "Rp179.142.532",
+        "Porsi dari total tercatat": "48,5%",
+        "Item berharga / terbeli": "178 / 199",
+        "Tidak terpenuhi penuh": "6 dari 22 item",
+        "Persentase": "27,3%",
+        "Sebagian / gagal": "3 / 3",
+        "Toko tersedia, minggu terakhir": "2",
+        "Habis/terbatas, 8 minggu": "4 dari 16",
+        "Dipakai di resep": "4"
+      }
+    },
+    {
+      "langkah": "keputusan belanja: filter kategori rempah",
+      "metrik": {
+        "Pengeluaran kategori": "Rp5.217.292",
+        "Porsi dari total tercatat": "100,0%",
+        "Item berharga / terbeli": "875 / 936",
+        "Tidak terpenuhi penuh": "6 dari 22 item",
+        "Persentase": "27,3%",
+        "Sebagian / gagal": "3 / 3"
       }
     }
   ]

@@ -7,9 +7,9 @@ Kirim manual. File bertanda *(lokal)* belum ada di GitHub; lampirkan filenya ata
 > Riz, tiga hal ya.
 > 1. FR-16 sama FR-18 ada namamu di timeline. Aku udah bikin versi lokalnya (dashboard Streamlit + unggah CSV item belanja), belum aku push. Kamu mau review atau pegang bagian mana? Biar nggak dobel kerja.
 > 2. Eksperimen FR-09 udah aku review: bisa direproduksi dan nggak ada kebocoran, tapi di validasi rata-rata 4 minggu (0,623) masih di atas LR (0,638) dan DT (0,651). Menurutku kesimpulannya "baseline dipakai dulu". Detail: `data_science/reports/review_fr09_fariz.md`.
-> 3. Buat F24 aku usul uji dengan vs tanpa fitur harga minggu lalu di jendela validasi yang sama, test nggak disentuh. Rancangannya aku lampirin. Setuju? Kamu yang jalanin atau aku?
+> 3. F24 udah aku jalanin (LR dengan vs tanpa harga minggu lalu, 3 jendela validasi, test nggak disentuh). Pengaruhnya kecil banget dan arahnya nggak konsisten, jadi default tetap rata-rata 4 minggu. Tolong cek ya, hasilnya aku lampirin.
 
-Lampiran: `reports/rancangan_uji_F24.md` *(lokal)*.
+Lampiran: `reports/f24/README.md` *(lokal)*.
 
 ## Zaidaan (Full-stack)
 

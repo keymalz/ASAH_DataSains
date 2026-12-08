@@ -57,6 +57,28 @@ def unggah(page, nama: str, terapkan: bool) -> dict:
     return ringkas
 
 
+def foto(page, nama: str) -> None:
+    page.screenshot(path=BUKTI / f"{len(list(BUKTI.glob('*.png'))) + 1:02d}_{nama}.png")
+
+
+def foto_di(page, judul: str, nama: str) -> None:
+    page.get_by_text(judul).evaluate("e => e.scrollIntoView({block: 'start'})")
+    page.wait_for_timeout(2000)
+    foto(page, nama)
+
+
+def nilai(page, label: str):
+    kotak = page.locator('[data-testid="stMetric"]:visible').filter(has_text=label)
+    return kotak.locator('[data-testid="stMetricValue"]')
+
+
+def pilih(page, judul: str, opsi: str) -> None:
+    kotak = page.locator('[data-testid="stSelectbox"]:visible').filter(has_text=judul)
+    kotak.locator("input").click()
+    page.keyboard.type(opsi)
+    page.get_by_role("option", name=opsi).click()
+
+
 def ringkasan(page, nama_bukti: str, total: str) -> dict:
     tab(page, "Ringkasan")
     expect(page.locator('[data-testid="stMetricValue"]:visible').first).to_have_text(total)
@@ -90,6 +112,46 @@ def jalankan(page) -> list[dict]:
     page.get_by_role("option", name="Beras basmati (B001)").click()
     page.keyboard.press("Escape")
     langkah.append({"langkah": "filter bahan B001", "metrik": ringkasan(page, "filter_B001", "Rp385.000")})
+
+    # kondisi kosong: bahan B001 digabung kategori unggas tidak punya item
+    samping = page.locator('[data-testid="stSidebar"] [data-testid="stMultiSelect"]')
+    samping.nth(0).locator("input").click()
+    page.get_by_role("option", name="unggas").click()
+    page.keyboard.press("Escape")
+    expect(page.get_by_text("Tidak ada item pada filter ini").first).to_be_visible()
+    foto(page, "filter_kosong")
+    langkah.append({"langkah": "filter kosong (unggas + B001)", "metrik": {}})
+
+    # batch bermasalah: hanya pratinjau, tidak diterapkan
+    tab(page, "Perbarui data")
+    page.locator('input[type="file"]').set_input_files(str(E2E / "03_batch_bermasalah.csv"))
+    expect(nilai(page, "Ditolak")).to_have_text("5")
+    page.get_by_text("Baris ditolak tidak ikut diterapkan.").scroll_into_view_if_needed()
+    page.wait_for_timeout(1500)
+    foto(page, "baris_ditolak")
+    langkah.append({"langkah": "pratinjau batch bermasalah", "metrik": metrik(page)})
+
+    # Keputusan Belanja pada histori simulasi (filter kosong lagi karena sumber berbeda)
+    page.locator('[data-testid="stSidebar"] [data-testid="stSelectbox"]').click()
+    page.get_by_role("option", name="Histori simulasi (demo)").click()
+    tab(page, "Keputusan Belanja")
+    expect(nilai(page, "Pengeluaran kategori")).to_have_text("Rp179.142.532")
+    foto_di(page, "1. Ke mana uang paling banyak keluar?", "keputusan_daging")
+    pilih(page, "Bahan yang diperiksa", "Cabai bubuk (B059)")
+    expect(nilai(page, "Tidak terpenuhi penuh")).to_have_text("6 dari 22 item")
+    foto_di(page, "2. Bahan apa yang paling sering tidak terpenuhi?", "keputusan_cabai")
+    pilih(page, "Bahan rawan", "Saffron (B017)")
+    expect(nilai(page, "Habis/terbatas, 8 minggu")).to_have_text("4 dari 16")
+    foto_di(page, "3. Bahan mana yang pasokannya rawan?", "keputusan_saffron")
+    langkah.append({"langkah": "keputusan belanja: daging, cabai bubuk, saffron", "metrik": metrik(page)})
+
+    # filter sempit di tab keputusan: kategori rempah saja
+    samping.nth(0).locator("input").click()
+    page.get_by_role("option", name="rempah", exact=True).click()
+    page.keyboard.press("Escape")
+    expect(nilai(page, "Pengeluaran kategori")).not_to_have_text("Rp179.142.532")
+    foto_di(page, "1. Ke mana uang paling banyak keluar?", "keputusan_filter_rempah")
+    langkah.append({"langkah": "keputusan belanja: filter kategori rempah", "metrik": metrik(page)})
     return langkah
 
 

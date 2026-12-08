@@ -19,6 +19,7 @@ import argparse
 import datetime as dt
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -26,8 +27,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd  # noqa: E402
 
-from sultaf_ds import (cleaning, compare_reference, dictionary, kasus_uji, kpi, outputs,  # noqa: E402
-                       simulate, validation)
+from sultaf_ds import (cleaning, compare_reference, dictionary, item_import, kasus_uji, kpi,  # noqa: E402
+                       outputs, simulate, validation)
 
 RAW = ROOT / "data/raw/dataset_sintetis_sultaf_jogja_MENTAH.xlsx"
 REF = ROOT / "data/reference/dataset_sintetis_sultaf_jogja_v1.xlsx"
@@ -35,6 +36,18 @@ REF = ROOT / "data/reference/dataset_sintetis_sultaf_jogja_v1.xlsx"
 
 class PipelineError(RuntimeError):
     pass
+
+
+def contoh_ledger_item(t: dict) -> pd.DataFrame:
+    """Ledger contoh untuk kamus data, dibangun dari fixture uji (bukan dari data/client_batches)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ledger = Path(tmp) / "ledger.csv"
+        for nama in ["01_batch_awal.csv", "02_batch_update.csv"]:
+            # akhiran baris diseragamkan agar sha256 contoh sama di checkout Windows maupun Linux
+            isi = b"\n".join((ROOT / "contracts/contoh/skenario_e2e" / nama).read_bytes().splitlines()) + b"\n"
+            item_import.impor(isi, nama, ledger, t["katalog_bahan"], t["toko"], "skenario_e2e (uji)", True,
+                              now="2026-12-08T00:00:00")
+        return pd.read_csv(ledger)
 
 
 def relation_checks(t: dict[str, pd.DataFrame], sim: pd.DataFrame) -> pd.DataFrame:
@@ -154,12 +167,13 @@ def main() -> None:
     rek_sum = kasus_uji.ringkasan(rek)
 
     print("[7/8] kamus data")
-    dd = dictionary.build({**t, "histori_belanja_simulasi": sim})
+    dd = dictionary.build({**t, "histori_belanja_simulasi": sim, "ledger_item_belanja": contoh_ledger_item(t)})
     dd.to_csv(ROOT / "reports/data_dictionary.csv", index=False)
     with open(ROOT / "reports/data_dictionary.md", "w", encoding="utf-8") as f:
         f.write("# Kamus Data DS Sultaf\n\nDibuat otomatis oleh `run_pipeline.py` pada " + now +
                 ". Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.\n\n"
-                "**Semua tabel berisi data SINTETIS/SIMULASI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web.\n")
+                "**Semua tabel dan contoh berisi data SINTETIS/SIMULASI/UJI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web. "
+                "`ledger_item_belanja` di komputer pengguna bisa berisi data lapangan (`is_simulasi = False`); ledger itu tidak masuk git.\n")
         for table, g in dd.groupby("tabel", sort=False):
             f.write(f"\n## {table}\n\nGrain: {g['grain'].iloc[0]}\n\n")
             f.write(md_table(g.drop(columns=["tabel", "grain"]), 100) + "\n")

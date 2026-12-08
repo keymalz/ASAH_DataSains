@@ -37,18 +37,38 @@ python scripts/build_enrichment_from_v1.py --check -> kedua CSV enrichment SAMA 
 
 | # | Requirement (persis) | Bukti | Status | Tersisa |
 |---|---|---|---|---|
-| F12 | Mengembangkan dasbor interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai. | `dashboard/app.py`; `tests/test_dashboard_app.py`; dibuka dan dilihat di browser lokal 8 Des | terpenuhi (lokal, data simulasi) | Belum di-deploy; belum direview supervisor |
-| F13 | Menampilkan indikator bisnis dan menyediakan filter yang relevan untuk membantu pengguna memahami kondisi bisnis. | KPI pengeluaran, cakupan harga, penuh, gagal; filter tanggal, kategori, bahan; `src/sultaf_ds/dashboard_data.py`; `tests/test_dashboard.py` cocok dengan hitungan tangan | terpenuhi (lokal, data simulasi) | Belum dicoba pengguna Sultaf |
-| F14 | Menyediakan pembaruan data melalui unggahan file atau koneksi ke sumber data. | Unggah CSV item belanja di dashboard: validasi dulu, baru diterapkan; `src/sultaf_ds/item_import.py`; skenario `contracts/contoh/skenario_e2e/` (impor ulang tidak menggandakan) | terpenuhi (unggahan file, lokal) | Belum diuji dengan file dari Sultaf. FR-18 di timeline atas nama Fariz: perlu diberi tahu |
+| F12 | Mengembangkan dasbor interaktif menggunakan Streamlit atau teknologi visualisasi lain yang sesuai. | `dashboard/app.py`; `tests/test_dashboard_app.py`; uji di Microsoft Edge 8 Des (`scripts/uji_browser_dashboard.py`, bukti `reports/bukti_uji_browser/`) | terpenuhi (lokal, data simulasi) | Belum di-deploy; belum direview supervisor |
+| F13 | Menampilkan indikator bisnis dan menyediakan filter yang relevan untuk membantu pengguna memahami kondisi bisnis. | KPI pengeluaran, cakupan harga, penuh, gagal; filter tanggal, kategori, bahan. Di browser, filter bahan B001: Rp385.000 (= 7.000 g x Rp55), cakupan 100,0%, penuh 2, gagal 0 (`reports/bukti_uji_browser/07_filter_B001.png`); `tests/test_dashboard.py` | terpenuhi (lokal, data simulasi) | Filter tanggal dan kategori diuji otomatis, belum di browser. Belum dicoba pengguna Sultaf |
+| F14 | Menyediakan pembaruan data melalui unggahan file atau koneksi ke sumber data. | Unggah CSV item belanja: validasi, lalu Terapkan. Di browser: Rp350.000, update Rp460.000, unggah ulang tetap Rp460.000 tanpa tombol Terapkan; uji di Microsoft Edge 8 Des (`scripts/uji_browser_dashboard.py`, bukti `reports/bukti_uji_browser/`) | terpenuhi (unggahan file, lokal) | Baris ditolak diuji otomatis, belum di browser. Belum diuji dengan file dari Sultaf. FR-18 di timeline atas nama Fariz |
 | F15 | Memprioritaskan penggunaan data primer yang diperoleh langsung dari UMKM. Jika data primer tidak tersedia atau belum mencukupi, boleh menggunakan data dummy atau data publik yang sesuai dengan karakteristik data asli. | Data primer belum diterima; data sintetis dipakai dan diberi label di setiap output | sebagian | Daftar data minimum ke Sultaf (`reports/handoff.md` bagian 4) |
 | F16 | Mengintegrasikan dasbor ke aplikasi web bersama tim Full-stack. | Skenario dan usulan pemetaan ke Prisma: `contracts/contoh/skenario_e2e/README.md` | belum terpenuhi | Menunggu keputusan Full-stack; belum ada integrasi |
 | F18 | Menyepakati kebutuhan dan format data bersama tim Gen AI. Jika data primer tidak mencukupi, boleh menggunakan data dummy atau data publik. Penggunaan data dummy atau data publik harus diberi label yang jelas, disertai penjelasan sumber atau cara pembuatannya serta keterbatasan penggunaannya. | Label `jenis_data`/`is_simulasi`/`label_data` di semua output; `data/simulation/asumsi_simulasi.json`; pemetaan ke `SupplierOffer` AE di kontrak bagian 5.3 | sebagian | Belum **disepakati** dengan Oktavian (ID UUID, 7 vs 4 intent) |
-| F19 | Melakukan pelabelan, transformasi, atau feature engineering sesuai kebutuhan model. | Fitur FR-09 kausal (lag, rata-rata 4 minggu, harga minggu lalu dengan flag outlier kausal, bulan, Ramadan) + spesifikasi | sebagian | Fitur sudah dipakai di eksperimen FR-09 (`1f36684`); pengaruh tiap fitur belum diuji |
-| F20 | Menyusun kamus data (data dictionary) atau penjelasan isi dataset agar mudah digunakan. | `reports/data_dictionary.md`/`.csv`, mencakup semua tabel termasuk `penawaran_terkini` dan `kasus_uji_draft` | terpenuhi | - |
+| F19 | Melakukan pelabelan, transformasi, atau feature engineering sesuai kebutuhan model. | Fitur FR-09 kausal (lag, rata-rata 4 minggu, harga minggu lalu dengan flag outlier kausal, bulan, Ramadan) + spesifikasi; rancangan uji pengaruh satu fitur `reports/rancangan_uji_F24.md` | sebagian | Fitur dipakai di eksperimen FR-09 (`1f36684`); pengaruh fitur **belum diuji** (rancangan menunggu Fariz) |
+| F20 | Menyusun kamus data (data dictionary) atau penjelasan isi dataset agar mudah digunakan. | `reports/data_dictionary.md`/`.csv`, termasuk `ledger_item_belanja` (20 kolom, grain per versi item, aturan versi aktif); tes `TestKamusLedger` | terpenuhi | - |
 | F21 | Menyiapkan pembagian data yang sesuai untuk training dan testing model serta mencegah kebocoran data. | Split waktu (cutoff 2026-09-14; train 2.173, test 583, minggu tidak lengkap 53 dikecualikan); audit kebocoran + 3 tes kebocoran OK | terpenuhi (data simulasi) | - |
-| F23–F27 | Model prediksi (mengembangkan, feature engineering, menguji, membandingkan, mengintegrasikan) | Eksperimen LR vs Decision Tree oleh Fariz (`handoff/paket_fariz_fr09/LAPORAN_HASIL_EKSPERIMEN.md`), direview DS (`reports/review_fr09_fariz.md`) | sebagian | Model belum terbukti mengungguli rata-rata 4 minggu; belum diintegrasikan ke aplikasi |
+| F23–F27 | Model prediksi (mengembangkan, feature engineering, menguji, membandingkan, mengintegrasikan) | Eksperimen LR vs Decision Tree oleh Fariz (`handoff/paket_fariz_fr09/LAPORAN_HASIL_EKSPERIMEN.md`), direview DS (`reports/review_fr09_fariz.md`); rancangan F24 | sebagian | F24 baru rancangan, belum dijalankan. Model belum terbukti mengungguli rata-rata 4 minggu. F27 belum: prediksi tidak tampil di web |
 
 **Pembaruan 8 Des (F12-F16).** Dashboard dibangun **lokal** atas keputusan pemilik pekerjaan DS ("buat di local laptopku dulu"), bukan persetujuan Phase 4 dari supervisor. Hasil tes: `reports/hasil_tes_dashboard.txt`. F27 belum dihitung karena prediksi belum tampil di web.
+
+### Cara demo singkat (±3 menit)
+
+Dari folder `data_science`:
+
+```powershell
+.\.venv\Scripts\python -m streamlit run dashboard\app.py
+```
+
+1. Sumber **Histori simulasi**: tunjukkan label simulasi, Rp369.397.389, cakupan 90,8%, lalu persempit tanggal.
+2. Tab **Perbarui data**: pilih "Uji / simulasi", isi asal data, unggah `contracts/contoh/skenario_e2e/01_batch_awal.csv`, klik **Terapkan**.
+3. Sumber **Unggahan: uji/simulasi**: Rp350.000.
+4. Unggah `02_batch_update.csv`, Terapkan: Rp460.000.
+5. Unggah `01_batch_awal.csv` lagi: "sudah pernah diimpor", total tetap.
+6. Filter bahan **Beras basmati**: Rp385.000.
+7. Unggah `03_batch_bermasalah.csv` (tanpa diterapkan): 5 baris ditolak dengan alasan.
+
+Untuk mengulang demo dari awal, hapus `data/client_batches/ledger_item_uji.csv`.
+
+Yang jangan diklaim: data Sultaf, integrasi web, prediksi model di dashboard.
 
 ## C. Komitmen tambahan Project Plan / SRS (bukan checklist resmi)
 

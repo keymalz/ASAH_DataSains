@@ -1,13 +1,33 @@
-# Draf pesan tim (8 Des 2026), BELUM dikirim
+# Draf final pesan tim (8 Des 2026), BELUM dikirim
+
+Kirim manual. File bertanda *(lokal)* belum ada di GitHub; lampirkan filenya atau kirim setelah push.
 
 ## Fariz
 
-> Riz, FR-16 sama FR-18 kan ada namamu di timeline. Aku udah bikin versi lokalnya (dashboard Streamlit + unggah CSV item belanja), belum aku push. Mau kamu cek/lanjutin bagian mana? Biar nggak dobel kerja. Satu lagi buat F24: aku usul uji satu perubahan fitur (misal tanpa harga minggu lalu) di jendela validasi yang sama, bukan test. Kamu yang jalanin atau aku?
+> Riz, tiga hal ya.
+> 1. FR-16 sama FR-18 ada namamu di timeline. Aku udah bikin versi lokalnya (dashboard Streamlit + unggah CSV item belanja), belum aku push. Kamu mau review atau pegang bagian mana? Biar nggak dobel kerja.
+> 2. Eksperimen FR-09 udah aku review: bisa direproduksi dan nggak ada kebocoran, tapi di validasi rata-rata 4 minggu (0,623) masih di atas LR (0,638) dan DT (0,651). Menurutku kesimpulannya "baseline dipakai dulu". Detail: `data_science/reports/review_fr09_fariz.md`.
+> 3. Buat F24 aku usul uji dengan vs tanpa fitur harga minggu lalu di jendela validasi yang sama, test nggak disentuh. Rancangannya aku lampirin. Setuju? Kamu yang jalanin atau aku?
+
+Lampiran: `reports/rancangan_uji_F24.md` *(lokal)*.
 
 ## Zaidaan (Full-stack)
 
-> Dan, dashboard DS udah jalan lokal pakai data simulasi. Buat nyambung ke web aku butuh keputusan: skema basisnya yang mana, transaksi diambil dari database mana, RestockItem bisa nunjuk ke PesananItem nggak, status per item ada nggak, dan RestockItem.harga itu per satuan atau total. Contoh payload + pemetaannya ada di `data_science/contracts/contoh/skenario_e2e/README.md` (nyusul pas aku push).
+> Dan, dashboard DS udah jalan di laptopku pakai data simulasi, belum nyambung ke web. Buat nyambungin aku butuh keputusan:
+> 1. Skema mana yang jadi basis?
+> 2. Transaksi belanja diambil dari PostgreSQL atau SQLite? Dari baca kode, datanya kelihatan kebelah (barang/toko di PostgreSQL, flow/chat di SQLite), tolong dicek.
+> 3. `RestockItem` bisa nunjuk ke `PesananItem`?
+> 4. Bisa ada status + alasan per item?
+> 5. `RestockItem.harga` itu per satuan atau total?
+> 6. Di web mau ditautkan ke Streamlit, atau web ambil JSON dari DS?
+> Contoh payload sama pemetaannya aku lampirin.
+
+Lampiran: `contracts/contoh/skenario_e2e/README.md` *(lokal)*. Review skema sudah ada di GitHub: `data_science/reports/review_integrasi_skema_2026-12-08.md`.
 
 ## Oktavian
 
-> Okt, tiga hal masih nunggu kamu: pemetaan intent 7 vs 4, TC009 (roti pita 1 pcs = 1 lembar atau bukan), dan TC027-R1 (telur "2 kg" jadi minta klarifikasi). Detailnya di `data_science/handoff/GENAI_OKTAVIAN_HANDOFF.md`.
+> Okt, ada tiga keputusan yang masih nunggu kamu:
+> 1. Pemetaan intent: 7 label DS ke 4 intent kamu, usulanku oke atau ada yang diubah?
+> 2. TC009: roti pita 1 pcs = 1 lembar atau bukan? Kalau iya, sumbernya apa?
+> 3. TC027-R1: telur "2 kg" dijawab minta klarifikasi satuan, setuju?
+> Detailnya di `data_science/handoff/GENAI_OKTAVIAN_HANDOFF.md` (branch `ds/kemal-data-audit`).

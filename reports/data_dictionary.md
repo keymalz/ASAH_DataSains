@@ -1,8 +1,8 @@
 # Kamus Data DS Sultaf
 
-Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-04T17:34:16+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
+Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-08T18:29:29+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
 
-**Semua tabel berisi data SINTETIS/SIMULASI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web.
+**Semua tabel dan contoh berisi data SINTETIS/SIMULASI/UJI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web. `ledger_item_belanja` di komputer pengguna bisa berisi data lapangan (`is_simulasi = False`); ledger itu tidak masuk git.
 
 ## katalog_bahan
 
@@ -193,3 +193,30 @@ Grain: 1 baris = 1 item permintaan belanja (satu toko per item). SELURUHNYA SIMU
 | minggu_penawaran_acuan | Minggu penawaran yang dipakai skenario | teks | tanggal | 2025-12-01 | 0.0 | - |  | simulate.py (SIMULASI, seed 20261204) |
 | sumber_data | Label sumber simulasi | teks | - | SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sul | 0.0 | - |  | simulate.py (SIMULASI, seed 20261204) |
 | is_simulasi | Selalu True | boolean | boolean | True | 0.0 | - |  | simulate.py (SIMULASI, seed 20261204) |
+
+## ledger_item_belanja
+
+Grain: 1 baris = 1 VERSI isi satu request_item_id. Paling banyak satu versi aktif per request_item_id; KPI hanya membaca versi aktif. Isi berubah -> baris baru aktif, baris lama dinonaktifkan (tidak dihapus). Isi sama atau file sama -> tidak ada baris baru. Contoh di sini dari fixture uji
+
+| kolom | arti | tipe | satuan | contoh | pct_kosong | aturan_kosong | kunci | sumber |
+|---|---|---|---|---|---|---|---|---|
+| request_id | ID permintaan | teks | - | REQ-E2E-001 | 0.0 | tidak boleh kosong |  | CSV item belanja yang diunggah |
+| request_item_id | ID item permintaan; kunci pembaruan | teks | - | REQ-E2E-001-01 | 0.0 | tidak boleh kosong | PK1 | CSV item belanja yang diunggah |
+| id_bahan | ID bahan (nama kontrak: kode_bahan) | teks | - | B001 | 0.0 | tidak boleh kosong | FK katalog_bahan | CSV item belanja yang diunggah |
+| satuan_baku | Satuan kuantitas & harga; harus sama dengan katalog (nama kontrak: satuan) | teks | - | g | 0.0 | tidak boleh kosong |  | CSV item belanja yang diunggah |
+| waktu_permintaan | Waktu koki mengajukan; basis filter tanggal | teks | datetime WIB | 2026-12-01 07:00 | 0.0 | tidak boleh kosong |  | CSV item belanja yang diunggah |
+| kuantitas_diminta | Kuantitas yang diminta, harus > 0 | decimal | satuan_baku | 5000.0 | 0.0 | tidak boleh kosong |  | CSV item belanja yang diunggah |
+| status | TERBELI_PENUH / TERBELI_SEBAGIAN / GAGAL / PENDING (nama kontrak: status_item) | teks | - | TERBELI_PENUH | 0.0 | tidak boleh kosong |  | CSV item belanja yang diunggah |
+| kuantitas_dibeli | Kuantitas terbeli; 0 = gagal | decimal | satuan_baku | 5000.0 | 16.7 | kosong = PENDING |  | CSV item belanja yang diunggah |
+| harga_aktual_per_satuan | Harga beli realisasi per satuan baku; 0 ditolak (nama kontrak: harga_beli_aktual_per_satuan) | decimal | Rp per satuan_baku | 55.0 | 50.0 | kosong = tidak diketahui, bukan 0 |  | CSV item belanja yang diunggah |
+| total_biaya_aktual | kuantitas_dibeli x harga (toleransi Rp1) | decimal | Rp | 275000.0 | 50.0 | kosong bila harga tidak diketahui |  | CSV item belanja yang diunggah |
+| id_toko_aktual | Toko tempat membeli (nama kontrak: kode_toko_aktual) | teks | - | T01 | 33.3 | boleh kosong | FK toko | CSV item belanja yang diunggah |
+| alasan_ketidakpenuhan | Alasan tidak terpenuhi (nama kontrak: alasan_tidak_penuh) | teks | - | stok_toko_terbatas | 66.7 | boleh kosong |  | CSV item belanja yang diunggah |
+| waktu_pembelian | Waktu pembelian; belum divalidasi formatnya | teks | datetime WIB | 2026-12-01 10:00 | 33.3 | boleh kosong |  | CSV item belanja yang diunggah |
+| batch_id | Nama file + 10 karakter awal sha256 | teks | - | 01_batch_awal@88e39c11a9 | 0.0 | tidak boleh kosong |  | diisi item_import.py saat impor |
+| file_sha256 | Sidik jari isi file; file yang sama tidak diimpor dua kali | teks | - | 88e39c11a927415533e01cdc9463ee4fdfc55c700f6cbc1a5f0d799f2658 | 0.0 | tidak boleh kosong | PK2 | diisi item_import.py saat impor |
+| diimpor_pada | Waktu impor menurut jam komputer | teks | datetime lokal | 2026-12-08T00:00:00 | 0.0 | tidak boleh kosong |  | diisi item_import.py saat impor |
+| sumber_data | Asal batch, diisi pengunggah | teks | - | skenario_e2e (uji) | 0.0 | tidak boleh kosong |  | diisi item_import.py saat impor |
+| is_simulasi | True = uji/simulasi, False = data lapangan. Satu ledger tidak boleh campur | boolean | boolean | True | 0.0 | tidak boleh kosong |  | diisi item_import.py saat impor |
+| aktif | True = versi yang dipakai KPI | boolean | boolean | True | 0.0 | tidak boleh kosong |  | diisi item_import.py saat impor |
+| digantikan_oleh_batch | batch_id yang menggantikan versi ini | teks | - | 02_batch_update@0d4f2ea452 | 83.3 | kosong bila masih aktif |  | diisi item_import.py saat impor |

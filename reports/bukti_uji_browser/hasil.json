@@ -1,5 +1,5 @@
 {
-  "dijalankan": "2026-12-08T18:45:07",
+  "dijalankan": "2026-12-08T18:57:09",
   "browser": "Microsoft Edge 158.0.4370.61 (headless)",
   "data": "UJI - contracts/contoh/skenario_e2e, bukan transaksi Sultaf",
   "hasil": "LULUS",
@@ -59,6 +59,15 @@
         "Cakupan harga": "75,0%",
         "Item terpenuhi penuh": "3",
         "Item tidak terpenuhi (gagal)": "1"
+      }
+    },
+    {
+      "langkah": "filter tanggal 02/12",
+      "metrik": {
+        "Pengeluaran tercatat": "Rp110.000",
+        "Cakupan harga": "100,0%",
+        "Item terpenuhi penuh": "1",
+        "Item tidak terpenuhi (gagal)": "0"
       }
     },
     {

@@ -131,7 +131,7 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 
 ## Dashboard lokal (8 Des)
 
-**Dasar:** keputusan user "buat di local laptopku dulu". Ini **bukan** persetujuan supervisor untuk Phase 4. Tidak di-push, tidak di-deploy, tidak di-merge.
+**Dasar:** keputusan user "buat di local laptopku dulu". Ini **bukan** persetujuan supervisor untuk Phase 4. Saat dibangun tidak di-push, tidak di-deploy, tidak di-merge (push menyusul, lihat bagian terakhir).
 
 - `dashboard/app.py`, `src/sultaf_ds/dashboard_data.py`, `src/sultaf_ds/item_import.py`, `requirements-dashboard.txt` (streamlit 1.68.0), `.streamlit/config.toml`.
 - Skenario e2e + usulan pemetaan Prisma: `contracts/contoh/skenario_e2e/`.
@@ -151,10 +151,10 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 3. Minta balasan Oktavian soal pemetaan intent, TC009, TC027-R1.
 4. Status HANDOFF COMPLETED baru dicatat setelah penerima mengonfirmasi.
 
-Jangan push, deploy, atau memperluas Phase 4 sebelum disetujui supervisor.
+Jangan deploy atau memperluas Phase 4 sebelum disetujui supervisor.
 
 ## 8 Des (malam): push dan integrasi
 
-- Push ditahan: persetujuan supervisor belum tercatat. Draf permintaan: `reports/draf_pesan_tim_2026-12-08.md`.
+- Push branch DS: 8 Des pemilik DS menyatakan supervisor sudah menyetujui dan meminta push. Nama, kanal, dan bukti persetujuan belum dilampirkan. Cakupan hanya push branch DS; merge, deploy, dan perubahan DB tetap tidak.
 - F16/F27 belum terintegrasi (jalur belum disepakati). Telusur lokal: `scripts/bukti_f16_f27.py`.
 

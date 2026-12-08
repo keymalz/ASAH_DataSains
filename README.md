@@ -57,6 +57,8 @@ Lalu buka http://localhost:8501. Skenario uji unggah dan angka yang harus muncul
 - Tab **Perbarui data** menerima CSV item belanja. Ledger disimpan di `data/client_batches/` (tidak masuk git).
 - `client_import.py` berbeda: ia mengimpor harga penawaran dan tidak mengubah KPI belanja.
 - Daftar prioritas adalah aturan, bukan prediksi model, dan memakai data penawaran sintetis.
+- Tab **Keputusan Belanja** menelusuri angka ke baris pendukung dan memberi usulan tindakan (aturan, untuk dicek manusia).
+- Uji fitur: `scripts/uji_f24.py` (hasil `reports/f24/`). Contoh estimasi mingguan: `scripts/buat_estimasi_mingguan.py`.
 
 ## Struktur
 

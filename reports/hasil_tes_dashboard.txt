@@ -14,14 +14,26 @@ test_update_mengubah_kpi_dan_impor_ulang_tidak_menggandakan (test_dashboard.Test
 test_semua_kolom_ledger_tercakup (test_dashboard.TestKamusLedger.test_semua_kolom_ledger_tercakup) ... ok
 test_filter_bulan_sama_dengan_hitung_langsung (test_dashboard.TestSimulasi.test_filter_bulan_sama_dengan_hitung_langsung) ... ok
 test_tanpa_filter_sama_dengan_output_pipeline (test_dashboard.TestSimulasi.test_tanpa_filter_sama_dengan_output_pipeline) ... ok
-test_angka_awal_dan_berubah_saat_difilter (test_dashboard_app.TestApp.test_angka_awal_dan_berubah_saat_difilter) ... 2026-12-08 18:35:00.910 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_angka_awal_dan_berubah_saat_difilter (test_dashboard_app.TestApp.test_angka_awal_dan_berubah_saat_difilter) ... 2026-12-08 18:45:09.740 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_label_simulasi_tampil (test_dashboard_app.TestApp.test_label_simulasi_tampil) ... 2026-12-08 18:35:05.867 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_label_simulasi_tampil (test_dashboard_app.TestApp.test_label_simulasi_tampil) ... 2026-12-08 18:45:12.985 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_sumber_kosong (test_dashboard_app.TestApp.test_sumber_kosong) ... 2026-12-08 18:35:07.851 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_sumber_kosong (test_dashboard_app.TestApp.test_sumber_kosong) ... 2026-12-08 18:45:15.560 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
-test_unggah_validasi_terapkan_lalu_kpi_berubah (test_dashboard_app.TestApp.test_unggah_validasi_terapkan_lalu_kpi_berubah) ... 2026-12-08 18:35:09.882 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+test_tab_keputusan_ikut_filter_dan_bisa_pilih_bahan (test_dashboard_app.TestApp.test_tab_keputusan_ikut_filter_dan_bisa_pilih_bahan) ... 2026-12-08 18:45:18.043 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 ok
+test_unggah_validasi_terapkan_lalu_kpi_berubah (test_dashboard_app.TestApp.test_unggah_validasi_terapkan_lalu_kpi_berubah) ... 2026-12-08 18:45:24.746 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_file_tersimpan_berlabel_dan_sesuai (test_f24_f27.TestEstimasi.test_file_tersimpan_berlabel_dan_sesuai) ... ok
+test_sama_dengan_hitung_langsung (test_f24_f27.TestEstimasi.test_sama_dengan_hitung_langsung) ... ok
+test_hasil_tersimpan_sama_dengan_angka_audit (test_f24_f27.TestF24.test_hasil_tersimpan_sama_dengan_angka_audit) ... ok
+test_data_kosong (test_keputusan.TestKasusTepi.test_data_kosong) ... ok
+test_filter_sempit_mengubah_angka_dan_baris (test_keputusan.TestKasusTepi.test_filter_sempit_mengubah_angka_dan_baris) ... ok
+test_semua_harga_hilang_bukan_nol (test_keputusan.TestKasusTepi.test_semua_harga_hilang_bukan_nol) ... ok
+test_semua_pending (test_keputusan.TestKasusTepi.test_semua_pending) ... ok
+test_cabai_bubuk (test_keputusan.TestSkenarioDemo.test_cabai_bubuk) ... ok
+test_daging (test_keputusan.TestSkenarioDemo.test_daging) ... ok
+test_saffron (test_keputusan.TestSkenarioDemo.test_saffron) ... ok
 test_pembagi_hanya_status_diketahui (test_kpi_edge.TestKetersediaanSupplier.test_pembagi_hanya_status_diketahui) ... ok
 test_riwayat_kosong (test_kpi_edge.TestKetersediaanSupplier.test_riwayat_kosong) ... ok
 test_semua_status_kosong (test_kpi_edge.TestKetersediaanSupplier.test_semua_status_kosong) ... ok
@@ -94,6 +106,6 @@ test_kolom_terlarang_ditolak (test_validation.TestLoaderFR09.test_kolom_terlaran
 test_muat_split_hanya_allowlist_dan_tanpa_minggu_tidak_lengkap (test_validation.TestLoaderFR09.test_muat_split_hanya_allowlist_dan_tanpa_minggu_tidak_lengkap) ... ok
 
 ----------------------------------------------------------------------
-Ran 90 tests in 189.526s
+Ran 101 tests in 220.873s
 
 OK

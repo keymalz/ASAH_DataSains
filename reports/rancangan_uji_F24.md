@@ -1,6 +1,6 @@
 # Rancangan uji F24: pengaruh satu fitur (USULAN ke Fariz)
 
-**Status: BELUM dijalankan.** Tidak ada model yang dilatih untuk dokumen ini. Menunggu kesepakatan pembagian kerja dengan Fariz.
+**Status: sudah dijalankan 8 Des 2026** atas permintaan pemilik pekerjaan DS, diperluas ke tiga jendela. Hasil: `f24/README.md`. Pembahasan dengan Fariz **belum** dilakukan. Di bawah ini rancangan awal, tidak diubah.
 
 ## Pertanyaan
 

@@ -138,8 +138,10 @@ Entry point: `python run_pipeline.py` (8 langkah). Kontrak data: `contracts/KONT
 - Perbaikan bug: `kpi.pemenuhan_per_bahan` error bila tidak ada item selesai.
 - Tes: `reports/hasil_tes_dashboard.txt`. Uji browser: `scripts/uji_browser_dashboard.py` (butuh `playwright` + Edge, di luar requirements), bukti `reports/bukti_uji_browser/`.
 - Kamus data memuat `ledger_item_belanja` (contoh dari fixture uji).
-- Rancangan F24 (belum dijalankan): `reports/rancangan_uji_F24.md`.
-- Terbuka: F16 (keputusan Full-stack), F24 uji pengaruh fitur (koordinasi dengan Fariz; belum ada model dilatih), keputusan Oktavian.
+- Tab Keputusan Belanja: `src/sultaf_ds/keputusan.py`.
+- F24 sudah dijalankan: `scripts/uji_f24.py`, `reports/f24/`. Default tetap rata-rata 4 minggu; belum dibahas dengan Fariz.
+- Contoh keluaran F27 (belum di web): `scripts/buat_estimasi_mingguan.py`.
+- Terbuka: F16 (keputusan Full-stack), pembahasan F24 dengan Fariz, F27, keputusan Oktavian.
 - Draf final pesan: `reports/draf_pesan_tim_2026-12-08.md` (**belum dikirim**).
 
 ## Langkah berikutnya yang disarankan

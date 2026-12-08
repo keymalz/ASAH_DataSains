@@ -37,11 +37,22 @@ class TestApp(unittest.TestCase):
         self.assertFalse(self.at.exception)
         self.assertNotEqual(self.metrik()["Pengeluaran tercatat"], "Rp369.397.389")
 
+    def test_tab_keputusan_ikut_filter_dan_bisa_pilih_bahan(self):
+        self.assertEqual(self.metrik()["Pengeluaran kategori"], "Rp179.142.532")
+        self.assertEqual(self.metrik()["Item berharga / terbeli"], "178 / 199")
+        self.at.selectbox(key="kep-bahan").set_value("Cabai bubuk (B059)").run()
+        self.assertEqual(self.metrik()["Tidak terpenuhi penuh"], "6 dari 22 item")
+        self.at.selectbox(key="kep-supplier").set_value("Saffron (B017)").run()
+        self.assertEqual(self.metrik()["Habis/terbatas, 8 minggu"], "4 dari 16")
+        self.at.multiselect[0].set_value(["rempah"]).run()
+        self.assertFalse(self.at.exception)
+        self.assertNotEqual(self.metrik()["Pengeluaran kategori"], "Rp179.142.532")
+
     def test_label_simulasi_tampil(self):
         self.assertIn("SIMULASI", self.at.warning[0].value)
 
     def test_sumber_kosong(self):
-        self.at.selectbox[0].set_value("Unggahan: data lapangan").run()
+        self.at.selectbox(key="sumber").set_value("Unggahan: data lapangan").run()
         self.assertFalse(self.at.exception)
         self.assertTrue(any("belum punya data" in i.value for i in self.at.info))
 
@@ -67,7 +78,7 @@ class TestApp(unittest.TestCase):
         self.at.text_input[0].set_value("skenario e2e")
         pratinjau = unggah("01_batch_awal.csv")
         self.assertEqual((pratinjau["Baris sah"], pratinjau["Item baru"]), ("5", "5"))
-        self.at.selectbox[0].set_value("Unggahan: uji/simulasi").run()
+        self.at.selectbox(key="sumber").set_value("Unggahan: uji/simulasi").run()
         self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Rp350.000")
         self.assertEqual(unggah("02_batch_update.csv")["Diperbarui"], "1")
         self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Rp460.000")

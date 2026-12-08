@@ -1,0 +1,10 @@
+jendela,prediktor,n_latih,n_validasi,n_minggu,median_mae_relatif,angka_audit,selisih_dari_audit,label_data
+2026-03-30..2026-05-18,rata2_4_minggu,689,424,8,0.775523,0.775523,0.0,DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,lr_dengan_harga,689,424,8,0.939412,0.939412,0.0,DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,lr_tanpa_harga,689,424,8,0.986623,0.986623,0.0,DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,rata2_4_minggu,1113,424,8,0.775977,0.775977,0.0,DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,lr_dengan_harga,1113,424,8,0.75183,0.75183,-0.0,DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,lr_tanpa_harga,1113,424,8,0.75153,0.75153,-0.0,DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,rata2_4_minggu,1537,424,8,0.623362,0.623362,0.0,DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,lr_dengan_harga,1537,424,8,0.638378,0.638378,0.0,DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,lr_tanpa_harga,1537,424,8,0.596906,0.596906,-0.0,DATA SIMULASI - bukan data Sultaf

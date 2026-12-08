@@ -45,13 +45,13 @@
 | F26 | Membandingkan hasil model dan menjelaskan keterbatasannya jika menguji lebih dari satu model. | Laporan Fariz + review DS: di validasi rata-rata 4 minggu 0,623, LR 0,638, DT 0,651 | terpenuhi (data simulasi) | Kalimat kesimpulan laporan Fariz masih memilih dari angka test; usulan perbaikan belum disampaikan |
 | F27 | Mengintegrasikan hasil prediksi ke aplikasi web bersama tim Full-stack. | Baru contoh keluaran: `outputs/integration/estimasi_permintaan_mingguan.json` (53 bahan, minggu 2026-11-30, rata-rata 4 minggu, berlabel simulasi). Dicek lokal: B001 19.025 g sama dengan rata-rata 4 minggu data sumber (`reports/bukti_f16_f27.json`) | **belum terpenuhi** | Belum tampil di web mana pun. Perlu jalur integrasi dan padanan ID bahan (`B0xx` ↔ ID Prisma) dari Full-stack |
 
-**Pembaruan 8 Des (F12-F16).** Dashboard dibangun **lokal** atas keputusan pemilik pekerjaan DS ("buat di local laptopku dulu"), bukan persetujuan Phase 4 dari supervisor. Hasil tes: `reports/hasil_tes_dashboard.txt`. F27 belum dihitung karena prediksi belum tampil di web.
+**Pembaruan 8 Des (F12-F16).** Dashboard dibangun **lokal** atas keputusan pemilik pekerjaan DS ("buat di local laptopku dulu"), bukan persetujuan Phase 4 dari supervisor. Push branch DS disetujui supervisor menurut pemilik DS (8 Des; bukti belum dilampirkan). Hasil tes: `reports/hasil_tes_dashboard.txt`. F27 belum dihitung karena prediksi belum tampil di web.
 
 ### Sudah dikerjakan vs masih menunggu keputusan bersama
 
 | Sudah dikerjakan DS (lokal) | Menunggu keputusan |
 |---|---|
-| Dashboard, impor, Keputusan Belanja | Supervisor: persetujuan Phase 4 |
+| Dashboard, impor, Keputusan Belanja | Supervisor: review hasil; deploy belum dibahas |
 | Uji pengaruh fitur F24 | Fariz: pembahasan hasil; prediktor default tetap rata-rata 4 minggu |
 | Contoh keluaran estimasi mingguan | Full-stack: skema basis, jalur integrasi (F16, F27) |
 | Pemetaan data untuk Gen AI | Oktavian: intent, TC009, TC027-R1 (F18) |

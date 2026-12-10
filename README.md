@@ -171,3 +171,13 @@ Lihat `reports/handoff.md` bagian "Saat client merespons". Ringkasnya: simpan fi
 `data/client_batches/`, isi `config/id_mapping.csv`, lalu impor dengan `client_import.import_batch`
 (contoh dan uji: `tests/test_client_import.py`). Data client tidak pernah digabung dengan data simulasi.
 `.gitignore` mencegah file client ter-commit; jangan unggah nota, kontak supplier, atau harga kontrak ke repo publik.
+
+## Jalankan dengan Docker
+
+Docker Desktop harus menyala. Dari folder ini:
+
+```powershell
+docker compose up --build
+```
+
+Buka http://localhost:8501. Isi image memakai data SIMULASI. Unggahan disimpan di volume `ledger`; `docker compose down -v` menghapusnya.

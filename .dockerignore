@@ -1,0 +1,11 @@
+# Hanya yang disalin Dockerfile yang boleh masuk konteks build
+*
+!requirements-docker.txt
+!.streamlit
+!src
+!dashboard
+!data/processed
+!data/simulation
+**/__pycache__
+**/*.pyc
+.streamlit/secrets.toml

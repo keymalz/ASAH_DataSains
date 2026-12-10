@@ -1,0 +1,5 @@
+# Hanya yang dipakai dashboard saat berjalan; versinya sama dengan requirements-lock.txt.
+numpy==2.5.5
+pandas==3.1.2
+streamlit==1.68.0
+altair==6.4.0

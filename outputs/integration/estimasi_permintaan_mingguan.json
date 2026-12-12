@@ -16,6 +16,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B002",
+      "nama_bahan": "Beras putih",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -27,6 +40,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -38,6 +52,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -49,6 +64,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -60,6 +76,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B007",
+      "nama_bahan": "Kapulaga lokal",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -71,6 +100,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -82,6 +112,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -93,6 +124,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -104,6 +136,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -115,6 +148,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -126,6 +160,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -137,6 +172,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -148,6 +184,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -159,6 +196,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -170,6 +208,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -181,6 +220,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -192,6 +232,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B020",
+      "nama_bahan": "Za'atar",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -203,6 +256,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -214,6 +268,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -225,6 +280,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -236,6 +292,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -247,6 +304,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -258,6 +316,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -269,6 +328,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -280,6 +340,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -291,6 +352,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -302,6 +364,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -313,6 +376,31 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B032",
+      "nama_bahan": "Cabai rawit",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B033",
+      "nama_bahan": "Jeruk nipis",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -324,6 +412,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -335,6 +424,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -346,6 +436,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B037",
+      "nama_bahan": "Wijen putih",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -357,6 +460,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -368,6 +472,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -379,6 +484,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -390,6 +496,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -401,6 +508,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -412,6 +520,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -423,6 +532,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -434,6 +544,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -445,6 +556,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -456,6 +568,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -467,6 +580,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -478,6 +592,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -489,6 +604,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -500,6 +616,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -511,6 +628,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -522,6 +640,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -533,6 +652,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -544,6 +664,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -555,6 +676,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B057",
+      "nama_bahan": "Habbatussauda",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "g",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     },
     {
@@ -566,6 +700,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -577,6 +712,7 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
       "is_simulasi": true
     },
     {
@@ -588,6 +724,19 @@
       "metode": "rata_rata_4_minggu",
       "riwayat_dari": "2026-11-02",
       "riwayat_sampai_minggu": "2026-11-23",
+      "status": "OK",
+      "is_simulasi": true
+    },
+    {
+      "id_bahan": "B061",
+      "nama_bahan": "Air mawar",
+      "minggu_target": "2026-11-30",
+      "estimasi_kuantitas": null,
+      "satuan": "ml",
+      "metode": "rata_rata_4_minggu",
+      "riwayat_dari": null,
+      "riwayat_sampai_minggu": null,
+      "status": "TIDAK_ADA_RIWAYAT",
       "is_simulasi": true
     }
   ]

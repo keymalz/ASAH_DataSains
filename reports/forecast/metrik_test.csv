@@ -1,0 +1,21 @@
+prediktor,satuan_baku,n,MAE,RMSE,rata2_target,nama_prediktor,label_data
+naif_minggu_lalu,butir,11,14.8182,20.2148,18.5455,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+naif_minggu_lalu,g,517,1352.7853,3328.5915,2023.2689,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+naif_minggu_lalu,lembar,11,24.0909,30.8501,24.5455,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+naif_minggu_lalu,ml,44,2237.0455,3220.577,2190.4545,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+rata2_4_minggu,butir,11,17.3182,20.4242,18.5455,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+rata2_4_minggu,g,517,1092.6692,2775.5061,2023.2689,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+rata2_4_minggu,lembar,11,17.5455,23.396,24.5455,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+rata2_4_minggu,ml,44,1802.2159,2447.5241,2190.4545,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+linear_regression,butir,11,80.8068,85.4624,18.5455,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+linear_regression,g,517,1096.3719,2591.3465,2023.2689,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+linear_regression,lembar,11,71.6984,76.4476,24.5455,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+linear_regression,ml,44,1827.994,2442.4807,2190.4545,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+linear_regression_tanpa_harga,butir,11,73.4164,78.483,18.5455,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+linear_regression_tanpa_harga,g,517,1092.3687,2591.0695,2023.2689,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+linear_regression_tanpa_harga,lembar,11,64.2864,69.5061,24.5455,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+linear_regression_tanpa_harga,ml,44,1828.1186,2442.7174,2190.4545,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+decision_tree,butir,11,18.7003,20.1898,18.5455,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf
+decision_tree,g,517,1079.3286,2671.5769,2023.2689,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf
+decision_tree,lembar,11,12.5365,15.4595,24.5455,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf
+decision_tree,ml,44,1829.3177,2553.7396,2190.4545,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf

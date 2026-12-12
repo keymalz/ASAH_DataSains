@@ -1,0 +1,38 @@
+{
+  "label_data": "DATA SIMULASI - bukan data Sultaf",
+  "target": "kuantitas permintaan belanja per minggu per bahan (satuan baku), bukan stok atau pemakaian",
+  "aturan_pemilihan": "rata-rata median MAE relatif per bahan pada 3 jendela validasi bergulir (8 minggu) DI DALAM train; test tidak dipakai untuk memilih",
+  "jendela_validasi": [
+    [
+      "2026-03-30",
+      "2026-05-18"
+    ],
+    [
+      "2026-05-25",
+      "2026-07-13"
+    ],
+    [
+      "2026-07-20",
+      "2026-09-07"
+    ]
+  ],
+  "rata_validasi": {
+    "rata2_4_minggu": 0.724954,
+    "decision_tree": 0.76034,
+    "linear_regression": 0.77654,
+    "linear_regression_tanpa_harga": 0.778353,
+    "naif_minggu_lalu": 0.963816
+  },
+  "metode_terpilih_validasi": "rata2_4_minggu",
+  "metode_produksi": "rata2_4_minggu",
+  "model_ml_terpasang": false,
+  "catatan": "Metode terpilih adalah baseline statistik; tidak ada model ML yang dipasang di aplikasi.",
+  "hiperparameter_decision_tree": {
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "min_samples_split": 2
+  },
+  "n_train_dipakai": 1961,
+  "n_test_dipakai": 583,
+  "scikit_learn": "1.9.1"
+}

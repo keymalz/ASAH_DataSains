@@ -34,7 +34,8 @@ class TestEstimasi(unittest.TestCase):
     def test_file_tersimpan_berlabel_dan_sesuai(self):
         j = json.loads((E.OUT / "estimasi_permintaan_mingguan.json").read_text("utf-8"))
         self.assertTrue(j["is_simulasi"])
-        self.assertEqual(j["data"], E.hitung().to_dict(orient="records"))
+        baru = json.loads(E.hitung().to_json(orient="records"))   # NaN -> null, sama seperti berkas
+        self.assertEqual(j["data"], baru)
 
 
 if __name__ == "__main__":

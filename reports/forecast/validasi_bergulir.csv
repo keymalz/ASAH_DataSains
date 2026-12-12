@@ -1,0 +1,16 @@
+jendela,prediktor,n_latih,n_validasi,median_mae_relatif,nama_prediktor,label_data
+2026-03-30..2026-05-18,naif_minggu_lalu,689,424,0.981457,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,rata2_4_minggu,689,424,0.775523,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,linear_regression,689,424,0.939412,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,linear_regression_tanpa_harga,689,424,0.986623,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+2026-03-30..2026-05-18,decision_tree,689,424,0.860453,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,naif_minggu_lalu,1113,424,1.066511,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,rata2_4_minggu,1113,424,0.775977,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,linear_regression,1113,424,0.75183,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,linear_regression_tanpa_harga,1113,424,0.75153,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+2026-05-25..2026-07-13,decision_tree,1113,424,0.769839,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,naif_minggu_lalu,1537,424,0.843481,Baseline: sama dengan minggu lalu,DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,rata2_4_minggu,1537,424,0.623362,Baseline: rata-rata 4 minggu,DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,linear_regression,1537,424,0.638378,Linear Regression (fitur FR-09),DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,linear_regression_tanpa_harga,1537,424,0.596906,Linear Regression tanpa fitur harga (uji FR-19),DATA SIMULASI - bukan data Sultaf
+2026-07-20..2026-09-07,decision_tree,1537,424,0.650728,Decision Tree Regressor (dituning),DATA SIMULASI - bukan data Sultaf

@@ -1,54 +1,62 @@
-id_bahan,nama_bahan,minggu_target,estimasi_kuantitas,satuan,metode,riwayat_dari,riwayat_sampai_minggu,is_simulasi,label_data
-B001,Beras basmati,2026-11-30,19025.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B003,Daging kambing,2026-11-30,26875.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B004,Daging sapi,2026-11-30,6300.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B005,Ayam broiler,2026-11-30,10450.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B006,Kapulaga hijau,2026-11-30,317.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B008,Kayu manis batang,2026-11-30,227.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B009,Cengkeh,2026-11-30,115.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B010,Jintan putih,2026-11-30,202.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B011,Ketumbar biji,2026-11-30,107.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B012,Lada hitam,2026-11-30,140.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B013,Kunyit bubuk,2026-11-30,210.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B014,Pala biji,2026-11-30,35.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B015,Bunga lawang,2026-11-30,22.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B016,Loomi (lemon kering),2026-11-30,180.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B017,Saffron,2026-11-30,30.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B018,Bumbu baharat,2026-11-30,192.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B019,Sumac,2026-11-30,60.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B021,Paprika bubuk,2026-11-30,17.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B022,Minyak samin,2026-11-30,1590.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B023,Minyak zaitun,2026-11-30,510.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B024,Minyak goreng,2026-11-30,4057.5,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B025,Bawang bombay,2026-11-30,7642.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B026,Bawang putih,2026-11-30,1242.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B027,Bawang merah,2026-11-30,435.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B028,Tomat,2026-11-30,3322.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B029,Wortel,2026-11-30,1355.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B030,Kentang,2026-11-30,2475.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B031,Cabai merah besar,2026-11-30,490.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B034,Lemon,2026-11-30,702.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B035,Kacang arab,2026-11-30,1750.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B036,Tahini,2026-11-30,382.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B038,Kismis,2026-11-30,715.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B039,Almond,2026-11-30,625.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B040,Kurma,2026-11-30,592.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B041,Terong ungu,2026-11-30,3150.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B042,Peterseli,2026-11-30,280.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B043,Daun mint,2026-11-30,240.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B044,Timun,2026-11-30,1412.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B045,Selada,2026-11-30,1770.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B046,Tepung terigu,2026-11-30,2957.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B047,Telur ayam,2026-11-30,28.5,butir,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B048,Susu cair,2026-11-30,275.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B049,Yoghurt plain,2026-11-30,2972.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B050,Mentega,2026-11-30,165.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B051,Gula pasir,2026-11-30,55.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B052,Garam,2026-11-30,880.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B053,Teh hitam,2026-11-30,0.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B054,Kopi arab,2026-11-30,190.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B055,Jahe,2026-11-30,367.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B056,Roti pita,2026-11-30,29.0,lembar,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B058,Ketumbar bubuk,2026-11-30,27.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B059,Cabai bubuk,2026-11-30,17.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
-B060,Santan,2026-11-30,2900.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,True,DATA SIMULASI - bukan data Sultaf
+id_bahan,nama_bahan,minggu_target,estimasi_kuantitas,satuan,metode,riwayat_dari,riwayat_sampai_minggu,status,is_simulasi,label_data
+B001,Beras basmati,2026-11-30,19025.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B002,Beras putih,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B003,Daging kambing,2026-11-30,26875.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B004,Daging sapi,2026-11-30,6300.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B005,Ayam broiler,2026-11-30,10450.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B006,Kapulaga hijau,2026-11-30,317.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B007,Kapulaga lokal,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B008,Kayu manis batang,2026-11-30,227.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B009,Cengkeh,2026-11-30,115.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B010,Jintan putih,2026-11-30,202.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B011,Ketumbar biji,2026-11-30,107.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B012,Lada hitam,2026-11-30,140.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B013,Kunyit bubuk,2026-11-30,210.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B014,Pala biji,2026-11-30,35.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B015,Bunga lawang,2026-11-30,22.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B016,Loomi (lemon kering),2026-11-30,180.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B017,Saffron,2026-11-30,30.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B018,Bumbu baharat,2026-11-30,192.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B019,Sumac,2026-11-30,60.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B020,Za'atar,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B021,Paprika bubuk,2026-11-30,17.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B022,Minyak samin,2026-11-30,1590.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B023,Minyak zaitun,2026-11-30,510.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B024,Minyak goreng,2026-11-30,4057.5,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B025,Bawang bombay,2026-11-30,7642.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B026,Bawang putih,2026-11-30,1242.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B027,Bawang merah,2026-11-30,435.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B028,Tomat,2026-11-30,3322.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B029,Wortel,2026-11-30,1355.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B030,Kentang,2026-11-30,2475.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B031,Cabai merah besar,2026-11-30,490.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B032,Cabai rawit,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B033,Jeruk nipis,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B034,Lemon,2026-11-30,702.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B035,Kacang arab,2026-11-30,1750.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B036,Tahini,2026-11-30,382.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B037,Wijen putih,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B038,Kismis,2026-11-30,715.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B039,Almond,2026-11-30,625.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B040,Kurma,2026-11-30,592.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B041,Terong ungu,2026-11-30,3150.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B042,Peterseli,2026-11-30,280.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B043,Daun mint,2026-11-30,240.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B044,Timun,2026-11-30,1412.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B045,Selada,2026-11-30,1770.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B046,Tepung terigu,2026-11-30,2957.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B047,Telur ayam,2026-11-30,28.5,butir,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B048,Susu cair,2026-11-30,275.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B049,Yoghurt plain,2026-11-30,2972.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B050,Mentega,2026-11-30,165.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B051,Gula pasir,2026-11-30,55.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B052,Garam,2026-11-30,880.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B053,Teh hitam,2026-11-30,0.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B054,Kopi arab,2026-11-30,190.0,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B055,Jahe,2026-11-30,367.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B056,Roti pita,2026-11-30,29.0,lembar,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B057,Habbatussauda,2026-11-30,,g,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf
+B058,Ketumbar bubuk,2026-11-30,27.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B059,Cabai bubuk,2026-11-30,17.5,g,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B060,Santan,2026-11-30,2900.0,ml,rata_rata_4_minggu,2026-11-02,2026-11-23,OK,True,DATA SIMULASI - bukan data Sultaf
+B061,Air mawar,2026-11-30,,ml,rata_rata_4_minggu,,,TIDAK_ADA_RIWAYAT,True,DATA SIMULASI - bukan data Sultaf

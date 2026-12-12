@@ -4,11 +4,33 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 
 | | |
 |---|---|
-| Diperbarui | 2026-12-08 |
-| Fase sekarang | **Phase 3 (Team Handoff & Checkpoint Readiness): persiapan selesai.** Phase 2 APPROVED. Phase 4 butuh persetujuan supervisor. |
-| Branch | `ds/kemal-data-audit`, **sudah di-push** ke origin dengan upstream (4 Des 2026). https://github.com/Morxidia/asah_kece/tree/ds/kemal-data-audit/data_science. `main` tidak disentuh; belum ada PR |
-| Commit | Setelah author ditulis ulang (sebelum push pertama): Phase 1 `5ff0d80`, Phase 2 `1975617`, Phase 3 `9833965`, lalu commit dokumentasi pasca-push. Hash lama `abc51dd`/`5fc9ba9`/`214ba4d` tidak dipakai lagi; cadangannya ada di branch lokal `backup/pre-author-rewrite-214ba4d` |
-| PIC | Muhammad Kemal Sabda Majid (DS) |
+| Diperbarui | 2026-12-12 |
+| Fase sekarang | Finalisasi DS, pemisahan repo, dan audit kepatuhan. Pelacak lengkap: `docs/tracker.md` |
+| Repo | `sultaf-data-science` (lokal, branch `main`). **Belum ada remote**: pembuatan repo GitHub dan push menunggu konfirmasi pemilik |
+| Asal | `git subtree split --prefix=data_science` dari `asah_kece`; riwayat dan atribusi (keymalz, saasina/Fariz) terbawa. Repo lama tidak diubah |
+| Tes | 153 tes OK (12 Des 2026); uji browser Edge LULUS |
+| PIC | Muhammad Kemal Sabda Majid; eksperimen forecasting awal oleh Muhammad Fariz Syahada |
+
+## Keadaan 12 Des 2026
+
+- Dashboard Streamlit enam halaman (Ringkasan, Bahan, Supplier, Prakiraan, Mutu Data, Perbarui data); lokal, belum di-deploy.
+- Forecasting: baseline rata-rata 4 minggu menang di validasi; **tidak ada model ML terpasang** (`reports/forecast/`).
+- Audit data intent untuk Gen AI (`reports/audit_intent.json`); kelas "lapor stok habis" 0 contoh.
+- Adapter data API Full-stack + fixture sintetis; patch menu Analitik **belum diterapkan** (`integrasi/patches/`).
+- Matriks Asah: 16 Terpenuhi, 3 Sebagian, 2 Belum Terpenuhi (`docs/asah_checklist.md`); SRS: `docs/srs_compliance.md`.
+
+## Hal yang menunggu keputusan manusia
+
+1. Buat repo GitHub untuk repo ini dan push (belum dilakukan).
+2. Persetujuan supervisor untuk deploy; apakah dashboard butuh autentikasi.
+3. Tim Full-stack: terapkan patch menu Analitik; putuskan perluasan skema (urgensi, tautan pembelian, harga null).
+4. Oktavian: pemetaan intent, contoh kelas "lapor stok habis", pemakaian usulan split.
+5. Sumber angka "11 bahan terencana vs 9 teramati" (DATA-07).
+6. Data primer Sultaf.
+
+## Catatan historis (Phase 1 sampai 3, 4-8 Des 2026)
+
+Bagian di bawah dipertahankan sebagai riwayat keputusan. Path `data_science/` di dalamnya kini berarti root repo ini.
 
 ## Keputusan yang berlaku
 

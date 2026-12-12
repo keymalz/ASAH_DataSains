@@ -50,7 +50,7 @@ Hanya berjalan di komputer sendiri (`localhost`). Belum di-deploy dan belum terh
 
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements-dashboard.txt -c requirements-lock.txt
-.\.venv\Scripts\python -m streamlit run dashboard\app.py
+.\.venv\Scripts\python -m streamlit run dashboard\app.py --server.address localhost   # set SULTAF_MODE=lokal untuk fitur lengkap
 ```
 
 Lalu buka http://localhost:8501. Skenario uji unggah dan angka yang harus muncul: `contracts/contoh/skenario_e2e/README.md`.

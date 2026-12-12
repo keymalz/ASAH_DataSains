@@ -1,5 +1,7 @@
 """Data backend: pembelian tercatat dari API Full-stack (hanya tampil bila SULTAF_API_URL diatur)."""
 
+import os
+
 import pandas as pd
 import streamlit as st
 
@@ -23,7 +25,13 @@ def _ambil(url: str, kunci: str | None, token: str | None, label: str, timeout: 
 
 def tampilkan() -> None:
     try:
-        k = C.konfigurasi_dari_env()
+        if U.mode() == "manajemen":  # token milik pengguna yang sudah masuk; kunci statis dari environment diabaikan
+            url = (os.environ.get("SULTAF_API_URL") or "").strip().rstrip("/")
+            token = st.session_state.get("_token")
+            k = C.Konfigurasi(url, None, token, (os.environ.get("SULTAF_API_LABEL") or "").strip() or C.LABEL_BAWAAN) \
+                if url and token else None
+        else:
+            k = C.konfigurasi_dari_env()
     except C.ApiError as e:
         st.error(f"{PESAN[e.jenis]} {e}")
         return
@@ -37,6 +45,10 @@ def tampilkan() -> None:
     try:
         data = _ambil(k.url, k.kunci, k.token, k.label, k.timeout)
     except C.ApiError as e:
+        if e.jenis == "autentikasi" and U.mode() == "manajemen":  # token kedaluwarsa/ditolak: wajib masuk lagi
+            st.session_state.pop("_token", None)
+            st.session_state.pop("_user", None)
+            st.rerun()
         st.error(f"{PESAN[e.jenis]} Detail: {e}")
         return
 

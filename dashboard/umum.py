@@ -7,7 +7,11 @@ berkas di folder ``dashboard`` hanya menampilkan.
 from __future__ import annotations
 
 import os
+import shutil
 import sys
+import tempfile
+import time
+import uuid
 from pathlib import Path
 
 import altair as alt
@@ -17,19 +21,54 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from sultaf_ds import akses as AK  # noqa: E402
 from sultaf_ds import dashboard_data as D  # noqa: E402
 from sultaf_ds import item_import as I  # noqa: E402
 
+SESI_ROOT = Path(tempfile.gettempdir()) / "sultaf_sesi"
+SESI_UMUR_MAKS_DETIK = 3600
+
+
+def mode() -> str:
+    return AK.mode_dari_env()
+
+
+def bersihkan_sesi_lama() -> None:
+    """Hapus folder unggahan sesi publik yang lebih tua dari satu jam (upaya terbaik, tanpa galat)."""
+    if not SESI_ROOT.exists():
+        return
+    batas = time.time() - SESI_UMUR_MAKS_DETIK
+    for d in SESI_ROOT.iterdir():
+        try:
+            if d.is_dir() and d.stat().st_mtime < batas:
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            pass
 
 
 def ledger() -> dict[bool, Path]:
-    """Lokasi ledger unggahan. Dibaca tiap dipanggil agar SULTAF_LEDGER_DIR yang berubah langsung berlaku."""
-    d = Path(os.environ.get("SULTAF_LEDGER_DIR", ROOT / "data" / "client_batches"))
+    """Lokasi ledger unggahan. Dibaca tiap dipanggil agar SULTAF_LEDGER_DIR yang berubah langsung berlaku.
+
+    Mode publik tanpa SULTAF_LEDGER_DIR: folder sementara milik sesi ini saja (id acak tidak pernah ditampilkan),
+    jadi pengunjung lain tidak melihat atau menimpa unggahan ini.
+    """
+    if "SULTAF_LEDGER_DIR" in os.environ:
+        d = Path(os.environ["SULTAF_LEDGER_DIR"])
+    elif mode() == AK.PUBLIK:
+        sid = st.session_state.setdefault("_sid", uuid.uuid4().hex)
+        d = SESI_ROOT / sid
+    else:
+        d = ROOT / "data" / "client_batches"
     return {True: d / "ledger_item_uji.csv", False: d / "ledger_item_lapangan.csv"}
 
 
 SIMULASI = "Histori simulasi (demo)"
 SUMBER = {SIMULASI: None, "Unggahan: uji/simulasi": True, "Unggahan: data lapangan": False}
+
+
+def sumber_tersedia() -> list[str]:
+    """Mode publik tidak menerima data berlabel lapangan: demo penilaian hanya untuk data simulasi/uji."""
+    return [s for s in SUMBER if not (mode() == AK.PUBLIK and s == "Unggahan: data lapangan")]
 WARNA = "#2a78d6"
 STATUS_URUT = ["TERBELI_PENUH", "TERBELI_SEBAGIAN", "GAGAL", "PENDING"]
 FORECAST_DATA = ROOT / "outputs" / "fr09" / "fr09_kuantitas_mingguan.csv"

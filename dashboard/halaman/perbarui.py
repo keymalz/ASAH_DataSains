@@ -9,12 +9,15 @@ from sultaf_ds import item_import as I
 
 def tampilkan() -> None:
     ref = U.referensi()
+    publik = U.mode() == "publik"
     st.write("Unggah CSV **item belanja** (satu baris per item). Diperiksa dulu, baru diterapkan. "
-             "Data tersimpan hanya di komputer ini. CSV harga penawaran bukan untuk halaman ini.")
+             + ("Di demo publik, unggahan hanya untuk uji: tersimpan sementara di sesi ini, tidak terlihat pengunjung lain, "
+                "dan dihapus otomatis. " if publik else "Data tersimpan hanya di komputer ini. ")
+             + "CSV harga penawaran bukan untuk halaman ini.")
     st.download_button("Unduh template CSV (header saja)", ",".join(I.ISI) + "\n", "template_item_belanja.csv",
                        "text/csv")
     # Streamlit membuang state widget saat pengguna pindah halaman; simpan di kunci biasa dan pulihkan.
-    pilihan = ["Uji / simulasi", "Data lapangan"]
+    pilihan = ["Uji / simulasi"] if publik else ["Uji / simulasi", "Data lapangan"]
     simpan = st.session_state.get("_unggah_jenis")
     jenis = st.radio("Jenis data file ini", pilihan, horizontal=True,
                      index=pilihan.index(simpan) if simpan in pilihan else None, key="unggah-jenis")

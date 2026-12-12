@@ -29,7 +29,7 @@ Berisi pipeline data, dashboard Streamlit, evaluasi forecasting, audit data inte
 | Audit data intent untuk Gen AI | Selesai (usulan, tidak mengubah model Gen AI) | `reports/audit_intent.json` |
 | Integrasi backend (baca-saja, live) | Berjalan dan dites terhadap backend `asah_api` **lokal** (data uji fiktif): hasil sama dengan SQL mandiri | `src/sultaf_ds/api_client.py`, `reports/bukti_integrasi_backend/` |
 | Tautan "Analitik" di aplikasi web | **Diimplementasi dan dites, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) | bagian 16 |
-| Docker | Build, jalan, sehat, 175 tes di dalam container, uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
+| Docker | Build, jalan, sehat; 175 tes lulus di dalam container (dijalankan ulang 12 Des 2026), uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
 | Repo GitHub + CI | Privat: [`keymalz/asah_ds`](https://github.com/keymalz/asah_ds); CI (tes + Docker) hijau | `.github/workflows/ci.yml` |
 | Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR terbuka: [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1), belum ditinjau | `outputs/integration/gen_ai/` |
 | Deployment publik | **Belum**. Tidak ada URL. Butuh login akun pemilik (lihat bagian 18) | bagian 18 |
@@ -144,7 +144,8 @@ Sekitar 25 detik. Hasilnya deterministik: menjalankan ulang hanya mengubah stemp
 ## 9. Menjalankan dashboard
 
 ```powershell
-.\.venv\Scripts\python -m streamlit run dashboard\app.py
+$env:SULTAF_MODE = "lokal"   # tanpa ini dashboard berjalan di mode "publik" (demo: data simulasi saja, lihat bagian 18)
+.\.venv\Scripts\python -m streamlit run dashboard\app.py --server.address localhost
 ```
 
 Buka http://localhost:8501. Tersedia lewat Docker (bagian 18).
@@ -203,17 +204,22 @@ Test (MAE / RMSE per satuan; sumber `reports/forecast/metrik_test.csv`):
 
 | Prediktor | gram (517 baris) | ml (44) | butir (11) | lembar (11) |
 |---|---:|---:|---:|---:|
-| Sama dengan minggu lalu | 1.352,8 / 3.328,6 | 2.237,0 / 3.220,6 | 14,8 / 20,2 | 24,1 / 30,9 |
+| Sama dengan minggu lalu | 1.352,8 / 3.328,6 | 2.237,0 / 3.220,6 | **14,8** / 20,2 | 24,1 / 30,9 |
 | Rata-rata 4 minggu | 1.092,7 / 2.775,5 | **1.802,2** / 2.447,5 | 17,3 / 20,4 | 17,5 / 23,4 |
 | Linear Regression | 1.096,4 / 2.591,3 | 1.828,0 / 2.442,5 | 80,8 / 85,5 | 71,7 / 76,4 |
-| Decision Tree | **1.079,3** / 2.671,6 | 1.829,3 / 2.553,7 | **18,7** / 20,2 | **12,5** / 15,5 |
+| Decision Tree | **1.079,3** / 2.671,6 | 1.829,3 / 2.553,7 | 18,7 / 20,2 | **12,5** / 15,5 |
 
+Cetak tebal = MAE terendah di satuan itu (RMSE terendah: Linear Regression di gram dan ml, Decision Tree di butir dan lembar).
+Pemenang MAE berbeda per satuan, dan metode terpasang (rata-rata 4 minggu) bukan pemenang test di gram, butir, maupun lembar.
+Pilihan tidak diubah setelah melihat test.
 MAE dan RMSE dilaporkan **per satuan**; tidak dijumlahkan antar gram, ml, dan butir.
 
 **Alasan memilih rata-rata 4 minggu sebagai metode terpasang**: ia menang pada kriteria yang ditetapkan sebelum melihat test
 (validasi), dan selisih model ML di test kecil dibanding target. Linear Regression jauh lebih buruk pada satuan hitung (butir, lembar:
-MAE 80,8 dan 71,7 dengan rata-rata target 18,5 dan 24,5). Decision Tree terbaik di gram, butir, lembar pada test, tetapi hanya 11
-baris di dua satuan itu dan ia kalah di validasi, jadi tidak dipakai untuk memilih. **Tidak ada model ML yang dipasang di aplikasi.**
+MAE 80,8 dan 71,7 dengan rata-rata target 18,5 dan 24,5). Pada test, Decision Tree punya MAE terendah di gram (1.079,3 vs 1.092,7 untuk
+rata-rata 4 minggu, selisih 1,2%) dan lembar (12,5 vs 17,5); di butir pemenangnya "sama dengan minggu lalu" (14,8; rata-rata 4 minggu 17,3;
+Decision Tree 18,7, jadi Decision Tree **bukan** yang terbaik di butir). Butir dan lembar hanya 11 baris masing-masing, jadi urutannya tidak
+stabil, dan Decision Tree kalah di validasi bergulir: test tidak dipakai untuk memilih. **Tidak ada model ML yang dipasang di aplikasi.**
 
 Batasan: data sintetis dengan permintaan yang dibentuk simulator; selisih antar metode tidak dibuktikan signifikan secara statistik;
 8 bahan katalog tidak punya riwayat (status `TIDAK_ADA_RIWAYAT`, tidak diberi estimasi); estimasi memakai selang min–maks 4 minggu terakhir
@@ -269,7 +275,7 @@ Ringkasan di sini, rincian dan tabel tahap di [`docs/integrasi.md`](docs/integra
 .\.venv\Scripts\python -m unittest discover -s tests
 ```
 
-175 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di mesin lokal (Windows) dan di CI GitHub (Linux). Saat jumlahnya masih 153, tes juga lolos di klon bersih dan di dalam container (`docker compose --profile tes run --rm tes`); suite 175 belum dijalankan ulang di container. Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
+175 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di mesin lokal (Windows) dan di CI GitHub (Linux). Di dalam container (`docker compose --profile tes run --rm tes`): 175 tes lulus, exit 0, 12 Des 2026 (sebelumnya 153 saat suite masih 153). Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
 simulasi, forecasting, insight (termasuk daftar klaim terlarang), adapter API, audit intent, dan seluruh halaman Streamlit (AppTest).
 
 Uji browser (tidak ada di CI karena butuh Edge/Playwright): `python scripts/uji_browser_dashboard.py` menjalankan alur unggah dan menyapu
@@ -293,18 +299,37 @@ $env:SULTAF_URL_UJI = "http://localhost:8501"; python scripts/uji_browser_dashbo
 
 Backend di komputer ini dari dalam container: `SULTAF_API_URL=http://host.docker.internal:<port>` (bukan `localhost`) dan kunci lewat environment/`.env`
 (lihat `.env.example`). Diverifikasi 12 Des 2026: build, start sehat, restart, stop halus (±1 detik), `down`/`up` mempertahankan volume,
-`down -v` menghapusnya, 153 tes (jumlah saat itu) lulus di container, uji browser lulus.
+`down -v` menghapusnya, 175 tes lulus di container, uji browser lulus.
 
 **Temuan 404 saat membuka halaman langsung (`/bahan`, `/prakiraan`)**: hanya `/<halaman>/_stcore/health` dan `/<halaman>/_stcore/host-config`
 yang 404, dan hanya pada pemuatan awal tautan langsung ke halaman non-default (Streamlit menurunkan base path dari URL). Halaman tetap tampil
 (200), tidak ada modal "Page not found", refresh normal, navigasi sidebar dari `/` nol respons ≥400. Ini perilaku kerangka Streamlit, bukan
 bug aplikasi, dan tidak bisa dihilangkan tanpa mengubah Streamlit atau proxy.
 
-**Deployment publik belum dilakukan dan tidak ada URL.** Penyebab: membuka Streamlit Community Cloud (opsi gratis) butuh login GitHub OAuth atas
-akun pemilik dan izin akses ke repo privat; itu langkah pemilik akun, bukan sesuatu yang boleh dilakukan otomatis. Siap untuk itu: `requirements.txt`
-di akar (Python 3.12), entrypoint `dashboard/app.py`, tanpa secret. Belum diuji di sana (mis. `.streamlit/config.toml` memakai `address=localhost`).
-Syarat sebelum deploy: persetujuan supervisor, data tetap simulasi berlabel, dan akses terbatas karena dashboard belum punya login
-(alamat dashboard dibagikan hanya lewat menu Analitik untuk manajemen).
+### Mode akses dan deployment (Streamlit Community Cloud)
+
+Mode dipilih lewat `SULTAF_MODE` (di Cloud: Secrets). Nilai kosong atau salah ketik = `publik` (gagal ke sisi paling ketat).
+
+| Mode | Untuk | Data dan akses |
+|---|---|---|
+| `publik` (bawaan) | Demo penilaian di URL publik | Hanya data simulasi, banner "Demo publik". Halaman backend tidak pernah muncul dan variabel backend tidak dibaca. Unggahan hanya "uji/simulasi", disimpan di folder sementara **per sesi** (id acak, dihapus otomatis setelah 1 jam, maks 2 MB), tidak terlihat pengunjung lain. |
+| `lokal` | Komputer sendiri / Docker lokal | Perilaku lengkap tanpa login: ledger bersama, unggahan data lapangan, halaman backend dengan kunci layanan dari environment. Jangan dibuka ke jaringan umum. |
+| `manajemen` | Operasional | Wajib masuk dengan akun backend berperan MANAJEMEN (`POST /api/auth/login`; backend menegakkan kata sandi, kunci akun 5 kali gagal, token 8 jam). Tanpa login tidak ada angka, filter, atau data yang dimuat. Dashboard memakai token pengguna itu, bukan kunci statis. Butuh `SULTAF_API_URL` ke backend yang di-deploy (https). Tautan "Analitik" yang hanya muncul bagi MANAJEMEN **bukan** kontrol akses; kontrolnya login ini. |
+
+Kesiapan deploy yang sudah diuji (12 Des 2026): venv baru Python 3.12 hanya dari `dashboard/requirements.txt` (Cloud membaca file di folder entrypoint lebih dulu daripada
+`requirements.txt` akar, sesuai [dokumentasi Streamlit](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies)), 22 tes dashboard/akses lulus, server dijalankan seperti di Cloud (`--server.address 0.0.0.0`, tanpa variabel apa pun),
+semua halaman terbuka di Edge tanpa galat, memori ±250 MB. Perubahan yang perlu: `.streamlit/config.toml` tidak lagi memuat `server.address = "localhost"`
+(bisa menghalangi proxy hosting; tidak dapat diuji sebelum deploy sungguhan), jadi untuk lokal pakai `streamlit run dashboard/app.py --server.address localhost`.
+Jalur file memakai `Path(__file__)` (relatif repo), keluaran analitik ada di repo, tidak ada rahasia di repo.
+
+**Langkah manual yang hanya bisa dilakukan pemilik akun (±5 menit)**
+1. Buka https://share.streamlit.io, klik **Continue with GitHub**, masuk sebagai `keymalz`, setujui otorisasi OAuth, dan beri akses ke repo privat `keymalz/asah_ds` (tombol "Connect GitHub / grant private repo access").
+2. **Create app** → *Deploy from GitHub*: Repository `keymalz/asah_ds`, Branch `main`, Main file path `dashboard/app.py`, pilih subdomain (mis. `sultaf-ds-demo`).
+3. **Advanced settings**: Python **3.12**. Secrets cukup `SULTAF_MODE = "publik"` (boleh dikosongkan karena bawaannya publik). **Jangan** isi `SULTAF_API_URL`/kunci apa pun untuk demo publik.
+4. **Deploy**, tunggu build selesai, lalu kirim URL-nya ke sini untuk diverifikasi.
+5. Akses penilai ke **repo privat**: GitHub → repo → Settings → Collaborators → *Add people* (peran Read) untuk akun GitHub penilai. App publik di Cloud tetap bisa dibuka tanpa akses repo.
+
+Deployment publik **belum dilakukan dan tidak ada URL**. Sampai itu terjadi, kesiapan di atas adalah hasil simulasi lokal, bukan bukti bahwa app berjalan di Cloud.
 
 ## 19. Keterbatasan dan yang tidak boleh diklaim
 

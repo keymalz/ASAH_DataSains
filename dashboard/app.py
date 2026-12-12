@@ -19,10 +19,16 @@ import streamlit as st
 AKAR = Path(__file__).resolve().parent
 sys.path.insert(0, str(AKAR))
 
+import akses  # noqa: E402
 import umum as U  # noqa: E402
 from halaman import backend, bahan, mutu, perbarui, prakiraan, ringkasan, supplier  # noqa: E402
 
-st.set_page_config(page_title="Dashboard DS Sultaf (lokal)", layout="wide")
+MODE = U.mode()
+st.set_page_config(page_title={"publik": "Dashboard DS Sultaf (demo simulasi)", "lokal": "Dashboard DS Sultaf (lokal)",
+                               "manajemen": "Dashboard manajemen Sultaf"}[MODE], layout="wide")
+if not akses.gerbang():  # mode manajemen: tanpa login, tidak ada data yang dimuat atau ditampilkan
+    st.stop()
+U.bersihkan_sesi_lama()
 
 HALAMAN = [
     ("ringkasan", "Ringkasan Belanja", ringkasan),
@@ -32,12 +38,18 @@ HALAMAN = [
     ("mutu", "Mutu Data & Metodologi", mutu),
     ("perbarui", "Perbarui data", perbarui),
 ]
-if os.environ.get("SULTAF_API_URL", "").strip():  # halaman backend hanya muncul bila diaktifkan lewat environment
+# Halaman backend: hanya mode lokal/manajemen DAN SULTAF_API_URL terisi. Mode publik tidak pernah membacanya.
+if MODE != "publik" and os.environ.get("SULTAF_API_URL", "").strip():
     HALAMAN.insert(5, ("backend", "Data backend", backend))
 awal = os.environ.get("SULTAF_HALAMAN_AWAL", "ringkasan")
 
 st.title("Dashboard belanja bahan - Sultaf (demo DS)")
-sumber = st.sidebar.selectbox("Sumber data", list(U.SUMBER), key="sumber")
+akses.tombol_keluar()
+if MODE == "publik":
+    st.info("Demo publik untuk penilaian: seluruh data adalah simulasi buatan tim, bukan data Sultaf. "
+            "Tidak terhubung ke backend atau data operasional. Unggahan hanya untuk uji, tersimpan sementara di sesi ini "
+            "dan tidak terlihat pengunjung lain.")
+sumber = st.sidebar.selectbox("Sumber data", U.sumber_tersedia(), key="sumber")
 if sumber == "Unggahan: data lapangan":
     st.warning("Data unggahan berlabel lapangan. Belum diverifikasi oleh tim DS.")
 else:

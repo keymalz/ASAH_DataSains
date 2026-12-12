@@ -6,6 +6,8 @@ services:
     ports:
       - "127.0.0.1:8501:8501"  # hanya bisa dibuka dari komputer ini
     environment:
+      # Mode akses (publik|lokal|manajemen). Compose ini hanya untuk komputer sendiri (port terikat 127.0.0.1), jadi bawaannya lokal.
+      SULTAF_MODE: ${SULTAF_MODE:-lokal}
       # Halaman "Data backend" aktif hanya bila SULTAF_API_URL terisi (bawaan kosong = mati). Dari dalam container,
       # "localhost" menunjuk ke container itu sendiri: pakai http://host.docker.internal:<port> untuk backend di komputer ini.
       # Kunci/token HANYA dari .env atau shell, tidak pernah ditulis di berkas ini.

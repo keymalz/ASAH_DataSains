@@ -101,5 +101,6 @@ def tampilkan() -> None:
     pivot = metrik.pivot(index="nama_prediktor", columns="satuan_baku", values="MAE").round(1)
     st.markdown("**MAE di data test per satuan** (makin kecil makin baik; satuan berbeda tidak boleh dijumlah):")
     st.dataframe(pivot, width="stretch")
-    st.caption("Decision Tree menang tipis di gram pada data test, tetapi kalah pada validasi bergulir, jadi tidak dipilih. "
-               "Tidak ada model machine learning yang dipasang di aplikasi.")
+    st.caption("Pemenang MAE pada data test berbeda per satuan (Decision Tree di gram dan lembar, \"sama dengan minggu lalu\" di butir, "
+               "rata-rata 4 minggu di ml) dan selisihnya kecil atau berasal dari sekitar 11 baris. Metode dipilih dari validasi bergulir, "
+               "bukan dari test. Tidak ada model machine learning yang dipasang di aplikasi.")

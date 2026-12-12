@@ -1,7 +1,7 @@
 name: ci
 
 # Tes DS tanpa browser. Uji Edge/Playwright (scripts/uji_browser_dashboard.py) dijalankan manual dan
-# buktinya ada di reports/bukti_uji_browser/. Tidak ada deploy dan tidak ada secret di workflow ini.
+# buktinya ada di reports/bukti_uji_browser/ dan reports/bukti_uji_container/. Tidak ada deploy dan tidak ada secret di workflow ini.
 on:
   push:
     branches: [main]
@@ -26,3 +26,25 @@ jobs:
         run: python run_pipeline.py
       - name: Tes unit dan tes aplikasi Streamlit
         run: python -m unittest discover -s tests
+
+  docker:
+    # Membangun image runtime dan memastikan container sehat. Tidak ada push image, tidak ada secret.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image runtime
+        run: docker build --target runtime -t sultaf-ds:ci .
+      - name: Jalankan container dan tunggu sehat
+        run: |
+          docker run -d --name ds -p 8501:8501 sultaf-ds:ci
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8501/_stcore/health || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          echo "health=$code"
+          [ "$code" = "200" ] || { docker logs ds; exit 1; }
+      - name: Pastikan berjalan sebagai non-root dan tanpa env rahasia
+        run: |
+          [ "$(docker exec ds id -u)" != "0" ]
+          ! docker exec ds env | grep -iE 'password|secret|token|api_key'

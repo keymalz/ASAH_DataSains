@@ -10,7 +10,9 @@ DOKUMEN = ["README.md", "PROJECT_STATE.md", "docs/asah_checklist.md", "docs/srs_
 POLA = re.compile(r"`([A-Za-z0-9_./\-]+(?:/[A-Za-z0-9_./\-]*|\.(?:py|md|csv|json|yml|yaml|patch|txt|png|ipynb|xlsx)))`")
 
 
-ABAIKAN = {"Morxidia/asah_kece", "Morxidia/asah_api", "Morxidia/asah_frontend", "oktavianprstyd/Asah_AE", "data_science/",
+ABAIKAN = {"keymalz/asah_ds", "integration/ds-analytics-link", "ds/usulan-urgent-stockout", "/_stcore/health", "/api/barang",
+           "/api/pesanan", "/api/barang-masuk", "tools/train_intent.py", "docs/intent-labels-oktavian-proposal.csv",
+           "Morxidia/asah_kece", "Morxidia/asah_api", "Morxidia/asah_frontend", "oktavianprstyd/Asah_AE", "data_science/",
            "feature/login-ui", "feature/supabase-auth", "ds/kemal-data-audit", "/flow/pesanan", "/flow/barang-masuk",
            "OK/DATA_TIDAK_CUKUP/TIDAK_ADA_RIWAYAT"}
 

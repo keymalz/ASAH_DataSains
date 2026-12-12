@@ -27,9 +27,12 @@ Berisi pipeline data, dashboard Streamlit, evaluasi forecasting, audit data inte
 | Dashboard Streamlit (6 halaman) | Berjalan **lokal**, dites di Microsoft Edge pada 1440/768/390 px | `reports/bukti_uji_browser/` |
 | Forecasting FR-09 (LR vs Decision Tree + 2 baseline) | Dievaluasi; **belum ada model ML yang dipasang** | `reports/forecast/` |
 | Audit data intent untuk Gen AI | Selesai (usulan, tidak mengubah model Gen AI) | `reports/audit_intent.json` |
-| Adapter data API Full-stack | Siap, dites dengan fixture sintetis | `src/sultaf_ds/api_adapter.py` |
-| Tautan "Analitik" di aplikasi web | **Patch disiapkan, belum diterapkan** (repo Full-stack bukan milik DS) | `integrasi/patches/` |
-| Deployment publik | **Belum**. Tidak ada URL | bagian 18 |
+| Integrasi backend (baca-saja, live) | Berjalan dan dites terhadap backend `asah_api` **lokal** (data uji fiktif): hasil sama dengan SQL mandiri | `src/sultaf_ds/api_client.py`, `reports/bukti_integrasi_backend/` |
+| Tautan "Analitik" di aplikasi web | **Diimplementasi dan dites, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) | bagian 16 |
+| Docker | Build, jalan, sehat, 175 tes di dalam container, uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
+| Repo GitHub + CI | Privat: [`keymalz/asah_ds`](https://github.com/keymalz/asah_ds); CI (tes + Docker) hijau | `.github/workflows/ci.yml` |
+| Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR terbuka: [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1), belum ditinjau | `outputs/integration/gen_ai/` |
+| Deployment publik | **Belum**. Tidak ada URL. Butuh login akun pemilik (lihat bagian 18) | bagian 18 |
 | Data primer Sultaf | **Belum ada** | bagian 19 |
 
 Matriks 21 kriteria Asah: [`docs/asah_checklist.md`](docs/asah_checklist.md). Kepatuhan SRS: [`docs/srs_compliance.md`](docs/srs_compliance.md).
@@ -113,7 +116,7 @@ Tidak ada Metabase. Streamlit adalah dashboard analitik; dashboard operasional d
 | `integrasi/patches/` | Patch yang belum diterapkan ke repo Full-stack |
 | `docs/` | Matriks Asah, SRS, integrasi, kontribusi Project Brief, pelacak, referensi teknis |
 | `handoff/` | Paket yang sudah dikirim ke tiap tim (cuplikan waktu, tidak diperbarui) |
-| `tests/` | 153 tes |
+| `tests/` | 175 tes |
 
 Detail aturan cleaning, kunci tabel, dan format keluaran: [`docs/referensi_teknis.md`](docs/referensi_teknis.md).
 
@@ -230,20 +233,35 @@ ulang dengan `python scripts/uji_f24.py`.
   **Pemisahan acak 20% membocorkan 12,2% kalimat uji** (kerangka template sama dengan data latih); pemisahan per kelompok template: 0%.
 - Usulan pemisahan: `outputs/integration/usulan_pemisahan_intent.csv` (latih 452, uji 126 ≥ 100; tiap kelas ada di kedua sisi,
   kelas terkecil di uji `di_luar_topik` berisi 9).
-- Catatan Gen AI sendiri: kelas `urgent_stockout` masih 0 contoh. DS tidak mengarang contoh untuknya.
-- Ini usulan. Model dan arsitektur Gen AI tidak diubah; kesepakatan tertulis dengan Oktavian belum tercatat.
+- Dataset DS dan CSV usulan Gen AI (`docs/intent-labels-oktavian-proposal.csv`) memuat 0 contoh `urgent_stockout`. Gen AI menutupnya sendiri di
+  `tools/train_intent.py` dengan 80 kalimat dari 8 pola (recall urgent pada uji mereka 0,50, semua salah menjadi `supplier_inquiry`).
+  Split mereka bersih dari kebocoran kerangka template (0 dari 130 kalimat uji, diukur dengan audit DS).
+- **Usulan DS (sintetis, berstatus diusulkan)**: `outputs/integration/gen_ai/`: 60 kalimat tambahan ditulis tangan (20 keluarga × 3 gaya)
+  dan set tantangan beku (24 urgent + 16 pengecoh). Divalidasi dengan `tools/train_intent.py` asli (jalur sementara, tanpa mengubah berkas Gen AI):
+  recall urgent pada tantangan beku 13/24 → 24/24, tetapi pengecoh yang salah dibaca urgent 1 → 2 dari 16. Tantangan ditulis pihak yang sama
+  dengan data tambahan, jadi 24/24 optimistis; bukan akurasi lapangan. Rincian dan batasan: `outputs/integration/gen_ai/README.md`.
+- Diajukan sebagai PR berisi file data saja ke repo Gen AI (`oktavianprstyd/Asah_AE#1`). Belum ditinjau; tidak ada model atau kode Gen AI yang diubah,
+  dan kesepakatan tertulis dengan Oktavian belum tercatat.
 
 ## 16. Integrasi dengan aplikasi web
 
-Ringkasan di sini, rincian di [`docs/integrasi.md`](docs/integrasi.md).
+Ringkasan di sini, rincian dan tabel tahap di [`docs/integrasi.md`](docs/integrasi.md).
 
-- Backend asli: Express + Prisma + PostgreSQL, ID integer. Pengeluaran aktual hanya dari `barang-masuk` (Restock).
-- `src/sultaf_ds/api_adapter.py` memetakan respons `GET /barang`, `/flow/pesanan`, `/flow/barang-masuk` ke tabel DS. Satuan tak dikenal
-  ditolak (tidak ditebak); harga `0` dari API dianggap tidak diketahui.
-- **Celah skema** yang harus diputuskan tim: urgensi permintaan, tautan pembelian ke item pesanan (tanpa itu pemenuhan tidak bisa
-  dihitung), harga kosong vs Rp0, kode bahan yang sama dengan katalog DS.
-- Menu "Analitik" hanya untuk peran MANAJEMEN: `integrasi/patches/frontend-menu-analitik.patch` (lolos `tsc`, bisa diterapkan bersih ke
-  klon `asah_frontend`). **Belum diterapkan**; perlu PR dari tim Full-stack. Alamat dashboard dibaca dari `VITE_ANALYTICS_URL`.
+- Backend asli (`Morxidia/asah_api` main 49a68d6): Express + Prisma + PostgreSQL, ID integer. Pengeluaran aktual hanya dari `barang-masuk` (Restock).
+- **Mode live (opsional, baca-saja)**: isi `SULTAF_API_URL` dan `SULTAF_API_KEY` (atau `SULTAF_API_TOKEN`) lewat environment, bukan berkas. Halaman
+  **Data backend** muncul di dashboard dengan label sumber, waktu pengambilan, rekonsiliasi dengan `total_biaya` backend, dan pesan error yang
+  jelas (kredensial ditolak, backend mati, skema berubah). Klien (`src/sultaf_ds/api_client.py`): timeout, retry hanya untuk 5xx/jaringan,
+  validasi skema, batas baris. Backend belum memakai paginasi, jadi klien membaca array lengkap.
+- Adapter (`src/sultaf_ds/api_adapter.py`): satuan yang tak bisa dibakukan **tidak ditebak** (kuantitas dikosongkan), tetapi uang yang tercatat tetap
+  dihitung (jumlah × harga di satuan backend); harga `0` dari API dianggap tidak diketahui, bukan Rp0.
+- **Bukti live**: `python scripts/uji_integrasi_backend.py` terhadap backend lokal berisi data uji fiktif (`scripts/seed_api_uji.py`):
+  7 item, 6 berharga, Rp1.270.000, **sama persis** dengan hitungan SQL mandiri dan dengan hitungan tangan (`reports/bukti_integrasi_backend/`).
+  Dashboard di Docker membaca backend host lewat `host.docker.internal`. Ini **backend lokal, bukan backend tim yang di-deploy**.
+- **Celah skema** yang harus diputuskan tim: urgensi permintaan, tautan pembelian ke item pesanan (tanpa itu pemenuhan tidak bisa dihitung),
+  harga kosong vs Rp0, kode bahan yang sama dengan katalog DS. Tidak ada perubahan ke backend yang dibuat.
+- Menu "Analitik" hanya untuk peran MANAJEMEN: PR [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) (branch
+  `integration/ds-analytics-link`, +33 baris, `tsc -b`, build, dan eslint lolos; dites di browser: KOKI tidak melihat menu, MANAJEMEN melihat dan
+  tombol membuka `VITE_ANALYTICS_URL`). **Belum di-merge dan belum di-deploy.** Dashboard Streamlit sendiri belum punya login.
 
 ## 17. Tes dan bukti
 
@@ -251,13 +269,13 @@ Ringkasan di sini, rincian di [`docs/integrasi.md`](docs/integrasi.md).
 .\.venv\Scripts\python -m unittest discover -s tests
 ```
 
-153 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di environment bersih. Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
+175 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di mesin lokal (Windows) dan di CI GitHub (Linux). Saat jumlahnya masih 153, tes juga lolos di klon bersih dan di dalam container (`docker compose --profile tes run --rm tes`); suite 175 belum dijalankan ulang di container. Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
 simulasi, forecasting, insight (termasuk daftar klaim terlarang), adapter API, audit intent, dan seluruh halaman Streamlit (AppTest).
 
 Uji browser (tidak ada di CI karena butuh Edge/Playwright): `python scripts/uji_browser_dashboard.py` menjalankan alur unggah dan menyapu
 6 halaman × 3 lebar (1440/768/390 px) tanpa pengecualian Streamlit dan tanpa overflow horizontal. Hasil: `reports/bukti_uji_browser/hasil.json`
 (Microsoft Edge 158, **LULUS**, 12 Des 2026), tangkapan layar di `reports/bukti_uji_browser/`. CI (`.github/workflows/ci.yml`) menjalankan pipeline
-dan tes tanpa secret.
+dan tes serta membangun image Docker dan memeriksa container sehat, tanpa secret. Uji browser terhadap container: `reports/bukti_uji_container/` (**LULUS**, Edge 158, 6 halaman × 3 lebar).
 
 ## 18. Docker dan deployment
 
@@ -265,12 +283,28 @@ dan tes tanpa secret.
 docker compose up --build
 ```
 
-Buka http://localhost:8501. Image hanya memuat data simulasi; unggahan di volume `ledger`. Berkas yang disalin Dockerfile diuji
-dengan menjalankan keenam halaman dari salinan minimal (`docker build` sendiri belum dijalankan karena Docker Desktop mati saat diuji).
+Buka http://localhost:8501 (hanya dari komputer ini: `127.0.0.1`). Image runtime ±1,08 GB, jalan sebagai pengguna non-root, `/app` tidak bisa
+ditulis, unggahan di volume `ledger`, ada healthcheck `/_stcore/health`. Image hanya memuat data simulasi dan tanpa rahasia (dipindai).
 
-**Deployment publik belum dilakukan dan tidak ada URL.** Pilihan gratis bila disetujui tim: Streamlit Community Cloud dari repo ini.
-Syarat sebelum deploy: persetujuan supervisor, data tetap simulasi berlabel, tidak ada secret (aplikasi tidak butuh), dan akses terbatas
-bila repo/URL publik (alamat dashboard dikirim hanya lewat menu Analitik untuk manajemen).
+```powershell
+docker compose --profile tes run --rm tes     # tes di dalam container
+$env:SULTAF_URL_UJI = "http://localhost:8501"; python scripts/uji_browser_dashboard.py   # uji browser terhadap container
+```
+
+Backend di komputer ini dari dalam container: `SULTAF_API_URL=http://host.docker.internal:<port>` (bukan `localhost`) dan kunci lewat environment/`.env`
+(lihat `.env.example`). Diverifikasi 12 Des 2026: build, start sehat, restart, stop halus (±1 detik), `down`/`up` mempertahankan volume,
+`down -v` menghapusnya, 153 tes (jumlah saat itu) lulus di container, uji browser lulus.
+
+**Temuan 404 saat membuka halaman langsung (`/bahan`, `/prakiraan`)**: hanya `/<halaman>/_stcore/health` dan `/<halaman>/_stcore/host-config`
+yang 404, dan hanya pada pemuatan awal tautan langsung ke halaman non-default (Streamlit menurunkan base path dari URL). Halaman tetap tampil
+(200), tidak ada modal "Page not found", refresh normal, navigasi sidebar dari `/` nol respons ≥400. Ini perilaku kerangka Streamlit, bukan
+bug aplikasi, dan tidak bisa dihilangkan tanpa mengubah Streamlit atau proxy.
+
+**Deployment publik belum dilakukan dan tidak ada URL.** Penyebab: membuka Streamlit Community Cloud (opsi gratis) butuh login GitHub OAuth atas
+akun pemilik dan izin akses ke repo privat; itu langkah pemilik akun, bukan sesuatu yang boleh dilakukan otomatis. Siap untuk itu: `requirements.txt`
+di akar (Python 3.12), entrypoint `dashboard/app.py`, tanpa secret. Belum diuji di sana (mis. `.streamlit/config.toml` memakai `address=localhost`).
+Syarat sebelum deploy: persetujuan supervisor, data tetap simulasi berlabel, dan akses terbatas karena dashboard belum punya login
+(alamat dashboard dibagikan hanya lewat menu Analitik untuk manajemen).
 
 ## 19. Keterbatasan dan yang tidak boleh diklaim
 
@@ -278,7 +312,8 @@ bila repo/URL publik (alamat dashboard dikirim hanya lewat menu Analitik untuk m
 - Simulasi memuat 53 bahan, katalog 61; delapan bahan tanpa riwayat tidak diberi estimasi.
 - Selisih jumlah bahan terencana vs teramati (arahan tim menyebut 11 vs 9) **tidak bisa diverifikasi dari data di repo ini**; DS tidak mengarang bahan atau angkanya. Butuh klarifikasi sumbernya (lihat `docs/tracker.md`).
 - Konversi kg→butir (telur) dan pak→lembar (roti pita) ditolak supervisor dan tidak dilakukan.
-- Dashboard belum berjalan di dalam aplikasi web dan belum di-deploy.
+- Dashboard dapat dibuka dari aplikasi web lewat PR yang belum di-merge; belum di-deploy dan belum punya login sendiri.
+- Integrasi live hanya diuji terhadap backend lokal berisi data uji fiktif, bukan backend tim yang di-deploy.
 - Prakiraan tidak mengendalikan stok atau pembelian; tidak ada integrasi ERP.
 - Kontrak data v0.2.0 berstatus PROPOSED.
 

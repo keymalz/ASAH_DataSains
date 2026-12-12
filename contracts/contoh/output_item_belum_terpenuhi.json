@@ -3,7 +3,7 @@
     "nama": "sultaf-analitik-ds",
     "versi": "0.2.0",
     "status": "PROPOSED",
-    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"
   },
   "nama_output": "item_belum_terpenuhi",
   "jenis_data": "SIMULASI",
@@ -15,8 +15,8 @@
     "zona_waktu": "Asia/Jakarta (WIB)",
     "basis": "waktu_permintaan"
   },
-  "terakhir_diperbarui": "2026-12-04T17:18:44+07:00",
-  "generator": "data_science/run_pipeline.py",
+  "terakhir_diperbarui": "2026-12-12T17:50:33+07:00",
+  "generator": "run_pipeline.py",
   "sumber_data": [
     "SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sultaf"
   ],

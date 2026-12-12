@@ -1,4 +1,4 @@
-"""Dashboard DS Sultaf (FR-16, FR-18). Jalankan dari folder data_science:
+"""Dashboard DS Sultaf (FR-16, FR-18). Jalankan dari akar repo sultaf-data-science:
 
     .venv\\Scripts\\python -m streamlit run dashboard\\app.py
 

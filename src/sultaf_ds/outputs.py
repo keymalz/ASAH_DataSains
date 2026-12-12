@@ -50,14 +50,14 @@ def envelope(name: str, items: pd.DataFrame, data, definisi: dict, generated_at:
                else {"mulai": None, "selesai": None})
     return {
         "kontrak": {"nama": CONTRACT_NAME, "versi": CONTRACT_VERSION, "status": "PROPOSED",
-                    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"},
+                    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"},
         "nama_output": name,
         "jenis_data": jenis_data,
         "is_simulasi": jenis_data != "CLIENT",
         "label_data": LABEL_SIMULASI if jenis_data != "CLIENT" else "DATA CLIENT SULTAF",
         "periode": {**periode, "zona_waktu": "Asia/Jakarta (WIB)", "basis": "waktu_permintaan"},
         "terakhir_diperbarui": generated_at,
-        "generator": "data_science/run_pipeline.py",
+        "generator": "run_pipeline.py",
         "sumber_data": sorted(set(items["sumber_data"])) + list(extra_sources or []) if len(items) else list(extra_sources or []),
         "aturan_null": NULL_RULE,
         "definisi_metrik": definisi,
@@ -320,7 +320,7 @@ def build_penawaran_output(terkini: pd.DataFrame, out_dir: Path, generated_at: s
     t = pd.to_datetime(terkini["tanggal_observasi_terakhir"])
     obj = {
         "kontrak": {"nama": CONTRACT_NAME, "versi": CONTRACT_VERSION, "status": "PROPOSED",
-                    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"},
+                    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"},
         "nama_output": "penawaran_terkini",
         "jenis_data": "SINTETIS",
         "is_simulasi": True,
@@ -328,7 +328,7 @@ def build_penawaran_output(terkini: pd.DataFrame, out_dir: Path, generated_at: s
         "periode": {"mulai": t.min().date().isoformat(), "selesai": t.max().date().isoformat(),
                     "zona_waktu": "Asia/Jakarta (WIB)", "basis": "tanggal_observasi_terakhir"},
         "terakhir_diperbarui": generated_at,
-        "generator": "data_science/run_pipeline.py",
+        "generator": "run_pipeline.py",
         "sumber_data": sorted(set(terkini["sumber_data"])),
         "aturan_null": NULL_RULE,
         "definisi_metrik": {

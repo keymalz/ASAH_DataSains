@@ -3,7 +3,7 @@
     "nama": "sultaf-analitik-ds",
     "versi": "0.2.0",
     "status": "PROPOSED",
-    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"
   },
   "nama_output": "item_belanja",
   "arah": "aplikasi -> DS",

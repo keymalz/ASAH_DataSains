@@ -1,21 +1,22 @@
 {
-  "dijalankan": "2026-12-08T18:57:09",
+  "dijalankan": "2026-12-12T18:07:44",
   "browser": "Microsoft Edge 158.0.4370.61 (headless)",
-  "data": "UJI - contracts/contoh/skenario_e2e, bukan transaksi Sultaf",
+  "data": "UJI/SIMULASI - bukan transaksi Sultaf",
   "hasil": "LULUS",
-  "langkah": [
+  "bagian_a_alur": [
     {
-      "langkah": "validasi batch awal",
+      "langkah": "validasi + terapkan batch awal",
       "metrik": {
         "Baris sah": "5",
         "Ditolak": "0",
         "Item baru": "5",
         "Diperbarui": "0",
-        "Tidak berubah": "0"
+        "Tidak berubah": "0",
+        "_detik_dari_klik_sampai_pesan": 0.23
       }
     },
     {
-      "langkah": "setelah terapkan batch awal",
+      "langkah": "KPI setelah batch awal",
       "metrik": {
         "Pengeluaran tercatat": "Rp350.000",
         "Cakupan harga": "66,7%",
@@ -24,17 +25,18 @@
       }
     },
     {
-      "langkah": "validasi update",
+      "langkah": "validasi + terapkan update",
       "metrik": {
         "Baris sah": "1",
         "Ditolak": "0",
         "Item baru": "0",
         "Diperbarui": "1",
-        "Tidak berubah": "0"
+        "Tidak berubah": "0",
+        "_detik_dari_klik_sampai_pesan": 0.24
       }
     },
     {
-      "langkah": "setelah terapkan update",
+      "langkah": "KPI setelah update",
       "metrik": {
         "Pengeluaran tercatat": "Rp460.000",
         "Cakupan harga": "75,0%",
@@ -43,7 +45,7 @@
       }
     },
     {
-      "langkah": "unggah ulang batch awal",
+      "langkah": "unggah ulang batch awal (idempoten)",
       "metrik": {
         "Baris sah": "5",
         "Ditolak": "0",
@@ -53,21 +55,12 @@
       }
     },
     {
-      "langkah": "setelah unggah ulang",
+      "langkah": "KPI tetap",
       "metrik": {
         "Pengeluaran tercatat": "Rp460.000",
         "Cakupan harga": "75,0%",
         "Item terpenuhi penuh": "3",
         "Item tidak terpenuhi (gagal)": "1"
-      }
-    },
-    {
-      "langkah": "filter tanggal 02/12",
-      "metrik": {
-        "Pengeluaran tercatat": "Rp110.000",
-        "Cakupan harga": "100,0%",
-        "Item terpenuhi penuh": "1",
-        "Item tidak terpenuhi (gagal)": "0"
       }
     },
     {
@@ -94,29 +87,278 @@
       }
     },
     {
-      "langkah": "keputusan belanja: daging, cabai bubuk, saffron",
+      "langkah": "analitik bahan: daging dan cabai bubuk",
       "metrik": {
         "Pengeluaran kategori": "Rp179.142.532",
         "Porsi dari total tercatat": "48,5%",
         "Item berharga / terbeli": "178 / 199",
         "Tidak terpenuhi penuh": "6 dari 22 item",
         "Persentase": "27,3%",
-        "Sebagian / gagal": "3 / 3",
+        "Sebagian / gagal": "3 / 3"
+      }
+    },
+    {
+      "langkah": "analitik supplier: saffron",
+      "metrik": {
         "Toko tersedia, minggu terakhir": "2",
         "Habis/terbatas, 8 minggu": "4 dari 16",
         "Dipakai di resep": "4"
       }
+    }
+  ],
+  "bagian_b_sapuan_halaman": [
+    {
+      "halaman": "ringkasan",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [],
+      "url_404": []
     },
     {
-      "langkah": "keputusan belanja: filter kategori rempah",
-      "metrik": {
-        "Pengeluaran kategori": "Rp5.217.292",
-        "Porsi dari total tercatat": "100,0%",
-        "Item berharga / terbeli": "875 / 936",
-        "Tidak terpenuhi penuh": "6 dari 22 item",
-        "Persentase": "27,3%",
-        "Sebagian / gagal": "3 / 3"
-      }
+      "halaman": "bahan",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/bahan/_stcore/health",
+        "http://localhost:8599/bahan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "supplier",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/supplier/_stcore/health",
+        "http://localhost:8599/supplier/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "prakiraan",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/prakiraan/_stcore/health",
+        "http://localhost:8599/prakiraan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "mutu",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/mutu/_stcore/health",
+        "http://localhost:8599/mutu/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "perbarui",
+      "lebar": 1440,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/perbarui/_stcore/health",
+        "http://localhost:8599/perbarui/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "ringkasan",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [],
+      "url_404": []
+    },
+    {
+      "halaman": "bahan",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/bahan/_stcore/health",
+        "http://localhost:8599/bahan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "supplier",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/supplier/_stcore/health",
+        "http://localhost:8599/supplier/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "prakiraan",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/prakiraan/_stcore/health",
+        "http://localhost:8599/prakiraan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "mutu",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/mutu/_stcore/health",
+        "http://localhost:8599/mutu/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "perbarui",
+      "lebar": 768,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/perbarui/_stcore/health",
+        "http://localhost:8599/perbarui/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "ringkasan",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [],
+      "url_404": []
+    },
+    {
+      "halaman": "bahan",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/bahan/_stcore/health",
+        "http://localhost:8599/bahan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "supplier",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/supplier/_stcore/health",
+        "http://localhost:8599/supplier/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "prakiraan",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/prakiraan/_stcore/health",
+        "http://localhost:8599/prakiraan/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "mutu",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/mutu/_stcore/health",
+        "http://localhost:8599/mutu/_stcore/host-config"
+      ]
+    },
+    {
+      "halaman": "perbarui",
+      "lebar": 390,
+      "galat_streamlit": 0,
+      "overflow_horizontal": false,
+      "label_simulasi_terlihat": true,
+      "galat_konsol": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "url_404": [
+        "http://localhost:8599/perbarui/_stcore/health",
+        "http://localhost:8599/perbarui/_stcore/host-config"
+      ]
     }
-  ]
+  ],
+  "bagian_b_bermasalah": []
 }

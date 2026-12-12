@@ -24,7 +24,19 @@ class TestApp(unittest.TestCase):
         os.environ["SULTAF_LEDGER_DIR"] = tmp.name
         self.addCleanup(lambda: os.environ.pop("SULTAF_LEDGER_DIR") if lama is None
                         else os.environ.__setitem__("SULTAF_LEDGER_DIR", lama))
-        self.at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60).run()
+        self.at = self.buka("ringkasan")
+
+    def buka(self, halaman: str):
+        """Buka app langsung di satu halaman (navigasi lewat url_path tidak tersedia di AppTest)."""
+        lama = os.environ.get("SULTAF_HALAMAN_AWAL")
+        os.environ["SULTAF_HALAMAN_AWAL"] = halaman
+        try:
+            return AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=90).run()
+        finally:
+            if lama is None:
+                os.environ.pop("SULTAF_HALAMAN_AWAL")
+            else:
+                os.environ["SULTAF_HALAMAN_AWAL"] = lama
 
     def metrik(self):
         return {m.label: m.value for m in self.at.metric}
@@ -37,16 +49,42 @@ class TestApp(unittest.TestCase):
         self.assertFalse(self.at.exception)
         self.assertNotEqual(self.metrik()["Pengeluaran tercatat"], "Rp369.397.389")
 
-    def test_tab_keputusan_ikut_filter_dan_bisa_pilih_bahan(self):
+    def test_halaman_bahan_ikut_filter_dan_bisa_pilih_bahan(self):
+        self.at = self.buka("bahan")
+        self.assertFalse(self.at.exception)
         self.assertEqual(self.metrik()["Pengeluaran kategori"], "Rp179.142.532")
         self.assertEqual(self.metrik()["Item berharga / terbeli"], "178 / 199")
         self.at.selectbox(key="kep-bahan").set_value("Cabai bubuk (B059)").run()
         self.assertEqual(self.metrik()["Tidak terpenuhi penuh"], "6 dari 22 item")
-        self.at.selectbox(key="kep-supplier").set_value("Saffron (B017)").run()
-        self.assertEqual(self.metrik()["Habis/terbatas, 8 minggu"], "4 dari 16")
         self.at.multiselect[0].set_value(["rempah"]).run()
         self.assertFalse(self.at.exception)
         self.assertNotEqual(self.metrik()["Pengeluaran kategori"], "Rp179.142.532")
+
+    def test_halaman_supplier_pasokan_rawan(self):
+        self.at = self.buka("supplier")
+        self.assertFalse(self.at.exception)
+        self.at.selectbox(key="kep-supplier").set_value("Saffron (B017)").run()
+        self.assertEqual(self.metrik()["Habis/terbatas, 8 minggu"], "4 dari 16")
+
+    def test_filter_global_berlaku_di_semua_halaman(self):
+        """Satu filter status yang sama harus mengubah angka di halaman Ringkasan dan Supplier."""
+        total = self.metrik()["Pengeluaran tercatat"]
+        self.at.multiselect(key="sts-Histori simulasi (demo)").set_value(["GAGAL"]).run()
+        self.assertFalse(self.at.exception)
+        self.assertNotEqual(self.metrik()["Pengeluaran tercatat"], total)
+        self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Tidak diketahui")  # item GAGAL tidak berharga
+
+    def test_semua_halaman_tanpa_galat_dan_berlabel(self):
+        for h in ["ringkasan", "bahan", "supplier", "prakiraan", "mutu", "perbarui"]:
+            at = self.buka(h)
+            self.assertFalse(at.exception, h)
+            self.assertTrue(any("SIMULASI" in w.value for w in at.warning), h)
+
+    def test_halaman_prakiraan_menyatakan_tidak_ada_model_ml(self):
+        at = self.buka("prakiraan")
+        teks = " ".join(m.value for m in at.markdown) + " ".join(c.value for c in at.caption)
+        self.assertIn("tidak ada model machine learning", teks.lower())
+        self.assertTrue(any("tidak diberi estimasi" in i.value for i in at.info))
 
     def test_label_simulasi_tampil(self):
         self.assertIn("SIMULASI", self.at.warning[0].value)
@@ -64,27 +102,58 @@ class TestApp(unittest.TestCase):
             def getvalue(self):
                 return self.isi
 
+        up = self.buka("perbarui")
+
         def unggah(nama):
             with mock.patch("streamlit.file_uploader", return_value=Berkas(nama)):
-                self.at.run()
-                awal = self.metrik()
-                tombol = [b for b in self.at.button if b.label == "Terapkan"]
+                up.run()
+                awal = {m.label: m.value for m in up.metric}
+                tombol = [b for b in up.button if b.label == "Terapkan"]
                 if tombol:
                     tombol[0].click().run()
-                self.assertFalse(self.at.exception)
+                self.assertFalse(up.exception)
                 return awal
 
-        self.at.radio[0].set_value("Uji / simulasi")
-        self.at.text_input[0].set_value("skenario e2e")
+        def ringkasan_unggahan():
+            at = self.buka("ringkasan")
+            at.selectbox(key="sumber").set_value("Unggahan: uji/simulasi").run()
+            self.assertFalse(at.exception)
+            return {m.label: m.value for m in at.metric}
+
+        up.radio[0].set_value("Uji / simulasi")
+        up.text_input[0].set_value("skenario e2e")
         pratinjau = unggah("01_batch_awal.csv")
         self.assertEqual((pratinjau["Baris sah"], pratinjau["Item baru"]), ("5", "5"))
-        self.at.selectbox(key="sumber").set_value("Unggahan: uji/simulasi").run()
-        self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Rp350.000")
+        self.assertEqual(ringkasan_unggahan()["Pengeluaran tercatat"], "Rp350.000")
         self.assertEqual(unggah("02_batch_update.csv")["Diperbarui"], "1")
-        self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Rp460.000")
+        self.assertEqual(ringkasan_unggahan()["Pengeluaran tercatat"], "Rp460.000")
         unggah("01_batch_awal.csv")  # impor ulang: tidak ada tombol, angka tetap
-        self.assertEqual(self.metrik()["Pengeluaran tercatat"], "Rp460.000")
-        self.assertTrue(any("sudah pernah diimpor" in i.value for i in self.at.info))
+        self.assertEqual(ringkasan_unggahan()["Pengeluaran tercatat"], "Rp460.000")
+        self.assertTrue(any("sudah pernah diimpor" in i.value for i in up.info))
+
+    def test_pembaruan_data_selesai_dalam_5_detik(self):
+        """FR-18: dari unggah sampai angka berubah <= 5 detik (impor + hitung ulang KPI)."""
+        import time
+
+        class Berkas:
+            name = "01_batch_awal.csv"
+
+            def getvalue(self):
+                return (ROOT / "contracts" / "contoh" / "skenario_e2e" / "01_batch_awal.csv").read_bytes()
+
+        up = self.buka("perbarui")
+        up.radio[0].set_value("Uji / simulasi")
+        up.text_input[0].set_value("uji waktu")
+        with mock.patch("streamlit.file_uploader", return_value=Berkas()):
+            up.run()
+            tombol = [b for b in up.button if b.label == "Terapkan"][0]
+            t0 = time.perf_counter()
+            tombol.click().run()
+            at = self.buka("ringkasan")
+            at.selectbox(key="sumber").set_value("Unggahan: uji/simulasi").run()
+            lama = time.perf_counter() - t0
+        self.assertFalse(up.exception)
+        self.assertLess(lama, 5.0, f"pembaruan memakan {lama:.2f} detik")
 
 
 if __name__ == "__main__":

@@ -92,6 +92,43 @@ def konfigurasi_dari_env(env: dict | None = None) -> Konfigurasi | None:
     return Konfigurasi(url, kunci, token, (e.get("SULTAF_API_LABEL") or "").strip() or LABEL_BAWAAN, timeout)
 
 
+def masuk(url: str, username: str, password: str, peran_wajib: str = "MANAJEMEN", timeout: float = 10.0,
+          buka=urllib.request.urlopen) -> tuple[str, dict]:
+    """Login ke ``POST /api/auth/login``. Mengembalikan (token, user). Menolak bila peran bukan ``peran_wajib``.
+
+    Kata sandi tidak pernah dimasukkan ke pesan kesalahan. Kunci akun dan kegagalan berulang ditangani backend (HTTP 423).
+    """
+    url = (url or "").strip().rstrip("/")
+    u = urlparse(url)
+    if u.scheme not in ("http", "https") or not u.netloc:
+        raise KonfigurasiError("SULTAF_API_URL harus berbentuk http(s)://host[:port]")
+    if not username.strip() or not password:
+        raise AutentikasiError("Isi username dan password")
+    req = urllib.request.Request(url + "/api/auth/login", method="POST",
+                                 data=json.dumps({"username": username.strip(), "password": password}).encode("utf-8"),
+                                 headers={"Content-Type": "application/json", "Accept": "application/json"})
+    try:
+        with buka(req, timeout=timeout) as r:
+            data = json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 423:
+            raise AutentikasiError("Akun sementara terkunci karena terlalu banyak percobaan. Coba lagi nanti.") from e
+        if e.code in (400, 401, 403):
+            raise AutentikasiError("Username atau password salah") from e
+        raise JaringanError(f"Backend membalas HTTP {e.code} saat login") from e
+    except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+        raise JaringanError(f"Backend tidak terjangkau di {u.netloc}") from e
+    except json.JSONDecodeError as e:
+        raise SkemaError("Respons login bukan JSON yang sah") from e
+    token = data.get("token") if isinstance(data, dict) else None
+    user = data.get("user") if isinstance(data, dict) else None
+    if not isinstance(token, str) or not token or not isinstance(user, dict) or "role" not in user:
+        raise SkemaError("Respons login tidak berisi token dan peran")
+    if user["role"] != peran_wajib:
+        raise AutentikasiError(f"Akun ini berperan {user['role']}; dashboard manajemen hanya untuk {peran_wajib}")
+    return token, {"nama": user.get("nama"), "username": user.get("username"), "role": user["role"]}
+
+
 def _header(k: Konfigurasi) -> dict:
     h = {"Accept": "application/json"}
     if k.kunci:

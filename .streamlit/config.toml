@@ -1,7 +1,9 @@
-# Demo lokal: hanya bisa dibuka dari komputer ini, tanpa kirim statistik pemakaian.
+# Konfigurasi bersama (lokal, Docker, Streamlit Community Cloud).
+# Sengaja TANPA server.address: pada hosting, server harus menerima koneksi dari proxy platform. Untuk menjalankan lokal
+# agar hanya bisa dibuka dari komputer ini, pakai: streamlit run dashboard/app.py --server.address localhost
 [server]
-address = "localhost"
 headless = true
+maxUploadSize = 2   # MB; unggahan CSV item belanja jauh lebih kecil dari ini
 
 [browser]
 gatherUsageStats = false

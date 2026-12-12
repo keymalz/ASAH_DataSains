@@ -207,7 +207,7 @@ def main() -> int:
         server = subprocess.Popen(
             [str(VENV), "-m", "streamlit", "run", str(ROOT / "dashboard" / "app.py"), "--server.port", "8599",
              "--server.address", "localhost", "--server.headless", "true", "--browser.gatherUsageStats", "false"],
-            env={**os.environ, "SULTAF_LEDGER_DIR": ledger_dir.name}, cwd=ROOT,
+            env={**os.environ, "SULTAF_LEDGER_DIR": ledger_dir.name, "SULTAF_MODE": "lokal"}, cwd=ROOT,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(60):

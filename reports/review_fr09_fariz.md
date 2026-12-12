@@ -25,7 +25,7 @@ Angka dari `scripts/review_fr09_fariz.py` (`review_fr09_selisih_mae.csv`, `revie
 
 ### 1. Di validasi, baseline sederhana masih menang
 
-Metrik pemilihan yang dipakai Fariz (median MAE relatif per bahan, makin kecil makin baik):
+Metrik pemilihan yang dipakai Fariz (median MAE relatif per bahan, makin kecil makin baik). Validasi di sini = **satu jendela** (20 Jul - 7 Sep 2026); README bagian 13 memakai rata-rata tiga jendela bergulir (0,725 / 0,777 / 0,760), jadi angkanya berbeda tetapi urutannya sama:
 
 | Prediktor | Validasi | Test |
 |---|---|---|

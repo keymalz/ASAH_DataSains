@@ -22,6 +22,8 @@ class TestApp(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         lama = os.environ.get("SULTAF_LEDGER_DIR")
         os.environ["SULTAF_LEDGER_DIR"] = tmp.name
+        os.environ["SULTAF_MODE"] = "lokal"   # perilaku lengkap; mode publik/manajemen diuji di TestMode
+        self.addCleanup(lambda: os.environ.pop("SULTAF_MODE", None))
         self.addCleanup(lambda: os.environ.pop("SULTAF_LEDGER_DIR") if lama is None
                         else os.environ.__setitem__("SULTAF_LEDGER_DIR", lama))
         self.at = self.buka("ringkasan")
@@ -170,6 +172,89 @@ class TestApp(unittest.TestCase):
             lama = time.perf_counter() - t0
         self.assertFalse(up.exception)
         self.assertLess(lama, 5.0, f"pembaruan memakan {lama:.2f} detik")
+
+
+
+
+@unittest.skipIf(AppTest is None, "streamlit belum terpasang (requirements-dashboard.txt)")
+class TestMode(unittest.TestCase):
+    """Pemisahan mode publik (demo penilaian) dan manajemen (login)."""
+
+    def setUp(self):
+        for k in ("SULTAF_MODE", "SULTAF_API_URL", "SULTAF_API_KEY", "SULTAF_LEDGER_DIR", "SULTAF_HALAMAN_AWAL"):
+            lama = os.environ.pop(k, None)
+            if lama is not None:
+                self.addCleanup(os.environ.__setitem__, k, lama)
+
+    def env(self, **kv):
+        os.environ.update(kv)
+        self.addCleanup(lambda: [os.environ.pop(k, None) for k in kv])
+
+    def buka(self, halaman="ringkasan", **session):
+        self.env(SULTAF_HALAMAN_AWAL=halaman)
+        at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=90)
+        for k, v in session.items():
+            at.session_state[k] = v
+        return at.run()
+
+    def test_publik_adalah_bawaan_dan_tidak_membuka_backend(self):
+        self.env(SULTAF_API_URL="http://127.0.0.1:9", SULTAF_API_KEY="kunci-rahasia-uji")
+        at = self.buka()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("Demo publik" in i.value for i in at.info))
+        self.assertNotIn("Unggahan: data lapangan", at.sidebar.selectbox[0].options)
+        self.assertEqual(at.title[0].value, "Dashboard belanja bahan - Sultaf (demo DS)")
+        # halaman backend tidak terdaftar walau URL dan kunci ada di environment
+        at2 = self.buka("backend")
+        self.assertFalse(any("kunci-rahasia-uji" in str(e.value) for e in at2.error))
+        self.assertFalse(any("Data backend" in str(h.value) for h in at2.subheader))
+
+    def test_publik_unggahan_terisolasi_per_sesi(self):
+        a = self.buka("perbarui")
+        self.assertEqual(a.radio[0].options, ["Uji / simulasi"])   # tanpa "Data lapangan"
+
+        def lokasi(dashboard_dir):
+            import sys
+            import streamlit as st
+            sys.path.insert(0, dashboard_dir)
+            import umum as U
+            st.write(str(U.ledger()[True]))
+
+        def jalankan():
+            at = AppTest.from_function(lokasi, args=(str(ROOT / "dashboard"),), default_timeout=60).run()
+            self.assertFalse(at.exception)
+            return at.markdown[0].value
+
+        p1, p2 = jalankan(), jalankan()
+        self.assertNotEqual(p1, p2)                                  # dua sesi, dua folder
+        self.assertIn("sultaf_sesi", p1)
+        self.assertNotIn("client_batches", p1)                       # bukan ledger bersama di repo
+        self.env(SULTAF_MODE="lokal")
+        self.assertIn("client_batches", jalankan())                  # mode lokal: perilaku lama
+        self.env(SULTAF_LEDGER_DIR="/tmp/dipaksa")
+        self.assertIn("dipaksa", jalankan())                         # env eksplisit menang (dipakai tes dan Docker)
+
+    def test_manajemen_tanpa_login_tidak_menampilkan_data(self):
+        self.env(SULTAF_MODE="manajemen", SULTAF_API_URL="http://127.0.0.1:9")
+        at = self.buka()
+        self.assertFalse(at.exception)
+        self.assertTrue(any("Akses terbatas" in i.value for i in at.info))
+        self.assertEqual(len(at.metric), 0)           # tidak ada angka
+        self.assertEqual(len(at.sidebar.selectbox), 0)  # tidak ada filter/data
+        self.assertEqual(len(at.text_input), 2)         # hanya formulir login
+
+    def test_manajemen_tanpa_url_tidak_menampilkan_apa_pun(self):
+        self.env(SULTAF_MODE="manajemen")
+        at = self.buka()
+        self.assertTrue(any("belum dikonfigurasi" in e.value for e in at.error))
+        self.assertEqual(len(at.metric), 0)
+
+    def test_manajemen_setelah_masuk_menampilkan_dashboard(self):
+        self.env(SULTAF_MODE="manajemen", SULTAF_API_URL="http://127.0.0.1:9")
+        at = self.buka(_token="token-uji", _user={"nama": "Budi", "username": "budi", "role": "MANAJEMEN"})
+        self.assertFalse(at.exception)
+        self.assertGreater(len(at.metric), 0)
+        self.assertTrue(any("Budi" in c.value for c in at.sidebar.caption))
 
 
 if __name__ == "__main__":

@@ -9,11 +9,11 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 
 | ID | Tugas | P | Status | Bukti / kendala |
 |---|---|---|---|---|
-| REPO-01 | Repo DS khusus | P0 | **BLOCKED** (remote) | Repo lokal `sultaf-data-science` ada dan bersih. Pembuatan repo GitHub dan push menunggu konfirmasi pemilik |
-| REPO-02 | Riwayat dan atribusi terjaga | P0 | VERIFIED | `git subtree split`; `git shortlog`: 18 commit keymalz, 1 commit saasina (Fariz) |
+| REPO-01 | Repo DS khusus | P0 | VERIFIED | Privat: `keymalz/asah_ds` (dibuat 12 Des 2026, `main` didorong tanpa force push; SHA remote = lokal saat didorong). Pindai riwayat penuh: tanpa token, kunci privat, atau kontak pribadi |
+| REPO-02 | Riwayat dan atribusi terjaga | P0 | VERIFIED | `git subtree split`; `git shortlog`: 23 commit keymalz, 1 commit saasina (Fariz), dipertahankan saat push |
 | REPO-03 | Tanpa menulis ulang remote bersama, tanpa force push; DS lama tidak dihapus | P0 | VERIFIED | `asah_kece` hanya di-fetch; `ds/kemal-data-audit` dan folder `data_science/` di sana tidak diubah |
 | REPO-04 | Struktur repo | P1 | VERIFIED | README bagian 6; path generator disesuaikan (`4125d14`) |
-| REPO-05 | Reproduksi dari environment bersih + CI minimal | P0 | IMPLEMENTED | `.venv` baru dari lock: pipeline dan 153 tes lolos. `.github/workflows/ci.yml` ditulis, **belum pernah berjalan di GitHub** |
+| REPO-05 | Reproduksi dari environment bersih + CI minimal | P0 | VERIFIED | Klon bersih: pipeline 8/8 dan 153 tes lolos (jumlah saat itu). CI GitHub run `48971360135` hijau: job `tes` (175 tes) dan `docker`. Run pertama `48971021374` **gagal** karena selisih numerik 3,4e-5 Linux vs Windows pada skor regresi linear; tes diperbaiki (toleransi hanya untuk regresi linear) |
 
 ## Main Quest (MQ) dan pertanyaan bisnis
 
@@ -77,33 +77,37 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | ID | Tugas | P | Status | Bukti / kendala |
 |---|---|---|---|---|
 | AI-DATA-01 | Inspeksi repo Gen AI (read-only) | P1 | VERIFIED | `Asah_AE` commit 9df1f67; temuan di `docs/integrasi.md` |
-| AI-DATA-02 | Kontrak data dan dataset intent | P1 | IMPLEMENTED | `handoff/GENAI_OKTAVIAN_HANDOFF.md`; "lapor stok habis" 0 contoh, tidak dikarang; kesepakatan Oktavian belum ada |
+| AI-DATA-02 | Kontrak data dan dataset intent | P1 | IMPLEMENTED | `handoff/GENAI_OKTAVIAN_HANDOFF.md`; kesepakatan Oktavian belum ada. Koreksi: Gen AI sudah menambah 80 kalimat `urgent_stockout` di `tools/train_intent.py` (CSV usulan mereka tetap 0) |
 | AI-DATA-03 | Audit duplikat, konsistensi label, kebocoran, ≥ 100 contoh uji | P1 | VERIFIED | `reports/audit_intent.json`; `tests/test_intent_audit.py` (126 contoh uji, kebocoran 0%) |
+| AI-DATA-04 | Usulan `urgent_stockout` sintetis + tantangan beku, divalidasi dengan kode latih Gen AI | P1 | VERIFIED (diusulkan) | `outputs/integration/gen_ai/`, `reports/validasi_urgent_stockout.json`, `tests/test_usulan_urgent_stockout.py` (6 tes). Hasil optimistis; belum ditinjau Gen AI |
+| AI-DATA-05 | Ajukan usulan ke repo Gen AI | P1 | VERIFIED | PR `oktavianprstyd/Asah_AE#1` (hanya file data baru), tidak di-merge. Tahap: disiapkan, divalidasi, diusulkan; belum disepakati/diterima/dipakai |
 
 ## Integrasi (INT)
 
 | ID | Tugas | P | Status | Bukti / kendala |
 |---|---|---|---|---|
 | INT-01 | Inspeksi backend nyata | P0 | VERIFIED | `docs/integrasi.md` |
-| INT-02 | Jalur integrasi paling sederhana yang aman | P1 | IMPLEMENTED | `docs/integrasi.md`; belum diuji di aplikasi berjalan |
-| INT-03 | Metrik konsisten | P0 | VERIFIED | adapter vs `kpi` (tes) |
-| INT-04 | Menu Analitik + kontrol akses | P1 | **BLOCKED** | patch lolos `tsc` dan `git apply --check`; **belum diterapkan** (repo Full-stack). Dashboard belum punya autentikasi sendiri |
+| INT-02 | Jalur integrasi paling sederhana yang aman | P1 | VERIFIED | Klien baca-saja `api_client.py` + adapter; diuji terhadap backend `asah_api` 49a68d6 yang dijalankan lokal (`reports/bukti_integrasi_backend/`) |
+| INT-03 | Metrik konsisten | P0 | VERIFIED | adapter vs `kpi` (tes); live: DS = SQL mandiri = hitungan tangan = Rp1.270.000 (7 item, 6 berharga) |
+| INT-04 | Menu Analitik + kontrol akses | P1 | IMPLEMENTED | PR `Morxidia/asah_frontend#5` (branch `integration/ds-analytics-link`): tsc, build, eslint lolos; dites di browser (KOKI tanpa menu, MANAJEMEN dengan menu). **Belum di-merge/deploy**; dashboard belum punya autentikasi sendiri |
 | INT-05 | Integrasi prediksi | P1 | **BLOCKED** | keluaran siap; butuh keputusan tim dan Full-stack |
-| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | NOT_STARTED | tidak ada PR dibuat; butuh persetujuan |
+| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | VERIFIED | PR `asah_frontend#5` dan `Asah_AE#1` dibuka dari branch baru; tidak ada push ke `main`, tidak ada merge |
+| INT-07 | Klien backend live (env, timeout, retry, skema, pesan error) + halaman Data backend | P0 | VERIFIED | `api_client.py` (12 tes), halaman `backend.py` (tes AppTest pesan error), `scripts/uji_integrasi_backend.py` |
+| INT-08 | Jaringan Docker ke backend host | P1 | VERIFIED | container membaca backend lewat `host.docker.internal`; `SULTAF_API_*` hanya dari environment |
 
 ## QA, deployment, dokumentasi
 
 | ID | Tugas | P | Status | Bukti / kendala |
 |---|---|---|---|---|
-| QA-01 | Tes otomatis | P0 | VERIFIED | 153 tes OK, 12 Des 2026, `.venv` bersih |
+| QA-01 | Tes otomatis | P0 | VERIFIED | 175 tes OK, 12 Des 2026, lokal dan CI |
 | QA-02 | Uji browser | P0 | VERIFIED | Edge 158, LULUS |
 | QA-03 | Pemeriksaan rahasia di diff | P0 | VERIFIED | pemindaian diff staged sebelum commit: tidak ada pola kunci/token/kata sandi |
 | QA-04 | Review mandiri akhir | P1 | IMPLEMENTED | oleh agen yang sama yang menulis kode; **bukan review independen** |
-| QA-05 | CI berjalan di GitHub | P1 | NOT_STARTED | menunggu repo remote |
-| QA-06 | `docker build` | P2 | **BLOCKED** | Docker Desktop mati; isi image diuji lewat salinan minimal, bukan build |
+| QA-05 | CI berjalan di GitHub | P1 | VERIFIED | run `48971360135`: `tes` dan `docker` sukses |
+| QA-06 | `docker build`, jalan, tes di container, uji browser, siklus hidup | P2 | VERIFIED | image 1,08 GB, non-root, sehat; 153 tes di container (jumlah saat itu); `reports/bukti_uji_container/` LULUS; restart/stop/down/up/volume diuji; temuan 404 dijelaskan (perilaku Streamlit) di README 18 |
 | QA-07 | UAT dengan pengguna | P1 | NOT_STARTED | laporan UAT belum ada |
 | DEPLOY-01 | Konfigurasi siap deploy gratis | P2 | IMPLEMENTED | `Dockerfile`, `compose.yaml`, `.env.example` |
-| DEPLOY-02 | Deploy | P1 | **BLOCKED** | butuh persetujuan; tidak ada URL |
+| DEPLOY-02 | Deploy | P1 | **BLOCKED** | Streamlit Community Cloud butuh login GitHub OAuth atas akun pemilik dan izin akses repo privat (langkah pemilik akun); persetujuan supervisor; tidak ada URL. Tidak ada sumber daya berbayar dipakai |
 | DEPLOY-03 | Cek diff sebelum push | P0 | VERIFIED | prosedur dijalankan sebelum tiap commit |
 | DOC-01 | README | P0 | VERIFIED | `README.md` 20 bagian |
 | DOC-02 | Matriks 21 kriteria | P0 | VERIFIED | `docs/asah_checklist.md` |

@@ -5,20 +5,20 @@ mengisi bagian Full-stack dan Gen AI. Semua angka berasal dari data **sintetis/s
 
 ## Untuk "Ringkasan Hasil" (bagian DS, di bawah 250 kata bila digabung)
 
-**Terbukti (pada data simulasi).** Repo Data Science berisi pipeline pembersihan data yang dapat diulang dan dites (153 tes lolos),
+**Terbukti (pada data simulasi).** Repo Data Science berisi pipeline pembersihan data yang dapat diulang dan dites (175 tes lolos, lokal dan di CI GitHub), dijalankan di Docker dan dites di browser,
 dashboard Streamlit enam halaman dengan filter yang konsisten, unggah CSV yang diperbarui dalam sekitar 0,23 detik, dan evaluasi
 prakiraan kebutuhan mingguan. Rata-rata 4 minggu mengalahkan Linear Regression dan Decision Tree pada validasi, sehingga tidak ada
-model ML yang dipasang. Audit data intent menemukan bahwa pemisahan acak membocorkan 12,2% kalimat uji.
+model ML yang dipasang. Audit data intent menemukan bahwa pemisahan acak membocorkan 12,2% kalimat uji. Dashboard membaca data dari backend aplikasi (diuji pada backend lokal berisi data uji fiktif: hasil sama dengan hitungan SQL mandiri).
 
 **Belum terbukti / harapan.** Manfaat bagi Sultaf (hemat waktu belanja, berkurangnya bahan habis) belum bisa diukur karena belum ada data
-transaksi nyata. Dashboard belum tampil di aplikasi web dan belum di-deploy.
+transaksi nyata. Menu Analitik di aplikasi web sudah dibuat dan dites, tetapi PR-nya belum di-merge; dashboard belum di-deploy dan belum ada URL publik.
 
 ## Untuk "Status Akhir vs Project Plan" (Bagian 3)
 
 | Fitur / hasil kerja | Target awal / indikator selesai | Status dan bukti | Perubahan / kendala |
 |---|---|---|---|
 | Model prediksi FR-09 | Minimal 2 model (LR vs DT), MAE/RMSE pada test 20%, alasan pemilihan di README | **Selesai** (data simulasi). `reports/forecast/`, README bagian 13 | Target diubah menjadi kuantitas permintaan belanja karena data stok/pemakaian tidak ada. Tidak ada model ML terpasang karena baseline menang di validasi |
-| Dashboard DS FR-16 | Filter periode, indikator pengeluaran, rekomendasi stok; tertaut di dashboard monitoring | **Sebagian Selesai**. Dashboard lokal: `reports/bukti_uji_browser/` | Belum tertaut/tertanam di aplikasi web dan belum di-deploy (menunggu PR Full-stack dan persetujuan supervisor) |
+| Dashboard DS FR-16 | Filter periode, indikator pengeluaran, rekomendasi stok; tertaut di dashboard monitoring | **Sebagian Selesai**. Dashboard lokal dan Docker: `reports/bukti_uji_browser/`, `reports/bukti_uji_container/`; tautan di web: PR `Morxidia/asah_frontend#5` | PR belum di-merge, dashboard belum di-deploy dan belum punya login (menunggu tinjauan Full-stack, persetujuan supervisor, dan login akun pemilik untuk hosting) |
 | Unggah CSV FR-18 | Grafik terbarui ≤ 5 detik | **Selesai**. Uji browser ~0,23 detik | Hanya pada dashboard lokal |
 | Prediksi di web app FR-17 | Rekomendasi stok tampil di dashboard monitoring | **Belum Selesai**. Keluaran siap: `outputs/integration/estimasi_permintaan_mingguan.json` | Butuh integrasi Full-stack; "stok hampir habis" tak bisa dihitung tanpa data stok |
 | Kamus data FR-12 | Kamus data lengkap | **Selesai**. `reports/data_dictionary.md` | - |
@@ -26,7 +26,7 @@ transaksi nyata. Dashboard belum tampil di aplikasi web dan belum di-deploy.
 
 ## Untuk "Checklist Teknis dan Bukti" (Bagian 4)
 
-Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (16 Terpenuhi, 3 Sebagian, 2 Belum Terpenuhi dari 21).
+Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (16 Terpenuhi, 4 Sebagian, 1 Belum Terpenuhi dari 21).
 
 | LP / jenis quest | List Tech Stack | Status | Lokasi bukti |
 |---|---|---|---|
@@ -39,8 +39,8 @@ Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (1
 | Data Science / Main Quest | Verifikasi data dan hasil (F9) | Terpenuhi | `reports/perbandingan_v1.csv`, `tests/test_kpi_edge.py` |
 | Data Science / Side Quest | Dashboard Streamlit, indikator, filter, pembaruan data (F12-F14) | Terpenuhi | `reports/bukti_uji_browser/hasil.json` |
 | Data Science / Side Quest | Data primer atau dummy berlabel (F15) | Sebagian. Data primer belum ada | README bagian 2 |
-| Data Science / Side Quest | Integrasi dashboard ke web (F16) | Belum Terpenuhi | `integrasi/patches/` (persiapan) |
-| Data Science / Side Quest | Format data dengan Gen AI (F18) | Sebagian | `reports/audit_intent.json` |
+| Data Science / Side Quest | Integrasi dashboard ke web (F16) | Sebagian. Diimplementasi dan dites; PR terbuka, belum di-merge/deploy | PR `Morxidia/asah_frontend#5` |
+| Data Science / Side Quest | Format data dengan Gen AI (F18) | Sebagian. Usulan data disiapkan dan divalidasi; belum disepakati | `reports/audit_intent.json`, PR `oktavianprstyd/Asah_AE#1` |
 | Data Science / Side Quest | Feature engineering, kamus data, split tanpa kebocoran (F19-F21) | Terpenuhi | `reports/audit_kebocoran_fr09.csv`, `reports/data_dictionary.md` |
 | Data Science / Side Quest | Model, uji fitur, uji held-out, perbandingan (F23-F26) | Terpenuhi | `reports/forecast/`, `reports/f24/` |
 | Data Science / Side Quest | Integrasi prediksi ke web (F27) | Belum Terpenuhi | `outputs/integration/estimasi_permintaan_mingguan.json` (persiapan) |

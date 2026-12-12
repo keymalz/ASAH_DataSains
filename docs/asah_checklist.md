@@ -10,7 +10,7 @@ Side Quest F12-F16 (dashboard, 5 butir), F18-F21 (data, 4 butir), F23-F27 (predi
 - **Sebagian**: ada bukti, tetapi ada syarat kriteria yang belum terpenuhi (disebutkan).
 - **Belum Terpenuhi**: bukti belum ada. Bila ada persiapan, ditulis, tetapi tidak dihitung sebagai terpenuhi.
 
-**Hasil: 16 Terpenuhi, 3 Sebagian, 2 Belum Terpenuhi (dari 21).**
+**Hasil: 16 Terpenuhi, 4 Sebagian, 1 Belum Terpenuhi (dari 21).** Perubahan sejak versi awal 12 Des: SQ-05 dari Belum menjadi Sebagian (sudah diimplementasi, dites, PR terbuka; belum di-merge/deploy).
 
 ## Main Quest (wajib)
 
@@ -28,20 +28,20 @@ Side Quest F12-F16 (dashboard, 5 butir), F18-F21 (data, 4 butir), F23-F27 (predi
 
 | ID | Kriteria (ringkas) | Status | Bukti | Yang belum / catatan |
 |---|---|---|---|---|
-| SQ-01 (F12) | Dasbor interaktif Streamlit | Terpenuhi | `dashboard/app.py` + 6 halaman; `tests/test_dashboard_app.py` (10 tes); uji Edge 6 halaman × 1440/768/390 px: `reports/bukti_uji_browser/hasil.json` | Berjalan lokal |
+| SQ-01 (F12) | Dasbor interaktif Streamlit | Terpenuhi | `dashboard/app.py` + 6 halaman (+ halaman Data backend bila diaktifkan); `tests/test_dashboard_app.py` (11 tes); uji Edge 1440/768/390 px: `reports/bukti_uji_browser/hasil.json` dan terhadap container Docker: `reports/bukti_uji_container/hasil.json` | Berjalan lokal dan di container; belum di-deploy |
 | SQ-02 (F13) | Indikator bisnis dan filter yang relevan | Terpenuhi | KPI di Ringkasan; filter tanggal, kategori, bahan, status, urgensi, supplier konsisten antar halaman (dites propagasinya) | - |
-| SQ-03 (F14) | Pembaruan data lewat unggahan atau koneksi | Terpenuhi | Halaman Perbarui data; alur Rp350.000 → Rp460.000, idempoten, batch bermasalah ditolak: `hasil.json` bagian A; ~0,23 detik (FR-18 ≤ 5 s) | Ledger lokal; belum terhubung ke basis data tim |
+| SQ-03 (F14) | Pembaruan data lewat unggahan atau koneksi | Terpenuhi | Halaman Perbarui data; alur Rp350.000 → Rp460.000, idempoten, batch bermasalah ditolak: `hasil.json` bagian A; ~0,23 detik (FR-18 ≤ 5 s) | Unggahan ke ledger lokal, plus koneksi baca ke backend (halaman Data backend). Koneksi diuji terhadap backend **lokal** berisi data uji fiktif (`reports/bukti_integrasi_backend/`: Rp1.270.000, 7 item, sama dengan SQL mandiri); belum terhadap backend tim yang di-deploy |
 | SQ-04 (F15) | Utamakan data primer; bila tidak ada, dummy/publik yang sesuai | **Sebagian** | Data dummy berlabel di dataset, README, dan UI; jalur impor data asli siap (`client_import.py`, `tests/test_client_import.py`) | Data primer Sultaf belum diterima |
-| SQ-05 (F16) | Integrasikan dasbor ke aplikasi web bersama Full-stack | **Belum Terpenuhi** | Persiapan saja: `integrasi/patches/frontend-menu-analitik.patch` (lolos `tsc`, bisa diterapkan), `docs/integrasi.md` | Patch belum diterapkan di repo Full-stack, dashboard belum di-deploy, tidak ada URL |
+| SQ-05 (F16) | Integrasikan dasbor ke aplikasi web bersama Full-stack | **Sebagian** | Diimplementasi di branch `integration/ds-analytics-link`, PR [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5): `tsc -b`, build, eslint lolos; dites di browser dengan API lokal (KOKI tanpa menu, MANAJEMEN melihat menu dan tombol membuka dashboard). Cadangan: `integrasi/patches/` | **Belum di-merge** (menunggu tinjauan Full-stack), **belum di-deploy**, tidak ada URL publik; dashboard belum punya login sendiri |
 
 ## Side Quest: data
 
 | ID | Kriteria (ringkas) | Status | Bukti | Yang belum / catatan |
 |---|---|---|---|---|
-| SQ-06 (F18) | Menyepakati kebutuhan dan format data dengan Gen AI; label dummy jelas dengan sumber dan batasan | **Sebagian** | `handoff/GENAI_OKTAVIAN_HANDOFF.md`, `reports/audit_intent.json`, label sintetis di data (`is_synthetic`) | Kesepakatan tertulis dengan Oktavian belum tercatat; pemetaan intent masih usulan |
+| SQ-06 (F18) | Menyepakati kebutuhan dan format data dengan Gen AI; label dummy jelas dengan sumber dan batasan | **Sebagian** | `handoff/GENAI_OKTAVIAN_HANDOFF.md`, `reports/audit_intent.json`, label sintetis di data (`is_synthetic`); usulan `urgent_stockout` (60 kalimat + tantangan beku 40) divalidasi dengan kode latih Gen AI (`reports/validasi_urgent_stockout.json`) dan diajukan sebagai PR [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1) | Tahap: disiapkan, divalidasi, diusulkan. **Belum** disepakati, diterima, atau dipakai Gen AI; kesepakatan tertulis dengan Oktavian belum tercatat. Hasil validasi sintetis dan optimistis |
 | SQ-07 (F19) | Pelabelan, transformasi, feature engineering | Terpenuhi | Fitur kausal FR-09 (`src/sultaf_ds/outputs.py`, `fr09_loader.py` allowlist), `intent_berlabel.csv` | - |
 | SQ-08 (F20) | Kamus data | Terpenuhi | `reports/data_dictionary.md` / `.csv`; tes kamus ledger | - |
-| SQ-09 (F21) | Pembagian train/test yang sesuai dan mencegah kebocoran | Terpenuhi | Split kronologis `outputs/fr09/`, `reports/audit_kebocoran_fr09.csv`, `tests/test_forecasting.py` (mengubah target test ×10 tidak mengubah pemilihan); usulan split intent bebas kebocoran `reports/audit_intent.json` | Split intent adalah usulan untuk Gen AI |
+| SQ-09 (F21) | Pembagian train/test yang sesuai dan mencegah kebocoran | Terpenuhi | Split kronologis `outputs/fr09/`, `reports/audit_kebocoran_fr09.csv`, `tests/test_forecasting.py` (mengubah target test ×10 tidak mengubah pemilihan); usulan split intent bebas kebocoran `reports/audit_intent.json`; split intent Gen AI sendiri diaudit: 0 dari 130 kalimat uji berkerangka sama dengan data latih | Split intent adalah usulan; kasus tantangan beku `urgent_stockout` dijaga di luar latih untuk Gen AI |
 
 ## Side Quest: prediktif
 

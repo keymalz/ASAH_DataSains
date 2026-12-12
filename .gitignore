@@ -9,3 +9,10 @@ data/processed/client/
 
 # Zip paket handoff dibangun ulang dari scripts/build_paket_ai_engineer.py
 handoff/*.zip
+
+# Konfigurasi lokal dan rahasia
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.claude/

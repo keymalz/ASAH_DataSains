@@ -6,6 +6,9 @@
 !dashboard
 !data/processed
 !data/simulation
+!outputs/fr09/fr09_kuantitas_mingguan.csv
+!reports/forecast
+!reports/qa_summary.json
 **/__pycache__
 **/*.pyc
 .streamlit/secrets.toml

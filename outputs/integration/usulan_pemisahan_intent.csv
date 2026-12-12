@@ -1,0 +1,579 @@
+text,label,bagian
+tolong buatin daftar belanja buat teh adeni 15 porsi,buat_draft_belanja,latih
+komposisi falafel buat 15 porsi apa aja,tanya_resep,latih
+siapin list bahan nasi kabsah ayam buat 10 orang,buat_draft_belanja,uji
+"shawarma ayam 10 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+bumbu kofta daging apa aja ya,tanya_resep,uji
+Berapa harga potato di indogrosir,cek_harga,latih
+toko yang jual terung sama kismis hitam sekaligus,cari_toko,latih
+bikin nasi mandhi kambing 10 pax dong list belanjanya,buat_draft_belanja,uji
+komposisi nasi biryani kambing buat 60 porsi apa aja,tanya_resep,latih
+draft belanja tabbouleh 60 porsi ya,buat_draft_belanja,latih
+"besok ada pesanan gulai kambing 100 porsi, belanja apa aja?",buat_draft_belanja,latih
+kpol ijo ready gak?,cek_ketersediaan,latih
+cengek ready gak?,cek_ketersediaan,uji
+pesenan Baba Ganoush 25porsi bikinin draftnya,buat_draft_belanja,latih
+takaran Tahini di shawarma ayam berapa,tanya_resep,uji
+Telur ayam ready gak?,cek_ketersediaan,latih
+cek ketersediaan margarin dong,cek_ketersediaan,uji
+"Gulai Kambing 20 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+"mau masak tabbouleh 20 porsi, butuh beli apa",buat_draft_belanja,latih
+takaran jeruk pecel di Fattoush berapa,tanya_resep,latih
+rekomendasi tempat beli mrico ireng,cari_toko,uji
+brp sih beras panjang di Giwangan skrg,cek_harga,uji
+Baba Gnoush pake bahan apa aja?,tanya_resep,latih
+"Catering 20 porsi nasi mandhi ayam, hitungin bahannya",buat_draft_belanja,latih
+"eh salah, 20 porsi",ubah_porsi,latih
+toko yang jual pasta wijen di jogja apa aja,cari_toko,uji
+toko yang jual bubuk cabe sama beras panjang sekaligus,cari_toko,latih
+TABBOULEHNYA JADI 30 PORSI BUKAN YG TADI,ubah_porsi,uji
+"eh salah, 40 porsi",ubah_porsi,latih
+brp sih mentega samin di Kranggan skrg,cek_harga,uji
+apa sal tersedia minggu ini,cek_ketersediaan,latih
+bumbu kopi arab (qahwa) apa aja ya,tanya_resep,latih
+harga daun mentol sekarang berapa?,cek_harga,latih
+zatar ready gak?,cek_ketersediaan,latih
+toko yang jual Bumbu baharat di jogja apa aja,cari_toko,uji
+tolong buatin daftar belanja buat Martabak Mutabbak 15 porsi,buat_draft_belanja,latih
+harga uyah naik ngak dibanding minggu lalu,cek_harga,latih
+siapin list bahan nasi biryani kambing buat 100 orang,buat_draft_belanja,uji
+fattoush pake bahan apa aja?,tanya_resep,latih
+tolong buatin daftar belanja buat kebab daging sapi 100 porsi,buat_draft_belanja,latih
+harga Bawan putih naik nggak dibanding minggu lalu,cek_harga,latih
+Susu cair lagi kosong nggak di deket resto,cek_ketersediaan,latih
+supplier jintan terdekat dari resto,cari_toko,latih
+"besok ada pesanan Nasi Mandhi Ayam 40 porsi, belanja apa aja?",buat_draft_belanja,latih
+Kopi arab di Kranggan ada stok ga?,cek_ketersediaan,latih
+Wijen putih per kilo brp ya,cek_harga,latih
+"order 50 porsi baba ganoush buat acara, tolong list belanja",buat_draft_belanja,uji
+Takaran ayam di gula kambing berapa,tanya_resep,latih
+cek harga Minyak goreng minggu ini,cek_harga,latih
+resep standar Roti Maryam gimana,tanya_resep,latih
+berapa harga black lime di Kranggan,cek_harga,latih
+brp sih Cabai bubuk di Indorosir skrg,cek_harga,uji
+Kranggan masih jual selada keriting ga,cek_ketersediaan,latih
+draft belanja Kofta Daging 100 porsi ya,buat_draft_belanja,latih
+"mau masak teh adeni 30 porsi, butuh beli apa",buat_draft_belanja,latih
+jam berapa resto buka besok?,di_luar_topik,uji
+apa kapulogo ijo tersedia minggu ini,cek_ketersediaan,latih
+nasi biryani kambingnya jadi 5 porsi bukan yg tadi,ubah_porsi,latih
+berapa harga cabai merah di Kranggan,cek_harga,latih
+hitung belanjaan Teh Adeni untuk 10 porsi,buat_draft_belanja,latih
+komposisi kebab daging sapi buat 20 porsi apa aja,tanya_resep,latih
+porsinya ganti jadi 25 aja,ubah_porsi,latih
+hargatermurah Pala biji dimana ya,cek_harga,latih
+rekomendasi tempat beli turmeric,cari_toko,latih
+tolong bikinin caption promo nasi kebuli kambing,di_luar_topik,uji
+mentega samin lagi mahal ga?,cek_harga,latih
+bumbu Martabak Mutabbak apa aja ya,tanya_resep,latih
+berapa harga coriander seed di deket resto,cek_harga,latih
+cek ketersediaan bawput dong,cek_ketersediaan,uji
+"kulkas dapur suhunya 10 derajat, aman?",di_luar_topik,latih
+"besok ada pesanan Kopi Arab (Qahwa) 40 porsi, belanja apa aja?",buat_draft_belanja,latih
+toko yang jual black seed sama salt sekaligus,cari_toko,latih
+harga jeruk kering sekarang berapa?,cek_harga,latih
+"mau masak nasi biryani kambing 20 porsi, butuh beli apa",buat_draft_belanja,latih
+"maraq kambing 30 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+harga adas bintang naik nggak dibanding minggu lalu,cek_harga,uji
+harga termurah black lime dimana ya,cek_harga,latih
+tambah porsinya jadi 60,ubah_porsi,latih
+rekap kebutuhan bahan Kofta Daging sama roti maryam masing2 100 porsi,buat_draft_belanja,latih
+Rekomendasi tempat beli eggs,cari_toko,latih
+bikin Baba Ganoush 10 pax dong list belanjanya,buat_draft_belanja,latih
+porsinya ganti jadi 100 aja,ubah_porsi,latih
+Nasi Biryani Kambing pakai beras lokal berapa gram,tanya_resep,uji
+harga termurah beras india dimana ya,cek_harga,latih
+berapa omzet nasi biryani kambing bulan ini,di_luar_topik,uji
+tolong buatin daftar belanja buat falafel 100 porsi,buat_draft_belanja,latih
+pesenan nasi kebuli kambing 5porsi bikinin draftnya,buat_draft_belanja,latih
+Harga air mawar sekarang brp?,cek_harga,latih
+air bunga mawar biasanya ada di toko arab ga?,cari_toko,latih
+beli Za'atar dimana yg deket?,cari_toko,latih
+HARGA SELADA NAIK NGGAK DIBANDING MINGGU LALU,cek_harga,latih
+martabak mutabbak pake bahan apa aja?,tanya_resep,latih
+Foto menu nasi mandhi ayam buat instagram dong,di_luar_topik,latih
+"Cabai rawit 1,5 kg kira2 habis berapa duit",cek_harga,latih
+"order 15 porsi Nasi Kabsah Ayam buat acara, tolong list belanja",buat_draft_belanja,uji
+Sumac lagi mahal ga?,cek_harga,uji
+draft belanja shawama ayam 30 porsi ya,buat_draft_belanja,latih
+komposisi Roti Maryam buat 60 porsi apa aja,tanya_resep,uji
+supplier Paprika bubuk terdekat dari resto,cari_toko,latih
+toat merah lagi mahal ga?,cek_harga,latih
+pesenan Shawarma Ayam 5porsi bikinin draftnya,buat_draft_belanja,uji
+takaran kunyit ira di hummus berapa,tanya_resep,latih
+apa ayam negeri tersedia minggu ini,cek_ketersediaan,uji
+di mana bisa dapet bumbu kebuli instan grosran,cari_toko,latih
+shawarma ayam pakai kurma sukari berapa gram,tanya_resep,latih
+Jintan putih biasanya ada di toko arab ga?,cari_toko,uji
+kofta daging laku berapa porsi kemarin,di_luar_topik,latih
+hitung belanjaan Falafel untuk 15 porsi,buat_draft_belanja,latih
+"KULKAS DAPUR SUHUNYA 10 DERAJAT, AMAN?",di_luar_topik,latih
+harga terung sekarang berapa?,cek_harga,latih
+resep standar Falfel gimana,tanya_resep,latih
+Kebab daging sapi pake bahan apa aja?,tanya_resep,latih
+tolong buatin daftar belanja buat Kopi Arab (Qahw) 50 porsi,buat_draft_belanja,latih
+cek ketersediaan safron dong,cek_ketersediaan,uji
+pelanggan komplain Nasi Biryani Kambing keasinan,di_luar_topik,latih
+cariin toko Jahe yang murah,cari_toko,latih
+stok Sumac masihada?,cek_ketersediaan,latih
+"besok ada pesanan kofta daging 25 porsi, belanja apa aja?",buat_draft_belanja,latih
+shift 50 orang besok siapa aja,di_luar_topik,latih
+"Falafel 60 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+Harga dates naik nggak dibanding minggu lalu,cek_harga,latih
+brp sih jahe emprit di Giwangan skrg,cek_harga,uji
+harga termurah jahe emprit dimana ya,cek_harga,latih
+daging di Demangan ada stok ga?,cek_ketersediaan,latih
+tolong rekap absensi karyawan,di_luar_topik,latih
+nasi biryani kambing pake bahan apa aja?,tanya_resep,latih
+minyak zaitun extra virgin di pasar ada stok ga?,cek_ketersediaan,latih
+tambah porsinya jadi 5,ubah_porsi,latih
+review Maraq Kambing di gofood jelek nih,di_luar_topik,latih
+draft belanja baba ganoush 60 porsi ya,buat_draft_belanja,latih
+"mau masak Martabak Mutabbak 40 porsi, butuh beli apa",buat_draft_belanja,latih
+di mana bisa dapt tomato grosiran,cari_toko,latih
+berapa omzet kebab daging sapi bulan ini,di_luar_topik,uji
+rekomendasi tempat beli bumbu kebuli instan,cari_toko,latih
+bikin hummus 15 pax dong list belanjanya,buat_draft_belanja,latih
+kurangin ke 25 porsi,ubah_porsi,latih
+bubuk cabe ready gak?,cek_ketersediaan,latih
+cariin toko nipis yang murah,cari_toko,latih
+ada promo gofood ga,di_luar_topik,latih
+Roti maryam pakai lettuce berapa gram,tanya_resep,latih
+kapan meeting evaluasi?,di_luar_topik,uji
+TOKO YANG JUAL JERUK LEMON DI JOGJA APA AJA,cari_toko,uji
+cek harga mint minggu ini,cek_harga,latih
+lumi lagi mahal ga?,cek_harga,latih
+hitung belanjaan Shawarma Ayam untuk 50 porsi,buat_draft_belanja,latih
+komposisi maraq kambing buat 50 porsi apa aja,tanya_resep,latih
+Yoghurt lagi kosong nggak di giwangan,cek_ketersediaan,latih
+berapa harga kismis hitam di dket resto,cek_harga,latih
+Falafel pakai ayam potong berapa gram,tanya_resep,latih
+harga mentega tawar naik nggak dibanding minggu lalu,cek_harga,latih
+resep standar shawarma ayam gimana,tanya_resep,latih
+Beras putih per kilo brp ya,cek_harga,latih
+rekap kebutuhan bahan tabbouleh sama baba ganoush masing2 15 porsi,buat_draft_belanja,latih
+tambah porsinya jadi 50,ubah_porsi,latih
+bikin Kofta Daging 25 pax dong list belanjanya,buat_draft_belanja,latih
+BRP SIH TIMUN DI KRANGGAN SKRG,cek_harga,uji
+Harga termurah kopi arabi dimana ya,cek_harga,latih
+Kranggan masih jual selai wijen ga,cek_ketersediaan,latih
+cek ketersediaan minyak dong,cek_ketersediaan,uji
+cek harga Tomat minggu ini,cek_harga,latih
+toko yang jual Minyak samin di jogja apa aja,cari_toko,uji
+apa daun mentol tersedia minggu ini,cek_ketersediaan,latih
+beli nutmeg dimana yang deket?,cari_toko,latih
+"maraq kambing 30 porsi, gramasi belanjanya brp?",buat_draft_belanja,uji
+Cuaca jogja hari ini gimana,di_luar_topik,latih
+harga eggs naik nggak dibanding minggu lalu,cek_harga,latih
+toko yg jual migor sama kayu manis sekaligus,cari_toko,latih
+takaran pudina di nasi kebuli kambing berapa,tanya_resep,latih
+Draft belana falafel 15 porsi ya,buat_draft_belanja,uji
+Roti pita per kilo brp ya,cek_harga,latih
+Demangan masih jual Kacang arab ga,cek_ketersediaan,latih
+Demangan masih jual Tahini ga,cek_ketersediaan,latih
+porsinya ganti jadi 30 aja,ubah_porsi,latih
+ubah jadi 15 porsi,ubah_porsi,uji
+"yang tadi dobel ya, jadi 25 porsi",ubah_porsi,latih
+hitung belanjaan nasi mandhi kambing untuk 100 porsi,buat_draft_belanja,latih
+berapa harga zaatar di Beringharjo,cek_harga,latih
+draft belanja nasi zurbian kambing 100 porsi ya,buat_draft_belanja,latih
+bumbu kebuli instan lagi mahal ga?,cek_harga,latih
+Nasi Mandhi Kambing paai pita bread berapa gram,tanya_resep,latih
+Baba Ganoushnya jadi 15 porsi bukan yang tadi,ubah_porsi,latih
+pesenan kofta daging 40porsi bikinin draftnya,buat_draft_belanja,latih
+beli iga kambing dimana yang deket?,cari_toko,latih
+terung lagi kosong nggak di toko arab,cek_ketersediaan,latih
+cariin toko cardamom yang murah,cari_toko,latih
+HABBAT LAGI KOSONG NGGAK DI DEKET RESTO,cek_ketersediaan,latih
+pasar masih jual kismis hitam ga,cek_ketersediaan,latih
+"besok ada pesanan nasi mandhi kambing 25 porsi, belanja apa aja?",buat_draft_belanja,latih
+"kopi arab (qahwa) 100 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+hitung belanjaan Kofta Daging untuk 15 porsi,buat_draft_belanja,latih
+Hitung belanjaa shawarma ayam untuk 15 porsi,buat_draft_belanja,latih
+UBAH JADI 5 PORSI,ubah_porsi,uji
+"mau masak kebab daging sapi 50 porsi, butuh beli apa",buat_draft_belanja,latih
+cuin ready gak?,cek_ketersediaan,latih
+Brp sih cengek didemangan skrg,cek_harga,uji
+siapin list bahan nasi kebuli kambing buat 100 orang,buat_draft_belanja,uji
+beli roti kebab dimana yang deket?,cari_toko,latih
+berapa harga beras panjang di Super Indo,cek_harga,latih
+tolong buatin daftar belanja buat nasi kebuli kambing 20 porsi,buat_draft_belanja,latih
+jalan ke Beringharjo macet ga,di_luar_topik,latih
+besok aku izin ya,di_luar_topik,latih
+harga jeruk lemon sekarang berapa?,cek_harga,latih
+Supplier pudina terdekat dari resto,cari_toko,latih
+Lemon 2 liter kira2 habis berapa duit,cek_harga,latih
+stok kismis hitam masih ada?,cek_ketersediaan,latih
+komposisi nasi zurbian kambing buat 40 porsi apa aa,tanya_resep,latih
+di mana bisa dapet Paprika bubuk grosiran,cari_toko,latih
+"order 15 porsi teh adeni buat acara, tolong list belanja",buat_draft_belanja,uji
+"besok ada pesanan nasi kabsah ayam 100 porsi, belanja apa aja?",buat_draft_belanja,latih
+kurangin ke 20 porsi,ubah_porsi,latih
+Paprika bubuk lagi kosong nggak di deke resto,cek_ketersediaan,latih
+"catering 60 porsi baba ganoush, hitungin bahannya",buat_draft_belanja,latih
+rekap kebutuhan bahan tabbouleh sama shawarma ayam masing2 10 porsi,buat_draft_belanja,latih
+rekap kebutuhan bahan maraq kambing sama shawarma ayam masing2 60 porsi,buat_draft_belanja,latih
+"FALAFEL 50 PORSI, GRAMASI BELANJANYA BERAPA?",buat_draft_belanja,latih
+cariin toko bawang puteh yang murah,cari_toko,latih
+cariin toko garlic yang murah,cari_toko,latih
+supplier minyak samn onta terdekat dari resto,cari_toko,latih
+"besok ada pesanan fattoush 15 porsi, belanja apa aja?",buat_draft_belanja,latih
+Zatar ready gak?,cek_ketersediaan,latih
+beli black tea dimana yang deket?,cari_toko,latih
+harga sesame naik nggak dibanding minggu lalu,cek_harga,uji
+bumbu roti maryam apa ja ya,tanya_resep,latih
+Daging kambing biasanya ada di Pamella ga?,cari_toko,uji
+review Martabak Mutabbak di gofood jelek nih,di_luar_topik,latih
+supplier nasi basmati terdekat dari resto,cari_toko,latih
+harga termurah kayu manis dimana ya,cek_harga,latih
+Tabboulehnya jadi 15 porsi bukan yang tadi,ubah_porsi,uji
+cek ketersediaan Sumac dong,cek_ketersediaan,uji
+foto menu nasi zurbian kambing buat instagram dong,di_luar_topik,latih
+"besok ada pesanan Martabak Mutabbak 100 porsi, belanja apa aja?",buat_draft_belanja,latih
+toko yg jual santan kara sama Beras basmati sekaligus,cari_toko,latih
+rekap kebutuhan bahan kofta daging sama nasi kebuli kambing masing2 15 porsi,buat_draft_belanja,latih
+di mana bisa dapet kapol ijo grosiran,cari_toko,latih
+estimasi biaya jeruk kering 100 g,cek_harga,latih
+siapin list bahan Nasi Mandhi Kambing buat 20 orang,buat_draft_belanja,uji
+resep standar Nasi Biryani Kambing gimana,tanya_resep,latih
+bikin Fattoush 60 pax dong list belanjanya,buat_draft_belanja,latih
+draft belanja roti maryam 20 porsi ya,buat_draft_belanja,latih
+apa brambang tersedia minggu ini,cek_ketersediaan,latih
+Harga beras basmati sekarang brp?,cek_harga,latih
+Falafel pake bahan apa aja?,tanya_resep,latih
+bawput lagi mahal ga?,cek_harga,latih
+stok carrot masih ada?,cek_ketersediaan,latih
+ubah jadi 30 porsi,ubah_porsi,uji
+takaran olive oil di nasi biryani kambing berapa,tanya_resep,uji
+cek ketersediaan beras panjang dong,cek_ketersediaan,uji
+tambah porsinya jadi 100,ubah_porsi,latih
+"yang tadi dobl ya, jadi 20 porsi",ubah_porsi,latih
+"order 15 porsi Maraq Kambing buat acara, tolong list belanja",buat_draft_belanja,uji
+Pamella masih jual Paprika bubuk ga,cek_ketersediaan,latih
+bumbu gulai kambing apa aja ya,tanya_resep,uji
+Lemon lagi kosong nggak di pasar,cek_ketersediaan,latih
+GAJI BULAN INI KAPAN CAIR,di_luar_topik,uji
+tolong buatin daftar belanja buat tabbouleh 10 porsi,buat_draft_belanja,latih
+Takaran daging giling di kofta daging berapa,tanya_resep,latih
+dalchini biasanya ada di toko arab ga?,cari_toko,latih
+harga telur sekarang berapa?,cek_harga,latih
+"besok ada pesanan Baba Ganoush 15 porsi, belnja apa aja?",buat_draft_belanja,latih
+cek harga Ketumbar bubuk minggu ini,cek_harga,latih
+Kapulaga lokal 5 kilo kira2 habis berapa duit,cek_harga,latih
+toko yang jual sapi di jogja apa aja,cari_toko,uji
+hummus pake bahan apa aja?,tanya_resep,latih
+bikin asi biryani kambing 5 pax dong list belanjanya,buat_draft_belanja,uji
+cek harga minyak samin onta mnggu ini,cek_harga,latih
+siapin list bahan Gulai Kambing buat 15 orang,buat_draft_belanja,uji
+apa ayam potong tersedia minggu ini,cek_ketersediaan,uji
+bikin nasi kebuli kambing 25 pax dong list belanjanya,buat_draft_belanja,uji
+komposisi nasi biryan kambing buat 30 porsi apa aja,tanya_resep,latih
+toko yang jual margarin di jogja apa aja,cari_toko,uji
+supplier kunir bubuk terdekat dari resto,cari_toko,latih
+Stok kurkuma masih ada?,cek_ketersediaan,latih
+beli jinten dimana yang deket?,cari_toko,latih
+safron biasanya ada di Super Indo ga?,cari_toko,uji
+kompor nomor 40 mati,di_luar_topik,uji
+"catering 15 porsi baba ganoush, hitungin bahannya",buat_draft_belanja,latih
+cek harga Bumbu baharat minggu ini,cek_harga,latih
+hitung belanjaan Martabak Mutabbak untuk 20 porsi,buat_draft_belanja,latih
+"mau masak nasi biryani kambing 15 porsi, butuh beli apa",buat_draft_belanja,latih
+Tolong buatin daftar belanja buat tabbuleh 20 porsi,buat_draft_belanja,latih
+pesenan Nasi Kebuli Kambing 15porsi bikinin draftnya,buat_draft_belanja,latih
+gaji bulan ini kapan cair,di_luar_topik,uji
+beli kayu manis dimana yg deket?,cari_toko,latih
+ayam di Giwangan ada stok ga?,cek_ketersediaan,latih
+berapa harga Yoghurt plain di pasar,cek_harga,uji
+roti kebab di Super Indo ada stok ga?,cek_ketersediaan,latih
+falafel pake bahn apa aja?,tanya_resep,latih
+jinta hitam di toko arab ada stok ga?,cek_ketersediaan,latih
+"nasi mandhi ayam 100 porsi, gramasi belanjanya berapa?",buat_draft_belanja,uji
+hummus pakai kayumanis berapa gram,tanya_resep,uji
+roti arab biasanya ada di Kranggan ga?,cari_toko,latih
+rekap kebutuhan bahan kebab daging sapi sama nasi biryani kambing masing2 15 porsi,buat_draft_belanja,latih
+Takaran cabe bubuk di martabak mutabbak berapa,tanya_resep,latih
+estimasi biaya Lemon 1/2 kilo,cek_harga,latih
+apa Tepung terigu tersedia minggu ini,cek_ketersediaan,uji
+kompor nomor 20 mati,di_luar_topik,uji
+brp sih paprika powder di deket resto skrg,cek_harga,uji
+"mau masak nasi zurbian kambing 60 porsi, butuh beli apa",buat_draft_belanja,latih
+harga termurah Terong ungu dimana ya,cek_harga,latih
+bumbu keuli instan 1/2 kilo kira2 habis brp duit,cek_harga,latih
+harga eggplant naik nggak dibanding minggu lalu,cek_harga,latih
+"catering 50 porsi nasi kabsah ayam, hitungin bahannya",buat_draft_belanja,latih
+cek harga Minyak zaitun minggu ini,cek_harga,latih
+pasar buka jam berapa?,di_luar_topik,latih
+"catering 40 porsi Shawarma Ayam, hitungin bahannya",buat_draft_belanja,latih
+rekomndasi tempat beli yoghurt,cari_toko,latih
+siapin list bahan gulai kambing buat 30 orang,buat_draft_belanja,uji
+hitung belanjaan Martabak Mutabbak untuk 15 porsi,buat_draft_belanja,latih
+Falafel laku berapa porsi kemarin,di_luar_topik,latih
+kopi arab (qahwa) pakai mentimun berapa gram,tanya_resep,uji
+ubah jadi 40 porsi,ubah_porsi,uji
+cariin toko kurma sukari yang murah,cari_toko,latih
+komposisi nasi kebuli kambing buat 10 porsi apa aja,tanya_resep,latih
+komposisi maraq kambing buat 5 porsi apa aja,tanya_resep,latih
+harga termurah cengek dimana ya,cek_harga,latih
+cuaca jogja hari ini gimana,di_luar_topik,latih
+ghee 100 g kira2 habis berapa duit,cek_harga,latih
+rekap kebutuhan bahan martabak mutabbak sama teh aeni masing2 20 porsi,buat_draft_belanja,latih
+draft belanja nasi mandhi ayam 60 porsi ya,buat_draft_belanja,latih
+ubah jadi 5 porsi,ubah_porsi,uji
+sesame biasanya ada di Super Indo ga?,cari_toko,latih
+"yg tadi dobel ya, jadi 5 porsi",ubah_porsi,latih
+toko yang jual nipis sama kopi arabi sekaligus,cari_toko,latih
+harga termurah migor dimana ya,cek_harga,latih
+pesenan shawarma ayam 15porsi bikinin draftnya,buat_draft_belanja,uji
+Bikin nasi kebuli kambing 5 pax dong list belanjanya,buat_draft_belanja,uji
+beli cumin dimana yang deket?,cari_toko,latih
+"order 15 porsi Tabbouleh buat acara, tolong list belanja",buat_draft_belanja,uji
+"catering 60 porsi Martabak Mutabbak, hitungin bahannya",buat_draft_belanja,latih
+oke siap,di_luar_topik,latih
+bumbu kebuli instan biasanya ada di Demangan ga?,cari_toko,uji
+resep standar Nasi Kebuli Kambing gimana,tanya_resep,latih
+Makasih ya,di_luar_topik,latih
+supplier hel terdekat dari resto,cari_toko,uji
+"eh salah, 15 porsi",ubah_porsi,latih
+siapin list bahan martabak mutabbak buat 40 orang,buat_draft_belanja,uji
+Cabai merah besar lagi mahal ga?,cek_harga,latih
+adas bintang per kilo brp ya,cek_harga,latih
+harga jae naik nggak dibnding minggu lalu,cek_harga,latih
+"catering 15 porsi nasi biryani kambing, hitungin bahannya",buat_draft_belanja,latih
+cekharga tumbar bubuk minggu ini,cek_harga,latih
+"mau maak falafel 20 porsi, butuh beli apa",buat_draft_belanja,uji
+harga cabe rawit naik nggak dibanding minggu lalu,cek_harga,latih
+"besok ada pesananmartabak mutabbak 30 porsi, belanja apa aja?",buat_draft_belanja,latih
+di mana bisa dapet rose water grosiran,cari_toko,latih
+"yang tadi dobel ya, jadi 60 porsi",ubah_porsi,latih
+rekomendasi tempat beli black lime,cari_toko,latih
+"catering 15 porsi Teh Adeni, hitungin bahannya",buat_draft_belanja,latih
+halo,di_luar_topik,latih
+estimasi biaya jinten 250 gram,cek_harga,uji
+rekomendasi tempat beli Pala biji,cari_toko,latih
+"besok ada pesanan Nasi Zurbian Kambing 50 porsi, belanja apa aja?",buat_draft_belanja,latih
+Bawang bombay di Super Indo ada stok ga?,cek_ketersediaan,latih
+kapulaga putih lagi mahal ga?,cek_harga,uji
+siapin list bahan Nasi Kabsh Ayam buat 100 orang,buat_draft_belanja,uji
+criin toko jintan hitam yang murah,cari_toko,uji
+supplier sapi terdekat dari resto,cari_toko,latih
+cek ketersediaan cinnamon dong,cek_ketersediaan,uji
+Susu cair ready gak?,cek_ketersediaan,latih
+pesenan nasi zurbian kambing 20porsi bikinin draftnya,buat_draft_belanja,latih
+estimasi biaya biji pala 100 g,cek_harga,latih
+shift 60 orang besok siapa aja,di_luar_topik,latih
+harga ghee sekarang berapa?,cek_harga,latih
+harga termurah black tea dimana ya,cek_harga,latih
+"Nasi Kabsah Ayam 25 porsi, gramasi belanjanya brp?",buat_draft_belanja,latih
+minyak samin onta ready gk?,cek_ketersediaan,latih
+pesenan kebab daging sapi 10porsi bikinin draftnya,buat_draft_belanja,latih
+Mirota maih jual zafaran ga,cek_ketersediaan,latih
+Saffron per kilo brp ya,cek_harga,latih
+"mau masak Martabak Mutabbak 60 porsi, butuh beli apa",buat_draft_belanja,latih
+cek ketersediaan jahe emprit dong,cek_ketersediaan,uji
+draft belanja tabbouleh 10 porsi ya,buat_draft_belanja,latih
+rekap kebutuhan bahan falafel sama nasi mandhi kambing masing2 5 porsi,buat_draft_belanja,latih
+"besok ada pesanan shawarma ayam 20 porsi, belanja apa aja?",buat_draft_belanja,latih
+takaran ketumbar di Nasi Mandhi Ayam berapa,tanya_resep,uji
+nasi mandhi kambing pakai bawmer berapa gram,tanya_resep,latih
+"yang tai dobel ya, jadi 50 porsi",ubah_porsi,latih
+rekap kebutuhan bahan kopi arab (qahwa) sama baba ganoush masing2 100 porsi,buat_draft_belanja,latih
+ubah jadi 100 porsi,ubah_porsi,uji
+"catering 20 porsi kebab dagig sapi, hitungin bahannya",buat_draft_belanja,latih
+NASI KEBULI KAMBINGNYA JADI 40 PORSI BUKAN YG TADI,ubah_porsi,uji
+Kurangin ke 100 porsi,ubah_porsi,latih
+estimasi biaya gula putih 5 kilo,cek_harga,latih
+harga Bawang merah sekarang brp?,cek_harga,latih
+margarin biasanya ada di toko arab ga?,cari_toko,uji
+estimasi biaya kayumanis 250 gram,cek_harga,uji
+"catering 5 porsi teh adeni, hitungin bahannya",buat_draft_belanja,latih
+Lombok rawit lagi ksong nggak di beringharjo,cek_ketersediaan,latih
+estimasi biaya cinnamon 100 g,cek_harga,latih
+resep standar Nasi Kabsah Ayam gimana,tanya_resep,latih
+kurangin ke 60 porsi,ubah_porsi,latih
+bumbu kabsah per kilo brp ya,cek_harga,uji
+parkir di Demangan susah ga,di_luar_topik,latih
+"eh salah, 5 porsi",ubah_porsi,latih
+di mana bisa dapet kapulogo grosiran,cari_toko,latih
+bumbu nasi kebuli kambing apa aja ya,tanya_resep,latih
+"order 15 porsi nasi mandhi ayam buat acara, tolong list belanja",buat_draft_belanja,uji
+toko yang jual santan kelapa sama Kismis sekaligus,cari_toko,latih
+printer dapur rusak,di_luar_topik,latih
+toko yang jual Timun sama kunyit sekaligus,cari_toko,latih
+iga kambing lagi kosong nggak di Demangan,cek_ketersediaan,latih
+cariin toko santan kelapa yang murah,cari_toko,latih
+bikin Kofta Daging 50 pax dong list belanjana,buat_draft_belanja,latih
+APA SAMIN TERSEDIA MINGGU INI,cek_ketersediaan,uji
+"yang tadi dobel ya, jadi 10 porsi",ubah_porsi,latih
+Peterseli 2 liter kira2 habis berapa duit,cek_harga,latih
+Di mana bisa dapet tomato grosiran,cari_toko,latih
+toko yang jual ayam di jogja apa aja,cari_toko,uji
+komposisi nasi mandhi kambing buat 15 porsi apa aja,tanya_resep,latih
+apa roti arab tersedia minggu ini,cek_ketersediaan,latih
+toko yang jual kammun sama lumi sekaligus,cari_toko,latih
+beli Minyak goreng dimana yang deket?,cari_toko,latih
+estimasi biaya kacang almond dua kilo,cek_harga,latih
+toko yang jual has dalam di jogja apa aja,cari_toko,uji
+toko yang jual susu uht di jogja apa aja,cari_toko,uji
+toko yang jual mint di jogja apa aja,cari_toko,uji
+brp sih kammun di Beringharjo skrg,cek_harga,uji
+berapa harga beras biasa di toko arab,cek_harga,latih
+pita bread per kilo brp ya,cek_harga,latih
+harga kismis hitam sekarang berapa?,cek_harga,latih
+besok libur nasional ga?,di_luar_topik,latih
+Cariin toko black tea yang murah,cari_toko,latih
+tambah porsinya jadi 30,ubah_porsi,latih
+cek ketersediaan merica hitam dong,cek_ketersediaan,uji
+kurangin ke 15 porsi,ubah_porsi,latih
+hitung belanjaan roti maryam untuk 60 porsi,buat_draft_belanja,latih
+"mau masak Fattoush 15 porsi, butuh beli apa",buat_draft_belanja,latih
+"baba ganoush 5 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+Minyak sawit biasanya ada di mirota ga?,cari_toko,latih
+cek harga air bunga mawar minggu ii,cek_harga,latih
+"eh salah, 10 porsi",ubah_porsi,latih
+brp sih jahe emprit di pasar skrg,cek_harga,uji
+rawit lagi kosong nggak d toko arab,cek_ketersediaan,latih
+stok susu masih ada?,cek_ketersediaan,latih
+Gulai Kambing pakai jintan brp gram,tanya_resep,latih
+kunir bubuk per kilo brp ya,cek_harga,latih
+cariin toko kayu manis yang murah,cari_toko,latih
+apa qahwa tersedia minggu ini,cek_ketersediaan,latih
+kurangin ke 30 porsi,ubah_porsi,latih
+Berapa harga jintan hitam di deket resto,cek_harga,latih
+PORSINYA GANTI JADI 40 AJA,ubah_porsi,latih
+draft belanja nasi kabsah ayam 40 porsi ya,buat_draft_belanja,latih
+cabe rawit 3 ons kira2 habis berapa duit,cek_harga,latih
+pesenan nasi mandhi kambing 60porsi bikinin draftnya,buat_draft_belanja,latih
+bikin Shawarma Ayam 25 pax dong list belanjanya,buat_draft_belanja,latih
+Kapulaga india di toko arabada stok ga?,cek_ketersediaan,latih
+toko yang jual Yoghurt plain di jogja apa aja,cari_toko,uji
+tolong buatin daftar belanja buat Hummus 50 porsi,buat_draft_belanja,latih
+pelanggan komplain Nasi Kebuli Kambing keasinan,di_luar_topik,latih
+porsinya ganti jadi 15 aja,ubah_porsi,latih
+resep standar gulai kambing gimana,tanya_resep,latih
+di mana bisa dapet endog grosiran,cari_toko,latih
+"yg tadi dobel ya, jadi 40 porsi",ubah_porsi,latih
+cek harga bubuk cae minggu ini,cek_harga,latih
+kapol ijo dua kilo kira2 habis berapa duit,cek_harga,latih
+garlic lagi mahal ga?,cek_harga,latih
+air bunga mawar ready gak?,cek_ketersediaan,latih
+BRP SIH PITA BREAD DI INDOGROSIR SKRG,cek_harga,uji
+pesenan Hummus 5porsi bikinin draftnya,buat_draft_belanja,uji
+BESOK AKU IZIN YA,di_luar_topik,latih
+"eh salah, 50 porsi",ubah_porsi,latih
+hummus pakai Gula pasir berapa gram,tanya_resep,uji
+jeruk pecel di Demangan ada stok ga?,cek_ketersediaan,latih
+kammun lagi kosong nggak di deket resto,cek_ketersediaan,latih
+harga termurah tahina dimana ya,cek_harga,latih
+stok tumbar masih ada?,cek_ketersediaan,latih
+siapin list bahan roti maryam buat 20 orang,buat_draft_belanja,uji
+di mana bisa dapet Cabai merah besar grosiran,cari_toko,latih
+siapin list bahan shawarma ayam buat 5 orang,buat_draft_belanja,uji
+zaatar 100 g kira2 habis berapa duit,cek_harga,latih
+SUPPLIER CENGEK TERDEKAT DARI RESTO,cari_toko,latih
+siapin list bahan teh adeni buat 20 orang,buat_draft_belanja,uji
+"Eh salah, 25 porsi",ubah_porsi,latih
+rekomendasi tempat beli tepung,cari_toko,latih
+stok Kapulaga lokal masih ada?,cek_ketersediaan,latih
+martabak mutabbak pakai tumbar brp gram,tanya_resep,uji
+brp sih sapi di Super Indo skrg,cek_harga,uji
+"mau masak Tabbouleh 20 porsi, butuh beli apa",buat_draft_belanja,latih
+nigella lagi kosong nggak di Super Indo,cek_ketersediaan,latih
+takaran Saffron di Nasi Mandhi Ayam berapa,tanya_resep,latih
+draft belanja hummus 25 porsi ya,buat_draft_belanja,latih
+resep standar Falafel gimana,tanya_resep,latih
+Mirota masih jual daun mentol ga,cek_ketersediaan,latih
+"order 20 porsi Kopi Arab (Qahwa) buat acara, tolong list belanja",buat_draft_belanja,uji
+Hummusnya jadi 100 porsi bukan yang tadi,ubah_porsi,latih
+susu uht 1 kg kira2 habis berapa duit,cek_harga,latih
+stok susu uht masih ada?,cek_ketersediaan,latih
+hitung belanjaan gulai kambing untuk 15 porsi,buat_draft_belanja,latih
+draft belanja nasi kebuli kambing 50 porsi ya,buat_draft_belanja,latih
+porsinya ganti jadi 50 aja,ubah_porsi,latih
+bumbu Nasi Zurbian Kambing apa aja ya,tanya_resep,latih
+estimasi biaya teh 1/2 kilo,cek_harga,latih
+"mau masak falafel 5 porsi, butuh beli apa",buat_draft_belanja,latih
+"order 10 porsi kebab daging sapi buat acara, tolong list belanja",buat_draft_belanja,uji
+tomato biasanya ada di Giwangan ga?,cari_toko,latih
+kurangin ke 100 porsi,ubah_porsi,latih
+resep standar Gulai Kambing gimana,tanya_resep,latih
+resep standr nasi kabsah ayam gimana,tanya_resep,uji
+stok chickpea masih ada?,cek_ketersediaan,latih
+"order 50 porsi nasi mandhi ayam buat acara, tolong list belanja",buat_draft_belanja,uji
+"Order 40 porsi nasi biryani kambing buat acara, tolong list belanja",buat_draft_belanja,uji
+estimasi biaya air bunga mawar 5 kilo,cek_harga,latih
+pekak di Super Indo ada stok ga?,cek_ketersediaan,latih
+Pamlla buka jam berapa?,di_luar_topik,latih
+makasih ya,di_luar_topik,latih
+"catering 10 porsi Teh Adeni, hitungin bahanna",buat_draft_belanja,latih
+toko yang jual cardamom sama ayam potong sekaligus,cari_toko,latih
+cek ketersediaan Timun dong,cek_ketersediaan,uji
+bikin kebab daging sapi 100 pax dong list belanjanya,buat_draft_belanja,latih
+resep standar kebab daging sapi gimana,tanya_resep,latih
+"yang tadi dobel ya, jadi 5 porsi",ubah_porsi,latih
+shawarma ayam pake bahan apa aja?,tanya_resep,latih
+harga cumin sekarang berapa?,cek_harga,uji
+tolong buatin daftar belanja buat fattoush 30 porsi,buat_draft_belanja,latih
+rekomendasi tempat beli Bawang bombay,cari_toko,latih
+"Nasi Zurbian Kambing 20 porsi, gramasi belanjanya brp?",buat_draft_belanja,latih
+kopi arab (qahwa)nya jadi 20 porsi bukan yang tadi,ubah_porsi,latih
+toko arab masih jual zaatar ga,cek_ketersediaan,latih
+bikin nasi kabsah ayam 10 pax dong list belanjanya,buat_draft_belanja,uji
+bumbu shawarma ayam apa aja ya,tanya_resep,latih
+resep standar Tabbouleh gimana,tanya_resep,latih
+stok kentang dieng masih ada?,cek_ketersediaan,latih
+tolong buatin daftar belanja buat Baba Ganoush 60 porsi,buat_draft_belanja,latih
+komposisi Teh Adeni buat 20 porsi apa aja,tanya_resep,latih
+rose water per kilo brp ya,cek_harga,latih
+estimasi biaya wijen 250 gram,cek_harga,uji
+cek ketersediaan Za'atar dong,cek_ketersediaan,uji
+Pesenan falafel 40porsi bikinin draftnya,buat_draft_belanja,latih
+"catering 25 porsi Roti Maryam, hitungin bahannya",buat_draft_belanja,latih
+tolong bikinin caption promo Tabbouleh,di_luar_topik,latih
+kurangin ke 50 porsi,ubah_porsi,latih
+toko yang jual terigu sama safron sekaligus,cari_toko,latih
+rekap kebutuhan bahan Nasi Mandhi Kambing sama martabak mutabbak masing2 10 porsi,buat_draft_belanja,latih
+apa bawang bombai tersedia minggu ini,cek_ketersediaan,latih
+stok minyak masih ada?,cek_ketersediaan,latih
+Teh Adeni pakai star anise berapa gram,tanya_resep,latih
+hitung belanjaan nasi biryani kambing untuk 50 porsi,buat_draft_belanja,latih
+beli kapol dimana yang deket?,cari_toko,uji
+Teh hitam rady gak?,cek_ketersediaan,latih
+rekap kebutuhan bahan Nasi Mandhi Ayam sama maraq kambing masing2 10 porsi,buat_draft_belanja,latih
+supplier kapulogo ijo terdekat dari resto,cari_toko,latih
+takaran jeruk lemon di Nasi Kebuli Kambing berapa,tanya_resep,latih
+di mana bisa dapet laban grosiran,cari_toko,latih
+porsinya ganti jadi 5 aja,ubah_porsi,latih
+di mana bisa dapet teh grosiran,cari_toko,latih
+komposisi nasi kabsah ayam buat 100 porsi apa aja,tanya_resep,latih
+toko yang jual pita bread di jogja apa aja,cari_toko,uji
+Pudina lagi mahal ga?,cek_harga,latih
+mentega tawar per kilo brp ya,cek_harga,latih
+parkir di Mirota susah ga,di_luar_topik,latih
+Demangan masih jual Susu cair ga,cek_ketersediaan,latih
+maasih ya,di_luar_topik,latih
+cariin toko nutmeg yang mrah,cari_toko,latih
+KACANG HUMUS DI GIWANGAN ADA STOK GA?,cek_ketersediaan,latih
+"terung 1,5 kg kira2 habis berapa duit",cek_harga,uji
+parsley per kilo brp ya,cek_harga,latih
+bumbu Shawarma Ayam apa aja ya,tanya_resep,latih
+cek harga yogurt minggu ini,cek_harga,latih
+supplier cumin terdekat dari resto,cari_toko,latih
+cabe besar lag mahal ga?,cek_harga,latih
+tambah porsinya jadi 40,ubah_porsi,latih
+Ubah jadi 40 porsi,ubah_porsi,uji
+Siapin list bahan nasi mandhi kambing buat 30 orang,buat_draft_belanja,uji
+"yang tadi dobel ya, jadi 15 porsi",ubah_porsi,latih
+Gula pasir lagi kosong nggak di Giwangan,cek_ketersediaan,latih
+shawarma ayamnya jadi 60 porsi bukan yang tadi,ubah_porsi,latih
+Baba Ganush pake bahan apa aja?,tanya_resep,latih
+jalan ke Giwangan macet ga,di_luar_topik,latih
+"Order 100 posi kopi arab (qahwa) buat acara, tolong list belanja",buat_draft_belanja,uji
+tolong buatin daftar belanja buat Nasi Biryani Kambing 20 porsi,buat_draft_belanja,latih
+baharat di Pamella ada stok ga?,cek_ketersediaan,latih
+berapa harga onion di Demangan,cek_harga,latih
+Bumbu kofta daging apa aja ya,tanya_resep,uji
+pasar masih jual Kunyit bubuk ga,cek_ketersediaan,latih
+rekomendasi tempat beli Selada,cari_toko,latih
+stok kunyit masih ada?,cek_ketersediaan,latih
+"teh adeni 20 porsi, gramasi belanjanya berapa?",buat_draft_belanja,latih
+wifi resto passwordnya apa,di_luar_topik,latih

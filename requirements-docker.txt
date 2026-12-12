@@ -1,5 +1,10 @@
 # Hanya yang dipakai dashboard saat berjalan; versinya sama dengan requirements-lock.txt.
+# scikit-learn dipakai halaman Prakiraan (sultaf_ds.forecasting).
 numpy==2.5.5
 pandas==3.1.2
 streamlit==1.68.0
 altair==6.4.0
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.8.0

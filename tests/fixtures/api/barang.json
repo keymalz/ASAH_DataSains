@@ -1,0 +1,84 @@
+{
+ "_catatan": "FIXTURE SINTETIS untuk tes adapter. Bentuk meniru respons asah_api 49a68d6; bukan data Sultaf.",
+ "data": [
+  {
+   "id": 1,
+   "nama": "Beras basmati",
+   "jenis": "pokok",
+   "stock": 12.5,
+   "min_stok": 5,
+   "satuan": "kg",
+   "toko": [
+    {
+     "id": 3,
+     "nama": "Pasar Giwangan"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "nama": "Daging kambing",
+   "jenis": "daging",
+   "stock": 4,
+   "min_stok": 3,
+   "satuan": "kg",
+   "toko": [
+    {
+     "id": 3,
+     "nama": "Pasar Giwangan"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "nama": "Air mawar",
+   "jenis": "bumbu",
+   "stock": 1,
+   "min_stok": 1,
+   "satuan": "l",
+   "toko": [
+    {
+     "id": 4,
+     "nama": "Toko Contoh"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "nama": "Telur ayam",
+   "jenis": "pokok",
+   "stock": 30,
+   "min_stok": 20,
+   "satuan": "kg",
+   "toko": [
+    {
+     "id": 3,
+     "nama": "Pasar Giwangan"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "nama": "Roti pita",
+   "jenis": "roti",
+   "stock": 2,
+   "min_stok": 2,
+   "satuan": "pak",
+   "toko": [
+    {
+     "id": 4,
+     "nama": "Toko Contoh"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "nama": "Bahan tidak dikenal",
+   "jenis": "lain",
+   "stock": 0,
+   "min_stok": 0,
+   "satuan": "kg",
+   "toko": []
+  }
+ ]
+}

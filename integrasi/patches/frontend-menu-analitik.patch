@@ -1,0 +1,88 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index 52685aa..b90b32d 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -27,6 +27,8 @@ import type {
+   Tema,
+ } from './types'
+ 
++const ANALITIK_URL = import.meta.env.VITE_ANALYTICS_URL as string | undefined
++
+ const judul: Record<Tab, string> = {
+   dashboard: 'Dashboard',
+   koki: 'Stok Harian',
+@@ -34,6 +36,7 @@ const judul: Record<Tab, string> = {
+   checklist: 'Checklist',
+   penerimaan: 'Penerimaan Barang',
+   supplier: 'Master Bahan & Toko',
++  analitik: 'Analitik Belanja',
+ }
+ 
+ const bacaTema = (): Tema => {
+@@ -265,6 +268,21 @@ export default function App({ user, onKeluar }: Props) {
+                 cek={cek}
+               />
+             )}
++            {tab === 'analitik' && user.role === 'MANAJEMEN' && (
++              <div className="card">
++                <p>
++                  Analisis pengeluaran, pemenuhan, pasokan supplier, dan prakiraan permintaan ada di dashboard
++                  Streamlit tim Data Science. Data di dashboard itu masih simulasi sampai data nyata Sultaf masuk.
++                </p>
++                {ANALITIK_URL ? (
++                  <button onClick={() => window.open(ANALITIK_URL, '_blank', 'noopener,noreferrer')}>
++                    Buka dashboard analitik
++                  </button>
++                ) : (
++                  <p style={{ color: 'var(--mut)' }}>Alamat dashboard analitik belum diatur (VITE_ANALYTICS_URL).</p>
++                )}
++              </div>
++            )}
+             {tab === 'koki' &&
+               (user.role === 'KOKI' || user.role === 'MANAJEMEN') && (
+                 <Koki
+diff --git a/src/auth/role.ts b/src/auth/role.ts
+index 079aac3..042ed35 100644
+--- a/src/auth/role.ts
++++ b/src/auth/role.ts
+@@ -24,6 +24,7 @@ export const MENU_ROLE: Record<Role, readonly Tab[]> = {
+     'penerimaan',
+     'checklist',
+     'supplier',
++    'analitik',
+   ],
+ }
+ 
+diff --git a/src/components/BottomNav/BottomNav.tsx b/src/components/BottomNav/BottomNav.tsx
+index 33a6dbc..3d5ce2b 100644
+--- a/src/components/BottomNav/BottomNav.tsx
++++ b/src/components/BottomNav/BottomNav.tsx
+@@ -81,6 +81,16 @@ const menu: { id: Tab; ikon: ReactNode; label: string }[] = [
+       </Ikon>
+     ),
+   },
++  {
++    id: 'analitik',
++    label: 'Analitik',
++    ikon: (
++      <Ikon>
++        <path d="M3 3v18h18" />
++        <path d="M7 15l4-4 3 3 5-6" />
++      </Ikon>
++    ),
++  },
+ ]
+ 
+ type Props = {
+diff --git a/src/types/index.ts b/src/types/index.ts
+index 93175da..9e6a5e1 100644
+--- a/src/types/index.ts
++++ b/src/types/index.ts
+@@ -5,6 +5,7 @@ export type Tab =
+   | 'penerimaan'
+   | 'checklist'
+   | 'supplier'
++  | 'analitik'
+ export type Tema = 'terang' | 'gelap'
+ 
+ export type Toko = {

@@ -1,0 +1,90 @@
+{
+ "_catatan": "FIXTURE SINTETIS untuk tes adapter. Bentuk meniru respons asah_api 49a68d6; bukan data Sultaf.",
+ "data": [
+  {
+   "id": 101,
+   "id_pesanan": null,
+   "id_toko": 3,
+   "nama_toko": "Pasar Giwangan",
+   "tanggal": "2026-12-01",
+   "total_biaya": 0,
+   "catatan": "",
+   "items": [
+    {
+     "id_barang": 1,
+     "id_toko": 3,
+     "nama_toko": "Pasar Giwangan",
+     "nama_barang": "Beras basmati",
+     "satuan": "kg",
+     "jumlah": 5,
+     "harga_dibayar": 53000
+    },
+    {
+     "id_barang": 2,
+     "id_toko": 3,
+     "nama_toko": "Pasar Giwangan",
+     "nama_barang": "Daging kambing",
+     "satuan": "kg",
+     "jumlah": 3.2,
+     "harga_dibayar": 0
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "id_pesanan": null,
+   "id_toko": 4,
+   "nama_toko": "Toko Contoh",
+   "tanggal": "2026-12-02",
+   "total_biaya": 0,
+   "catatan": "",
+   "items": [
+    {
+     "id_barang": 3,
+     "id_toko": 4,
+     "nama_toko": "Toko Contoh",
+     "nama_barang": "Air mawar",
+     "satuan": "l",
+     "jumlah": 2,
+     "harga_dibayar": 40000
+    },
+    {
+     "id_barang": 4,
+     "id_toko": 3,
+     "nama_toko": "Pasar Giwangan",
+     "nama_barang": "Telur ayam",
+     "satuan": "kg",
+     "jumlah": 10,
+     "harga_dibayar": 28000
+    },
+    {
+     "id_barang": 5,
+     "id_toko": 4,
+     "nama_toko": "Toko Contoh",
+     "nama_barang": "Roti pita",
+     "satuan": "pak",
+     "jumlah": 3,
+     "harga_dibayar": 15000
+    },
+    {
+     "id_barang": 6,
+     "id_toko": 4,
+     "nama_toko": "Toko Contoh",
+     "nama_barang": "Bahan tidak dikenal",
+     "satuan": "kg",
+     "jumlah": 1,
+     "harga_dibayar": 9000
+    },
+    {
+     "id_barang": 1,
+     "id_toko": 4,
+     "nama_toko": "Toko Contoh",
+     "nama_barang": "Beras basmati",
+     "satuan": "kg",
+     "jumlah": 0,
+     "harga_dibayar": 53000
+    }
+   ]
+  }
+ ]
+}

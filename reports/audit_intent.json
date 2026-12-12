@@ -1,0 +1,46 @@
+{
+  "n_baris": 578,
+  "jumlah_label": {
+    "buat_draft_belanja": 140,
+    "cek_harga": 110,
+    "cari_toko": 87,
+    "cek_ketersediaan": 80,
+    "tanya_resep": 67,
+    "ubah_porsi": 52,
+    "di_luar_topik": 42
+  },
+  "n_label": 7,
+  "label_di_bawah_ambang_eval": [],
+  "duplikat_persis": 13,
+  "teks_dengan_label_bertentangan": 0,
+  "kerangka_unik": 517,
+  "kerangka_dengan_banyak_label": 0,
+  "kelompok_template": 314,
+  "rata_kalimat_per_kelompok": 1.84,
+  "memenuhi_min_intent": true,
+  "pemisahan_acak_20pct": {
+    "n_uji": 116,
+    "uji_dengan_kerangka_sama_di_latih": 14,
+    "persen": 12.1
+  },
+  "pemisahan_per_kelompok_template": {
+    "n_uji": 126,
+    "uji_dengan_kerangka_sama_di_latih": 0,
+    "persen": 0.0
+  },
+  "uji_per_kelompok_jumlah_label": {
+    "buat_draft_belanja": 35,
+    "cek_harga": 22,
+    "cari_toko": 21,
+    "cek_ketersediaan": 16,
+    "tanya_resep": 13,
+    "ubah_porsi": 10,
+    "di_luar_topik": 9
+  },
+  "n_uji_per_kelompok": 126,
+  "memenuhi_min_contoh_eval": true,
+  "label_tanpa_contoh_di_proposal_ae": [
+    "urgent_stockout"
+  ],
+  "catatan": "Data sintetis dari template. Kinerja di sini bukan kinerja lapangan. Pemisahan per kelompok adalah USULAN untuk Gen AI; model Gen AI tidak dilatih ulang dan tidak diubah."
+}

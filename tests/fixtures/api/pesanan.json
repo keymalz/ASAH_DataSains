@@ -1,0 +1,57 @@
+{
+ "_catatan": "FIXTURE SINTETIS untuk tes adapter. Bentuk meniru respons asah_api 49a68d6; bukan data Sultaf.",
+ "data": [
+  {
+   "id": 7,
+   "id_toko": null,
+   "nama_toko": "Multi-toko",
+   "tanggal": "2026-12-01",
+   "status": "completed",
+   "estimasi_total": 0,
+   "catatan": "contoh",
+   "items": [
+    {
+     "id_barang": 1,
+     "id_toko": 3,
+     "nama_toko": "Pasar Giwangan",
+     "nama_barang": "Beras basmati",
+     "satuan": "kg",
+     "jumlah": 5,
+     "estimasi_harga_satuan": 0,
+     "is_checked": true
+    },
+    {
+     "id_barang": 2,
+     "id_toko": 3,
+     "nama_toko": "Pasar Giwangan",
+     "nama_barang": "Daging kambing",
+     "satuan": "kg",
+     "jumlah": 3.2,
+     "estimasi_harga_satuan": 0,
+     "is_checked": true
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "id_toko": 4,
+   "nama_toko": "Toko Contoh",
+   "tanggal": "2026-12-02",
+   "status": "ordered",
+   "estimasi_total": 0,
+   "catatan": "contoh",
+   "items": [
+    {
+     "id_barang": 5,
+     "id_toko": 4,
+     "nama_toko": "Toko Contoh",
+     "nama_barang": "Roti pita",
+     "satuan": "pak",
+     "jumlah": 3,
+     "estimasi_harga_satuan": 0,
+     "is_checked": false
+    }
+   ]
+  }
+ ]
+}

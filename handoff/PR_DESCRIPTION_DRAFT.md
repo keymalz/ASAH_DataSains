@@ -30,4 +30,3 @@ python -m venv .venv
 - Semua data sintetis/simulasi dan bukan kondisi Sultaf.
 - Tidak ada deploy dan tidak ada perubahan database.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)

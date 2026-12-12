@@ -1,12 +1,14 @@
 """Adapter data API Full-stack (Express + Prisma) -> tabel DS. Hanya fungsi murni; tidak memanggil jaringan.
 
-Bentuk masukan mengikuti respons asli ``asah_api`` (commit 49a68d6): ``GET /barang``, ``GET /flow/pesanan``,
-``GET /flow/barang-masuk``. Pemanggil yang mengambil JSON-nya (dengan token read-only dari environment).
+Bentuk masukan mengikuti respons asli ``asah_api`` (commit 49a68d6): ``GET /api/barang``, ``GET /api/pesanan``,
+``GET /api/barang-masuk``. Pemanggil yang mengambil JSON-nya (dengan token read-only dari environment).
 
 Aturan yang sengaja ketat, karena salah di sini menghasilkan angka yang diam-diam keliru:
 
-* Satuan hanya dikonversi bila ada di ``SATUAN_KE_BAKU`` (kg->g, l->ml, ...). Satuan lain (pcs, pak, ikat)
-  ditolak, bukan ditebak. Supervisor menolak tebakan konversi telur kg->butir dan roti pita pak->lembar.
+* Satuan hanya dikonversi bila ada di ``SATUAN_KE_BAKU`` (kg->g, l->ml, ...). Satuan lain (pcs, pak, ikat) dan
+  lintas dimensi (telur kg->butir) TIDAK ditebak: kuantitas dan harga per satuan baku dikosongkan. Supervisor menolak
+  tebakan konversi telur kg->butir dan roti pita pak->lembar. Pengeluaran rupiah tetap dihitung karena memakai
+  jumlah x harga dalam satuan yang sama dengan backend (sama dengan ``total_biaya`` backend).
 * API mengubah harga kosong (NULL) menjadi ``0`` pada ``barang-masuk``. Di sini harga 0 = TIDAK DIKETAHUI
   (bukan Rp0), sama dengan aturan ``kpi.validasi_item``.
 * Pengeluaran aktual hanya berasal dari ``barang-masuk`` (Restock). ``pesanan`` tidak punya harga, dan
@@ -90,8 +92,9 @@ def pembelian_dari_barang_masuk(barang_masuk: list[dict], peta: pd.DataFrame, la
                                 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Item ``barang-masuk`` -> (pembelian, ditolak). Satu baris per item pembelian.
 
-    ``harga_per_satuan_baku`` dan ``total_biaya_idr`` kosong bila API mengirim harga 0/kosong. ``label_data``
-    wajib diisi pemanggil (mis. "DATA SIMULASI - basis data demo tim") agar asal data selalu tampil.
+    ``total_biaya_idr`` = jumlah x harga_dibayar (satuan backend); kosong bila harga 0/kosong. ``kuantitas_baku`` dan
+    ``harga_per_satuan_baku`` hanya terisi bila satuannya sah dikonversi (``satuan_dipetakan``). Item ditolak hanya bila
+    barangnya tidak ada di daftar ``/api/barang`` atau jumlahnya bukan angka > 0. ``label_data`` wajib diisi pemanggil.
     """
     if not label_data.strip():
         raise ValueError("label_data wajib diisi (asal data harus terlihat)")
@@ -100,32 +103,41 @@ def pembelian_dari_barang_masuk(barang_masuk: list[dict], peta: pd.DataFrame, la
     for masuk in barang_masuk:
         for n, it in enumerate(masuk.get("items", [])):
             ref = p.loc[it["id_barang"]] if it["id_barang"] in p.index else None
-            alasan = _alasan_tolak(ref)
             jumlah = it.get("jumlah")
-            if alasan is None and not (isinstance(jumlah, (int, float)) and jumlah > 0):
-                alasan = "jumlah harus > 0"
             baris_id = f"M{masuk['id']}-{n + 1}"
-            if alasan:
-                tolak.append({"id_baris": baris_id, "id_barang_api": it["id_barang"], "alasan": alasan})
+            if ref is None:
+                tolak.append({"id_baris": baris_id, "id_barang_api": it["id_barang"],
+                              "alasan": "barang tidak ada di daftar /api/barang"})
                 continue
+            if not (isinstance(jumlah, (int, float)) and jumlah > 0):
+                tolak.append({"id_baris": baris_id, "id_barang_api": it["id_barang"], "alasan": "jumlah harus > 0"})
+                continue
+            alasan_satuan = _alasan_tolak(ref)
+            sah = alasan_satuan is None
             harga_api = it.get("harga_dibayar")
-            harga = harga_api / ref["faktor_ke_baku"] if isinstance(harga_api, (int, float)) and harga_api > 0 else None
-            kuantitas = jumlah * ref["faktor_ke_baku"]
+            berharga = isinstance(harga_api, (int, float)) and harga_api > 0
             ok.append({
                 "id_baris": baris_id, "tanggal": masuk["tanggal"], "id_toko_api": masuk["id_toko"],
-                "nama_toko": masuk.get("nama_toko"), "id_bahan": ref["id_bahan_ds"], "nama_api": ref["nama_api"],
-                "kuantitas_baku": kuantitas, "satuan_baku": ref["satuan_baku"], "harga_per_satuan_baku": harga,
-                "total_biaya_idr": round(harga * kuantitas, 2) if harga is not None else None,
+                "nama_toko": masuk.get("nama_toko"),
+                "id_bahan": None if pd.isna(ref["id_bahan_ds"]) else ref["id_bahan_ds"], "nama_api": ref["nama_api"],
+                "satuan_api": ref["satuan_api"], "jumlah_api": jumlah, "harga_api": harga_api if berharga else None,
+                "satuan_dipetakan": sah, "alasan_satuan": alasan_satuan,
+                "kuantitas_baku": jumlah * ref["faktor_ke_baku"] if sah else None,
+                "satuan_baku": ref["satuan_baku"] if sah else None,
+                "harga_per_satuan_baku": harga_api / ref["faktor_ke_baku"] if sah and berharga else None,
+                "total_biaya_idr": round(jumlah * harga_api, 2) if berharga else None,
                 "label_data": label_data})
-    kolom = ["id_baris", "tanggal", "id_toko_api", "nama_toko", "id_bahan", "nama_api", "kuantitas_baku",
-             "satuan_baku", "harga_per_satuan_baku", "total_biaya_idr", "label_data"]
+    kolom = ["id_baris", "tanggal", "id_toko_api", "nama_toko", "id_bahan", "nama_api", "satuan_api", "jumlah_api",
+             "harga_api", "satuan_dipetakan", "alasan_satuan", "kuantitas_baku", "satuan_baku", "harga_per_satuan_baku",
+             "total_biaya_idr", "label_data"]
     return (pd.DataFrame(ok, columns=kolom).assign(tanggal=lambda d: pd.to_datetime(d["tanggal"])),
             pd.DataFrame(tolak, columns=["id_baris", "id_barang_api", "alasan"]))
 
 
 def ringkasan_pembelian(pembelian: pd.DataFrame) -> dict:
-    """Nama kunci sama dengan ``kpi.ringkasan_pengeluaran`` agar angka bisa dibandingkan langsung."""
-    berharga = pembelian[pembelian["harga_per_satuan_baku"].notna()]
+    """Nama kunci sama dengan ``kpi.ringkasan_pengeluaran`` agar angka bisa dibandingkan langsung. Pengeluaran = jumlah x harga
+    tercatat; item tanpa harga tidak dihitung sebagai Rp0."""
+    berharga = pembelian[pembelian["total_biaya_idr"].notna()]
     n, nh = len(pembelian), len(berharga)
     return {
         "total_pengeluaran_tercatat_idr": float(berharga["total_biaya_idr"].sum()) if nh else None,
@@ -155,3 +167,18 @@ def permintaan_dari_pesanan(pesanan: list[dict], peta: pd.DataFrame) -> pd.DataF
     return pd.DataFrame(baris, columns=["request_item_id", "tanggal", "id_bahan", "nama_api",
                                         "kuantitas_diminta_baku", "satuan_baku", "pesanan_selesai", "dicentang",
                                         "dapat_dipetakan"]).assign(tanggal=lambda d: pd.to_datetime(d["tanggal"]))
+
+
+def _hitung(d: pd.DataFrame, kunci: str) -> pd.DataFrame:
+    g = d.groupby(kunci, dropna=False)
+    return pd.DataFrame({
+        "total_pengeluaran_tercatat_idr": g["total_biaya_idr"].sum(min_count=1),
+        "item_terbeli": g.size(),
+        "item_tanpa_harga": g["total_biaya_idr"].apply(lambda s: int(s.isna().sum()))}).reset_index().assign(
+        cakupan_harga_pct=lambda x: (100.0 * (x["item_terbeli"] - x["item_tanpa_harga"]) / x["item_terbeli"]).round(1))
+
+
+def agregat_pembelian(pembelian: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Pengeluaran tercatat per bulan, toko, dan bahan. Item tanpa harga dihitung terpisah, bukan sebagai Rp0."""
+    d = pembelian.assign(bulan=pembelian["tanggal"].dt.strftime("%Y-%m"))
+    return {"per_bulan": _hitung(d, "bulan"), "per_toko": _hitung(d, "nama_toko"), "per_bahan": _hitung(d, "nama_api")}

@@ -1,0 +1,24 @@
+{
+  "sumber": "localhost:3110",
+  "diambil_pada": "2026-12-12T11:43:33+00:00",
+  "ringkasan_ds": {
+    "total_pengeluaran_tercatat_idr": 1270000.0,
+    "item_terbeli": 7,
+    "item_terbeli_dengan_harga": 6,
+    "item_terbeli_tanpa_harga": 1,
+    "cakupan_harga_pct": 85.7
+  },
+  "sql_mandiri": {
+    "jumlah_item": 7,
+    "item_berharga": 6,
+    "total_rupiah": 1270000.0
+  },
+  "baris_ditolak": 0,
+  "pemeriksaan": {
+    "total_biaya_backend_sama_dengan_hitung_ulang": true,
+    "tidak_ada_item_hilang": true,
+    "harga_nol_bukan_rp0": true,
+    "semua_baris_berlabel": true,
+    "cocok_dengan_sql_mandiri": true
+  }
+}

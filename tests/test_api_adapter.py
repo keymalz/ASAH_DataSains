@@ -40,12 +40,22 @@ class TestAdapter(unittest.TestCase):
         b = self.beli.set_index("id_baris").loc["M101-2"]
         self.assertTrue(pd.isna(b["harga_per_satuan_baku"]) and pd.isna(b["total_biaya_idr"]))
 
-    def test_konversi_tebakan_ditolak(self):
-        alasan = self.tolak.set_index("id_baris")["alasan"]
-        self.assertIn("massa<->butir", alasan["M102-2"])     # telur kg -> butir
-        self.assertIn("tidak punya konversi baku", alasan["M102-3"])  # roti pita pak
-        self.assertIn("tidak ada di katalog", alasan["M102-4"])
-        self.assertIn("jumlah harus > 0", alasan["M102-5"])
+    def test_konversi_tebakan_tidak_dibuat_tetapi_uang_tetap_tercatat(self):
+        b = self.beli.set_index("id_baris")
+        telur, roti, asing = b.loc["M102-2"], b.loc["M102-3"], b.loc["M102-4"]
+        self.assertFalse(telur["satuan_dipetakan"])
+        self.assertIn("massa<->butir", telur["alasan_satuan"])        # telur kg -> butir tidak ditebak
+        self.assertTrue(pd.isna(telur["kuantitas_baku"]) and pd.isna(telur["harga_per_satuan_baku"]))
+        self.assertEqual(telur["total_biaya_idr"], 280000.0)          # 10 kg x Rp28.000 tetap pengeluaran nyata
+        self.assertIn("tidak punya konversi baku", roti["alasan_satuan"])  # roti pita pak
+        self.assertEqual(roti["total_biaya_idr"], 45000.0)
+        self.assertTrue(pd.isna(asing["id_bahan"]))
+        self.assertIn("tidak ada di katalog", asing["alasan_satuan"])
+        self.assertEqual(asing["total_biaya_idr"], 9000.0)
+
+    def test_hanya_jumlah_tidak_sah_yang_ditolak(self):
+        self.assertEqual(self.tolak["id_baris"].tolist(), ["M102-5"])
+        self.assertIn("jumlah harus > 0", self.tolak.iloc[0]["alasan"])
         self.assertEqual(len(self.beli) + len(self.tolak), 7)
 
     def test_label_data_wajib(self):
@@ -53,18 +63,36 @@ class TestAdapter(unittest.TestCase):
             A.pembelian_dari_barang_masuk(muat("barang_masuk"), self.peta, " ")
         self.assertTrue((self.beli["label_data"] == LABEL).all())
 
-    def test_ringkasan_sama_dengan_kpi_untuk_data_ekuivalen(self):
-        """Angka pengeluaran adapter harus sama dengan kpi.ringkasan_pengeluaran pada ledger ekuivalen."""
+    def test_ringkasan_total_dan_cakupan(self):
         r = A.ringkasan_pembelian(self.beli)
+        # 265.000 + 80.000 + 280.000 + 45.000 + 9.000; daging kambing harga 0 dari API = tidak diketahui
+        self.assertEqual(r["total_pengeluaran_tercatat_idr"], 679000.0)
+        self.assertEqual((r["item_terbeli"], r["item_terbeli_dengan_harga"], r["item_terbeli_tanpa_harga"]), (6, 5, 1))
+        self.assertEqual(r["cakupan_harga_pct"], 83.3)
+
+    def test_ringkasan_sama_dengan_kpi_pada_item_yang_dipetakan(self):
+        """Pada item bersatuan sah, angka adapter harus sama dengan kpi.ringkasan_pengeluaran."""
+        sah = self.beli[self.beli["satuan_dipetakan"]]
+        r = A.ringkasan_pembelian(sah)
         ledger = pd.DataFrame({
-            "request_item_id": self.beli["id_baris"], "status": "TERBELI_PENUH", "id_bahan": self.beli["id_bahan"],
-            "satuan_baku": self.beli["satuan_baku"], "kuantitas_diminta": self.beli["kuantitas_baku"],
-            "kuantitas_dibeli": self.beli["kuantitas_baku"], "harga_aktual_per_satuan": self.beli["harga_per_satuan_baku"],
-            "total_biaya_aktual": self.beli["total_biaya_idr"]})
+            "request_item_id": sah["id_baris"], "status": "TERBELI_PENUH", "id_bahan": sah["id_bahan"],
+            "satuan_baku": sah["satuan_baku"], "kuantitas_diminta": sah["kuantitas_baku"],
+            "kuantitas_dibeli": sah["kuantitas_baku"], "harga_aktual_per_satuan": sah["harga_per_satuan_baku"],
+            "total_biaya_aktual": sah["total_biaya_idr"]})
         k = kpi.ringkasan_pengeluaran(ledger)
         for kunci in ["total_pengeluaran_tercatat_idr", "item_terbeli", "item_terbeli_dengan_harga", "cakupan_harga_pct"]:
             self.assertEqual(r[kunci], k[kunci], kunci)
         self.assertEqual(r["total_pengeluaran_tercatat_idr"], 345000.0)
+
+    def test_agregat_konsisten_dengan_ringkasan(self):
+        ag = A.agregat_pembelian(self.beli)
+        total = A.ringkasan_pembelian(self.beli)["total_pengeluaran_tercatat_idr"]
+        for nama in ("per_bulan", "per_toko", "per_bahan"):
+            self.assertAlmostEqual(ag[nama]["total_pengeluaran_tercatat_idr"].sum(), total, msg=nama)
+            self.assertEqual(ag[nama]["item_terbeli"].sum(), len(self.beli))
+        daging = ag["per_bahan"].set_index("nama_api").loc["Daging kambing"]
+        self.assertTrue(daging["total_pengeluaran_tercatat_idr"] != daging["total_pengeluaran_tercatat_idr"])  # NaN, bukan Rp0
+        self.assertEqual(daging["item_tanpa_harga"], 1)
 
     def test_permintaan_tanpa_status_pemenuhan(self):
         d = A.permintaan_dari_pesanan(muat("pesanan"), self.peta)

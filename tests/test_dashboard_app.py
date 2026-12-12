@@ -38,6 +38,22 @@ class TestApp(unittest.TestCase):
             else:
                 os.environ["SULTAF_HALAMAN_AWAL"] = lama
 
+    def dengan_env(self, **env):
+        lama = {k: os.environ.get(k) for k in env}
+        os.environ.update(env)
+        self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+                                 for k, v in lama.items()])
+
+    def test_halaman_backend_pesan_jelas_bila_backend_mati_atau_salah_konfigurasi(self):
+        self.dengan_env(SULTAF_API_URL="http://127.0.0.1:9", SULTAF_API_KEY="kunci-uji", SULTAF_API_TIMEOUT="1")
+        self.at = self.buka("backend")
+        self.assertFalse(self.at.exception)
+        self.assertTrue(any("tidak terjangkau" in e.value for e in self.at.error))
+        self.assertFalse(any("kunci-uji" in e.value for e in self.at.error))   # rahasia tidak bocor ke layar
+        self.dengan_env(SULTAF_API_KEY="")
+        self.at = self.buka("backend")
+        self.assertTrue(any("SULTAF_API_KEY" in e.value for e in self.at.error))
+
     def metrik(self):
         return {m.label: m.value for m in self.at.metric}
 

@@ -3,7 +3,7 @@
     "nama": "sultaf-analitik-ds",
     "versi": "0.2.0",
     "status": "PROPOSED",
-    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"
+    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"
   },
   "nama_output": "penawaran_terkini",
   "jenis_data": "SINTETIS",
@@ -15,8 +15,8 @@
     "zona_waktu": "Asia/Jakarta (WIB)",
     "basis": "tanggal_observasi_terakhir"
   },
-  "terakhir_diperbarui": "2026-12-04T17:34:16+07:00",
-  "generator": "data_science/run_pipeline.py",
+  "terakhir_diperbarui": "2026-12-12T17:50:33+07:00",
+  "generator": "run_pipeline.py",
   "sumber_data": [
     "SINTETIS_MENTAH (dataset_sintetis_sultaf_jogja_MENTAH.xlsx)"
   ],

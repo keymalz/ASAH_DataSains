@@ -81,7 +81,7 @@ def main() -> None:
         })
     save("input_item_belanja.json", {
         "kontrak": {"nama": "sultaf-analitik-ds", "versi": "0.2.0", "status": "PROPOSED",
-                    "dokumen": "data_science/contracts/KONTRAK_DATA_ANALITIK.md"},
+                    "dokumen": "contracts/KONTRAK_DATA_ANALITIK.md"},
         "nama_output": "item_belanja", "arah": "aplikasi -> DS",
         "jenis_data": "SIMULASI", "is_simulasi": True,
         "label_data": "CONTOH BENTUK DATA - nilai dari histori simulasi, bukan transaksi Sultaf",

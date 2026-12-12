@@ -10,7 +10,7 @@ Input OPSIONAL: data/reference/dataset_sintetis_sultaf_jogja_v1.xlsx (hanya untu
 
 Langkah: cleaning + rekonsiliasi -> pembanding v1 -> simulasi -> output integrasi -> FR-09 + audit
 kebocoran -> validasi independen (outlier, kasus uji) -> kamus data -> laporan QA.
-Semua path relatif ke folder ``data_science``.
+Semua path relatif ke akar repo ``sultaf-data-science``.
 """
 
 from __future__ import annotations

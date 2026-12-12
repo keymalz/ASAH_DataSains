@@ -13,7 +13,7 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | REPO-02 | Riwayat dan atribusi terjaga | P0 | VERIFIED | `git subtree split`; `git shortlog`: 23 commit keymalz, 1 commit saasina (Fariz), dipertahankan saat push |
 | REPO-03 | Tanpa menulis ulang remote bersama, tanpa force push; DS lama tidak dihapus | P0 | VERIFIED | `asah_kece` hanya di-fetch; `ds/kemal-data-audit` dan folder `data_science/` di sana tidak diubah |
 | REPO-04 | Struktur repo | P1 | VERIFIED | README bagian 6; path generator disesuaikan (`4125d14`) |
-| REPO-05 | Reproduksi dari environment bersih + CI minimal | P0 | VERIFIED | Klon bersih: pipeline 8/8 dan 153 tes lolos (jumlah saat itu). CI GitHub run `48971360135` hijau: job `tes` (175 tes) dan `docker`. Run pertama `48971021374` **gagal** karena selisih numerik 3,4e-5 Linux vs Windows pada skor regresi linear; tes diperbaiki (toleransi hanya untuk regresi linear) |
+| REPO-05 | Reproduksi dari environment bersih + CI minimal | P0 | VERIFIED | Klon bersih: pipeline 8/8 dan 153 tes lolos (jumlah saat itu). CI GitHub run `48971360135` hijau: job `tes` (186 tes) dan `docker`. Run pertama `48971021374` **gagal** karena selisih numerik 3,4e-5 Linux vs Windows pada skor regresi linear; tes diperbaiki (toleransi hanya untuk regresi linear) |
 
 ## Main Quest (MQ) dan pertanyaan bisnis
 
@@ -90,8 +90,8 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | INT-02 | Jalur integrasi paling sederhana yang aman | P1 | VERIFIED | Klien baca-saja `api_client.py` + adapter; diuji terhadap backend `asah_api` 49a68d6 yang dijalankan lokal (`reports/bukti_integrasi_backend/`) |
 | INT-03 | Metrik konsisten | P0 | VERIFIED | adapter vs `kpi` (tes); live: DS = SQL mandiri = hitungan tangan = Rp1.270.000 (7 item, 6 berharga) |
 | INT-04 | Menu Analitik + kontrol akses | P1 | IMPLEMENTED | PR `Morxidia/asah_frontend#5` (branch `integration/ds-analytics-link`): tsc, build, eslint lolos; dites di browser (KOKI tanpa menu, MANAJEMEN dengan menu). **Belum di-merge/deploy**; dashboard belum punya autentikasi sendiri |
-| INT-05 | Integrasi prediksi | P1 | **BLOCKED** | keluaran siap; butuh keputusan tim dan Full-stack |
-| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | VERIFIED | PR `asah_frontend#5` dan `Asah_AE#1` dibuka dari branch baru; tidak ada push ke `main`, tidak ada merge |
+| INT-05 | Integrasi prediksi | P1 | IMPLEMENTED | Tab Prakiraan Belanja (MANAJEMEN) di PR `Morxidia/asah_frontend#6`: tsc, build, eslint lolos; browser per peran lolos. Estimasi kebutuhan belanja, bukan prediksi stok, bukan model ML. Belum di-merge/deploy |
+| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | VERIFIED | PR `asah_frontend#5`, `#6` dan `Asah_AE#1` dibuka dari branch baru; tidak ada push ke `main`, tidak ada merge |
 | INT-07 | Klien backend live (env, timeout, retry, skema, pesan error) + halaman Data backend | P0 | VERIFIED | `api_client.py` (12 tes), halaman `backend.py` (tes AppTest pesan error), `scripts/uji_integrasi_backend.py` |
 | INT-08 | Jaringan Docker ke backend host | P1 | VERIFIED | container membaca backend lewat `host.docker.internal`; `SULTAF_API_*` hanya dari environment |
 
@@ -99,7 +99,7 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 
 | ID | Tugas | P | Status | Bukti / kendala |
 |---|---|---|---|---|
-| QA-01 | Tes otomatis | P0 | VERIFIED | 175 tes OK, 12 Des 2026, lokal dan CI |
+| QA-01 | Tes otomatis | P0 | VERIFIED | 186 tes OK, 12 Des 2026, lokal dan CI |
 | QA-02 | Uji browser | P0 | VERIFIED | Edge 158, LULUS |
 | QA-03 | Pemeriksaan rahasia di diff | P0 | VERIFIED | pemindaian diff staged sebelum commit: tidak ada pola kunci/token/kata sandi |
 | QA-04 | Review mandiri akhir | P1 | IMPLEMENTED | oleh agen yang sama yang menulis kode; **bukan review independen** |

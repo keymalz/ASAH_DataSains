@@ -9,9 +9,10 @@ Lima tahap dipisah supaya tidak tercampur: **Implementasi** (kode ada), **Dites*
 | Komponen | Implementasi | Dites | Dipublikasi | Di-merge | Deploy |
 |---|---|---|---|---|---|
 | DS ↔ backend (klien + halaman Data backend) | Ya | Ya: backend `asah_api` 49a68d6 **lokal**, data uji fiktif; sama dengan SQL mandiri | Ya: `keymalz/asah_ds` (privat) | Tidak berlaku (repo DS) | Tidak |
+| Tab Prakiraan Belanja di frontend (SQ-14) | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#6` (bertumpuk di #5) | **Tidak** | **Tidak** |
 | Menu Analitik di frontend | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#5` | **Tidak** | **Tidak** |
 | Usulan `urgent_stockout` untuk Gen AI | Ya | Ya: kode latih Gen AI asli, jalur sementara | Ya: PR `oktavianprstyd/Asah_AE#1` | **Tidak** | Tidak berlaku |
-| Dashboard DS di Docker | Ya | Ya: 153 tes (saat itu), uji browser, siklus hidup | Ya (repo) | Tidak berlaku | **Tidak**, tidak ada URL |
+| Dashboard DS di Docker | Ya | Ya: 186 tes, uji browser, siklus hidup | Ya (repo) | Tidak berlaku | **Tidak**, tidak ada URL |
 
 Tidak ada perubahan pada `asah_api` dan tidak ada push ke `main` repo mana pun milik tim.
 

@@ -28,8 +28,9 @@ Berisi pipeline data, dashboard Streamlit, evaluasi forecasting, audit data inte
 | Forecasting FR-09 (LR vs Decision Tree + 2 baseline) | Dievaluasi; **belum ada model ML yang dipasang** | `reports/forecast/` |
 | Audit data intent untuk Gen AI | Selesai (usulan, tidak mengubah model Gen AI) | `reports/audit_intent.json` |
 | Integrasi backend (baca-saja, live) | Berjalan dan dites terhadap backend `asah_api` **lokal** (data uji fiktif): hasil sama dengan SQL mandiri | `src/sultaf_ds/api_client.py`, `reports/bukti_integrasi_backend/` |
+| Tab "Prakiraan Belanja" di aplikasi web (SQ-14/FR-17) | **Diimplementasi dan dites di browser, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#6`](https://github.com/Morxidia/asah_frontend/pull/6), bertumpuk di atas #5. Estimasi kebutuhan belanja mingguan (rata-rata 4 minggu), bukan prediksi stok habis dan bukan model ML | bagian 16 |
 | Tautan "Analitik" di aplikasi web | **Diimplementasi dan dites, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) | bagian 16 |
-| Docker | Build, jalan, sehat; 175 tes lulus di dalam container (dijalankan ulang 12 Des 2026), uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
+| Docker | Build, jalan, sehat; 186 tes lulus di dalam container (dijalankan ulang 12 Des 2026), uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
 | Repo GitHub + CI | Privat: [`keymalz/asah_ds`](https://github.com/keymalz/asah_ds); CI (tes + Docker) hijau | `.github/workflows/ci.yml` |
 | Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR terbuka: [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1), belum ditinjau | `outputs/integration/gen_ai/` |
 | Deployment publik | **Belum**. Tidak ada URL. Butuh login akun pemilik (lihat bagian 18) | bagian 18 |
@@ -46,6 +47,13 @@ Aturan NFR-07: data sintetis harus berlabel di dataset, di README, dan di UI.
 - **UI**: banner peringatan di setiap halaman dashboard selama sumbernya simulasi (dites oleh `tests/test_dashboard_app.py` dan uji browser).
 - Katalog, resep, dan harga penawaran berasal dari workbook sintetis. Histori belanja dibuat simulator berseed 20261204.
 - Nama dan alamat toko berasal dari sumber publik; produk, harga, dan stoknya sintetis.
+
+**Data primer dan alasan memakai data sintetis (Side Quest F15).** Teks resmi: utamakan data primer dari UMKM; bila tidak tersedia atau belum mencukupi, boleh data dummy atau publik yang sesuai karakteristik data asli.
+- *Primer yang ada*: wawancara Sultaf 22 Okt 2026 (kualitatif: masalah, prioritas, data yang tersedia, batas privasi) dan dokumen tim (Use Case, Project Plan, SRS).
+- *Primer yang tidak ada*: histori transaksi belanja (tanggal, bahan, jumlah, harga, toko), stok dan pemakaian harian. Menurut wawancara, nominal harga kontrak dan food cost bersifat internal manajemen. Nota fisik pasar disebut tersedia sebagai sampel, tetapi tidak diterima DS.
+- *Upaya*: daftar data minimum disusun (`reports/handoff.md` bagian 5) dan jalur impor data asli sudah dites (`src/sultaf_ds/client_import.py`, `tests/test_client_import.py`). **Tanggal dan kanal permintaan ke Sultaf tidak terdokumentasi di repo, sehingga tidak diklaim**; keterangan bahwa Sultaf belum merespons berasal dari pemilik DS, bukan dari bukti tertulis.
+- *Metode pembuatan*: simulator berseed 20261204 (`data/simulation/asumsi_simulasi.json`): permintaan mingguan per menu, pembulatan kuantitas, pemilihan toko, hasil di toko, harga realisasi, dan status pending dihasilkan dari asumsi tertulis; katalog dan resep umum dari workbook sintetis.
+- *Batasan*: hasil analisis membuktikan cara menghitung, bukan kondisi Sultaf; tidak ada klaim penghematan, stockout, atau akurasi lapangan. Ketika data asli masuk, jalur impor menggantikan simulasi tanpa mengubah kode.
 
 ## 3. Masalah dan peran data
 
@@ -116,7 +124,7 @@ Tidak ada Metabase. Streamlit adalah dashboard analitik; dashboard operasional d
 | `integrasi/patches/` | Patch yang belum diterapkan ke repo Full-stack |
 | `docs/` | Matriks Asah, SRS, integrasi, kontribusi Project Brief, pelacak, referensi teknis |
 | `handoff/` | Paket yang sudah dikirim ke tiap tim (cuplikan waktu, tidak diperbarui) |
-| `tests/` | 175 tes |
+| `tests/` | 186 tes |
 
 Detail aturan cleaning, kunci tabel, dan format keluaran: [`docs/referensi_teknis.md`](docs/referensi_teknis.md).
 
@@ -275,7 +283,7 @@ Ringkasan di sini, rincian dan tabel tahap di [`docs/integrasi.md`](docs/integra
 .\.venv\Scripts\python -m unittest discover -s tests
 ```
 
-175 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di mesin lokal (Windows) dan di CI GitHub (Linux). Di dalam container (`docker compose --profile tes run --rm tes`): 175 tes lulus, exit 0, 12 Des 2026 (sebelumnya 153 saat suite masih 153). Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
+186 tes, sekitar 1 menit, semuanya lolos pada 12 Des 2026 di mesin lokal (Windows) dan di CI GitHub (Linux). Di dalam container (`docker compose --profile tes run --rm tes`): 186 tes lulus, exit 0, 12 Des 2026 (sebelumnya 153 saat suite masih 153). Mencakup parsing, cleaning, KPI (termasuk kasus tepi),
 simulasi, forecasting, insight (termasuk daftar klaim terlarang), adapter API, audit intent, dan seluruh halaman Streamlit (AppTest).
 
 Uji browser (tidak ada di CI karena butuh Edge/Playwright): `python scripts/uji_browser_dashboard.py` menjalankan alur unggah dan menyapu
@@ -299,7 +307,7 @@ $env:SULTAF_URL_UJI = "http://localhost:8501"; python scripts/uji_browser_dashbo
 
 Backend di komputer ini dari dalam container: `SULTAF_API_URL=http://host.docker.internal:<port>` (bukan `localhost`) dan kunci lewat environment/`.env`
 (lihat `.env.example`). Diverifikasi 12 Des 2026: build, start sehat, restart, stop halus (±1 detik), `down`/`up` mempertahankan volume,
-`down -v` menghapusnya, 175 tes lulus di container, uji browser lulus.
+`down -v` menghapusnya, 186 tes lulus di container, uji browser lulus.
 
 **Temuan 404 saat membuka halaman langsung (`/bahan`, `/prakiraan`)**: hanya `/<halaman>/_stcore/health` dan `/<halaman>/_stcore/host-config`
 yang 404, dan hanya pada pemuatan awal tautan langsung ke halaman non-default (Streamlit menurunkan base path dari URL). Halaman tetap tampil

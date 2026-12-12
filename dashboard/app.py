@@ -4,6 +4,7 @@
 
 Satu filter global (tanggal, kategori, bahan, status, urgensi, supplier) berlaku di semua halaman.
 Semua angka dihitung oleh paket ``sultaf_ds``; berkas di folder ini hanya menampilkan.
+Variabel ``SULTAF_API_URL``/``SULTAF_API_KEY`` mengaktifkan halaman 'Data backend' (lihat api_client).
 Variabel lingkungan ``SULTAF_HALAMAN_AWAL`` (url_path halaman) hanya dipakai tes untuk membuka halaman tertentu.
 """
 
@@ -19,7 +20,7 @@ AKAR = Path(__file__).resolve().parent
 sys.path.insert(0, str(AKAR))
 
 import umum as U  # noqa: E402
-from halaman import bahan, mutu, perbarui, prakiraan, ringkasan, supplier  # noqa: E402
+from halaman import backend, bahan, mutu, perbarui, prakiraan, ringkasan, supplier  # noqa: E402
 
 st.set_page_config(page_title="Dashboard DS Sultaf (lokal)", layout="wide")
 
@@ -31,6 +32,8 @@ HALAMAN = [
     ("mutu", "Mutu Data & Metodologi", mutu),
     ("perbarui", "Perbarui data", perbarui),
 ]
+if os.environ.get("SULTAF_API_URL", "").strip():  # halaman backend hanya muncul bila diaktifkan lewat environment
+    HALAMAN.insert(5, ("backend", "Data backend", backend))
 awal = os.environ.get("SULTAF_HALAMAN_AWAL", "ringkasan")
 
 st.title("Dashboard belanja bahan - Sultaf (demo DS)")

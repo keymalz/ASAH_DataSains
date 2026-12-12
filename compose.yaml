@@ -6,8 +6,15 @@ services:
     ports:
       - "127.0.0.1:8501:8501"  # hanya bisa dibuka dari komputer ini
     environment:
-      # Mode data: simulasi (bawaan). Mode backend langsung: lihat README bagian 16; nilai rahasia lewat .env, bukan di berkas ini.
-      SULTAF_SUMBER_DATA: ${SULTAF_SUMBER_DATA:-simulasi}
+      # Halaman "Data backend" aktif hanya bila SULTAF_API_URL terisi (bawaan kosong = mati). Dari dalam container,
+      # "localhost" menunjuk ke container itu sendiri: pakai http://host.docker.internal:<port> untuk backend di komputer ini.
+      # Kunci/token HANYA dari .env atau shell, tidak pernah ditulis di berkas ini.
+      SULTAF_API_URL: ${SULTAF_API_URL:-}
+      SULTAF_API_KEY: ${SULTAF_API_KEY:-}
+      SULTAF_API_TOKEN: ${SULTAF_API_TOKEN:-}
+      SULTAF_API_LABEL: ${SULTAF_API_LABEL:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # perlu di Linux; Docker Desktop sudah menyediakannya
     volumes:
       - ledger:/ledger
     restart: unless-stopped

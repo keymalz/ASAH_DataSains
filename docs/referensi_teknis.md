@@ -46,7 +46,7 @@ Opsi: `--raw <path>`, `--reference <path>`, `--tanpa-enrichment`.
 
 ## Dashboard lokal (FR-16): catatan lama
 
-Hanya berjalan di komputer sendiri (`localhost`). Belum di-deploy dan belum terhubung ke aplikasi web.
+Berjalan lokal, di Docker, dan live di https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app (mode publik, simulasi). Belum terhubung ke aplikasi web yang berjalan (PR #5 belum di-merge).
 
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements-dashboard.txt -c requirements-lock.txt

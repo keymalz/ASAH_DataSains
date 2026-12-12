@@ -13,7 +13,7 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 
 ## Keadaan 12 Des 2026
 
-- Dashboard Streamlit enam halaman (+ halaman Data backend bila `SULTAF_API_URL` diisi); lokal dan Docker, belum di-deploy.
+- Dashboard Streamlit enam halaman (+ halaman Data backend bila `SULTAF_API_URL` diisi); lokal, Docker, dan **live di Streamlit Community Cloud (mode publik, simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app**.
 - Forecasting: baseline rata-rata 4 minggu menang di validasi; **tidak ada model ML terpasang** (`reports/forecast/`).
 - Audit data intent untuk Gen AI (`reports/audit_intent.json`). Koreksi: Gen AI sudah menambah 80 kalimat `urgent_stockout` di kode latih mereka. Usulan DS
   (60 kalimat + tantangan beku) divalidasi dan diajukan: PR `oktavianprstyd/Asah_AE#1`, belum ditinjau.
@@ -24,7 +24,7 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 
 ## Hal yang menunggu keputusan manusia
 
-1. Deploy dashboard: butuh login pemilik akun ke Streamlit Community Cloud (GitHub OAuth) dan persetujuan supervisor; putuskan apakah dashboard butuh autentikasi.
+1. Dashboard sudah live publik (simulasi). Full-stack mengisi `VITE_ANALYTICS_URL` dengan URL itu; bila nanti memakai data nyata, ganti ke mode `manajemen` (login) atau jangan publik.
 2. Tim Full-stack: tinjau dan merge `asah_frontend#5` lalu `#6` (tab Prakiraan Belanja); putuskan perluasan skema (urgensi, tautan pembelian, harga null). Uji integrasi terhadap backend yang di-deploy.
 3. Oktavian: tinjau `Asah_AE#1` (definisi `urgent_stockout`, keluarga K15, pengecoh), pakai/ubah/tolak usulan split.
 5. Sumber angka "11 bahan terencana vs 9 teramati" (DATA-07).

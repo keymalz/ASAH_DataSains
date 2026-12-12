@@ -275,7 +275,7 @@ Ringkasan di sini, rincian dan tabel tahap di [`docs/integrasi.md`](docs/integra
   harga kosong vs Rp0, kode bahan yang sama dengan katalog DS. Tidak ada perubahan ke backend yang dibuat.
 - Menu "Analitik" hanya untuk peran MANAJEMEN: PR [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) (branch
   `integration/ds-analytics-link`, +33 baris, `tsc -b`, build, dan eslint lolos; dites di browser: KOKI tidak melihat menu, MANAJEMEN melihat dan
-  tombol membuka `VITE_ANALYTICS_URL`). **Belum di-merge dan belum di-deploy.** Dashboard Streamlit sendiri belum punya login.
+  tombol membuka `VITE_ANALYTICS_URL`). **PR belum di-merge**, jadi tombol belum ada di aplikasi web yang berjalan. Dashboard Streamlit sudah live (mode publik, simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app .
 
 ## 17. Tes dan bukti
 
@@ -337,7 +337,8 @@ Jalur file memakai `Path(__file__)` (relatif repo), keluaran analitik ada di rep
 4. **Deploy**, tunggu build selesai, lalu kirim URL-nya ke sini untuk diverifikasi.
 5. Akses penilai ke **repo privat**: GitHub → repo → Settings → Collaborators → *Add people* (peran Read) untuk akun GitHub penilai. App publik di Cloud tetap bisa dibuka tanpa akses repo.
 
-Deployment publik **belum dilakukan dan tidak ada URL**. Sampai itu terjadi, kesiapan di atas adalah hasil simulasi lokal, bukan bukti bahwa app berjalan di Cloud.
+**Deployment publik sudah dilakukan (12 Des 2026): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app**
+Streamlit Community Cloud, repo `keymalz/asah_ds`, branch `main`, `dashboard/app.py`, Python 3.12, secret `SULTAF_MODE="publik"`, app diatur publik (hanya data simulasi). Diverifikasi dari luar tanpa login: halaman terbuka, enam halaman dibuka satu per satu tanpa galat, banner "Demo publik" dan label "DATA SIMULASI" tampil di semuanya, tidak ada halaman Data backend, halaman Perbarui data hanya menawarkan "Uji / simulasi". Belum diuji: isolasi unggahan antar pengunjung di Cloud (hanya dites lokal), dan mode `manajemen` terhadap backend yang di-deploy.
 
 ## 19. Keterbatasan dan yang tidak boleh diklaim
 
@@ -345,7 +346,7 @@ Deployment publik **belum dilakukan dan tidak ada URL**. Sampai itu terjadi, kes
 - Simulasi memuat 53 bahan, katalog 61; delapan bahan tanpa riwayat tidak diberi estimasi.
 - Selisih jumlah bahan terencana vs teramati (arahan tim menyebut 11 vs 9) **tidak bisa diverifikasi dari data di repo ini**; DS tidak mengarang bahan atau angkanya. Butuh klarifikasi sumbernya (lihat `docs/tracker.md`).
 - Konversi kg→butir (telur) dan pak→lembar (roti pita) ditolak supervisor dan tidak dilakukan.
-- Dashboard dapat dibuka dari aplikasi web lewat PR yang belum di-merge; belum di-deploy dan belum punya login sendiri.
+- Dashboard live (publik, simulasi) di URL bagian 18; tautan dari aplikasi web lewat PR #5 yang belum di-merge.
 - Integrasi live hanya diuji terhadap backend lokal berisi data uji fiktif, bukan backend tim yang di-deploy.
 - Prakiraan tidak mengendalikan stok atau pembelian; tidak ada integrasi ERP.
 - Kontrak data v0.2.0 berstatus PROPOSED.

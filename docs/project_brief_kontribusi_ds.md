@@ -11,14 +11,14 @@ prakiraan kebutuhan mingguan. Rata-rata 4 minggu mengalahkan Linear Regression d
 model ML yang dipasang. Audit data intent menemukan bahwa pemisahan acak membocorkan 12,2% kalimat uji. Dashboard membaca data dari backend aplikasi (diuji pada backend lokal berisi data uji fiktif: hasil sama dengan hitungan SQL mandiri).
 
 **Belum terbukti / harapan.** Manfaat bagi Sultaf (hemat waktu belanja, berkurangnya bahan habis) belum bisa diukur karena belum ada data
-transaksi nyata. Menu Analitik di aplikasi web sudah dibuat dan dites, tetapi PR-nya belum di-merge; dashboard belum di-deploy dan belum ada URL publik.
+transaksi nyata. Menu Analitik di aplikasi web sudah dibuat dan dites, tetapi PR-nya belum di-merge; dashboard sudah live di https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app (mode publik, data simulasi).
 
 ## Untuk "Status Akhir vs Project Plan" (Bagian 3)
 
 | Fitur / hasil kerja | Target awal / indikator selesai | Status dan bukti | Perubahan / kendala |
 |---|---|---|---|
 | Model prediksi FR-09 | Minimal 2 model (LR vs DT), MAE/RMSE pada test 20%, alasan pemilihan di README | **Selesai** (data simulasi). `reports/forecast/`, README bagian 13 | Target diubah menjadi kuantitas permintaan belanja karena data stok/pemakaian tidak ada. Tidak ada model ML terpasang karena baseline menang di validasi |
-| Dashboard DS FR-16 | Filter periode, indikator pengeluaran, rekomendasi stok; tertaut di dashboard monitoring | **Sebagian Selesai**. Dashboard lokal dan Docker: `reports/bukti_uji_browser/`, `reports/bukti_uji_container/`; tautan di web: PR `Morxidia/asah_frontend#5` | PR belum di-merge, dashboard belum di-deploy dan belum punya login (menunggu tinjauan Full-stack, persetujuan supervisor, dan login akun pemilik untuk hosting) |
+| Dashboard DS FR-16 | Filter periode, indikator pengeluaran, rekomendasi stok; tertaut di dashboard monitoring | **Sebagian Selesai**. Dashboard lokal dan Docker: `reports/bukti_uji_browser/`, `reports/bukti_uji_container/`; tautan di web: PR `Morxidia/asah_frontend#5` | Dashboard live: https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app (publik, simulasi). PR belum di-merge (menunggu tinjauan Full-stack) |
 | Unggah CSV FR-18 | Grafik terbarui ≤ 5 detik | **Selesai**. Uji browser ~0,23 detik | Hanya pada dashboard lokal |
 | Prediksi di web app FR-17 | Rekomendasi stok tampil di dashboard monitoring | **Belum Selesai**. Keluaran siap: `outputs/integration/estimasi_permintaan_mingguan.json` | Butuh integrasi Full-stack; "stok hampir habis" tak bisa dihitung tanpa data stok |
 | Kamus data FR-12 | Kamus data lengkap | **Selesai**. `reports/data_dictionary.md` | - |

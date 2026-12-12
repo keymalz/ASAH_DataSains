@@ -107,7 +107,7 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | QA-06 | `docker build`, jalan, tes di container, uji browser, siklus hidup | P2 | VERIFIED | image 1,08 GB, non-root, sehat; 153 tes di container (jumlah saat itu); `reports/bukti_uji_container/` LULUS; restart/stop/down/up/volume diuji; temuan 404 dijelaskan (perilaku Streamlit) di README 18 |
 | QA-07 | UAT dengan pengguna | P1 | NOT_STARTED | laporan UAT belum ada |
 | DEPLOY-01 | Konfigurasi siap deploy gratis | P2 | IMPLEMENTED | `Dockerfile`, `compose.yaml`, `.env.example` |
-| DEPLOY-02 | Deploy | P1 | **BLOCKED** | Streamlit Community Cloud butuh login GitHub OAuth atas akun pemilik dan izin akses repo privat (langkah pemilik akun); persetujuan supervisor; tidak ada URL. Tidak ada sumber daya berbayar dipakai |
+| DEPLOY-02 | Deploy | P1 | VERIFIED | Streamlit Community Cloud (gratis), dilakukan pemilik akun: https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app; mode publik, app publik; enam halaman dibuka tanpa login dan tanpa galat. Belum diuji: isolasi unggahan di Cloud, mode manajemen terhadap backend ter-deploy |
 | DEPLOY-03 | Cek diff sebelum push | P0 | VERIFIED | prosedur dijalankan sebelum tiap commit |
 | DOC-01 | README | P0 | VERIFIED | `README.md` 20 bagian |
 | DOC-02 | Matriks 21 kriteria | P0 | VERIFIED | `docs/asah_checklist.md` |

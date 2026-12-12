@@ -27,8 +27,11 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 E2E = ROOT / "contracts" / "contoh" / "skenario_e2e"
-BUKTI = ROOT / "reports" / "bukti_uji_browser"
-URL = "http://localhost:8599"
+BUKTI = ROOT / "reports" / ("bukti_uji_container" if os.environ.get("SULTAF_URL_UJI") else "bukti_uji_browser")
+# Bila SULTAF_URL_UJI diisi (mis. http://localhost:8501 milik container), skrip menguji server itu dan tidak menjalankan server
+# sendiri; bukti disimpan terpisah di reports/bukti_uji_container/. Mulai dari ledger kosong (docker compose down -v).
+URL_LUAR = os.environ.get("SULTAF_URL_UJI", "").rstrip("/")
+URL = URL_LUAR or "http://localhost:8599"
 VENV = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 HALAMAN = [("ringkasan", "Ringkasan Belanja"), ("bahan", "Analitik Bahan"), ("supplier", "Analitik Supplier"),
            ("prakiraan", "Prakiraan & Rekomendasi"), ("mutu", "Mutu Data & Metodologi"), ("perbarui", "Perbarui data")]
@@ -198,39 +201,43 @@ def main() -> int:
     BUKTI.mkdir(parents=True, exist_ok=True)
     for lama in BUKTI.glob("*.png"):
         lama.unlink()
-    with tempfile.TemporaryDirectory() as ledger:
+    ledger_dir = tempfile.TemporaryDirectory()
+    server = None
+    if not URL_LUAR:
         server = subprocess.Popen(
             [str(VENV), "-m", "streamlit", "run", str(ROOT / "dashboard" / "app.py"), "--server.port", "8599",
              "--server.address", "localhost", "--server.headless", "true", "--browser.gatherUsageStats", "false"],
-            env={**os.environ, "SULTAF_LEDGER_DIR": ledger}, cwd=ROOT,
+            env={**os.environ, "SULTAF_LEDGER_DIR": ledger_dir.name}, cwd=ROOT,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        try:
-            for _ in range(60):
-                try:
-                    urllib.request.urlopen(URL, timeout=2)
-                    break
-                except OSError:
-                    time.sleep(1)
-            with sync_playwright() as p:
-                browser = p.chromium.launch(channel="msedge")  # Edge terpasang, profil sementara
-                page = browser.new_page(viewport={"width": 1440, "height": 900})
-                page.set_default_timeout(30000)
-                expect.set_options(timeout=30000)
-                try:
-                    langkah = bagian_a(page)
-                    sapuan = bagian_b(browser)
-                except Exception:
-                    page.screenshot(path=BUKTI / "gagal.png")
-                    raise
-                finally:
-                    versi = browser.version
-                    browser.close()
-        finally:
+    try:
+        for _ in range(60):
+            try:
+                urllib.request.urlopen(URL, timeout=2)
+                break
+            except OSError:
+                time.sleep(1)
+        with sync_playwright() as p:
+            browser = p.chromium.launch(channel="msedge")  # Edge terpasang, profil sementara
+            page = browser.new_page(viewport={"width": 1440, "height": 900})
+            page.set_default_timeout(30000)
+            expect.set_options(timeout=30000)
+            try:
+                langkah = bagian_a(page)
+                sapuan = bagian_b(browser)
+            except Exception:
+                page.screenshot(path=BUKTI / "gagal.png")
+                raise
+            finally:
+                versi = browser.version
+                browser.close()
+    finally:
+        if server:
             server.terminate()
             server.wait(timeout=20)
+        ledger_dir.cleanup()
     bermasalah = [s for s in sapuan if s["galat_streamlit"] or s["overflow_horizontal"] or not s["label_simulasi_terlihat"]]
     hasil = {"dijalankan": dt.datetime.now().isoformat(timespec="seconds"), "browser": f"Microsoft Edge {versi} (headless)",
-             "data": "UJI/SIMULASI - bukan transaksi Sultaf", "hasil": "LULUS" if not bermasalah else "GAGAL",
+             "target": URL, "data": "UJI/SIMULASI - bukan transaksi Sultaf", "hasil": "LULUS" if not bermasalah else "GAGAL",
              "bagian_a_alur": langkah, "bagian_b_sapuan_halaman": sapuan, "bagian_b_bermasalah": bermasalah}
     (BUKTI / "hasil.json").write_text(json.dumps(hasil, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: hasil[k] for k in ("hasil", "browser", "bagian_b_bermasalah")}, ensure_ascii=False, indent=1))

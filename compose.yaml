@@ -1,10 +1,22 @@
 services:
   dashboard:
-    build: .
+    build:
+      context: .
+      target: runtime
     ports:
       - "127.0.0.1:8501:8501"  # hanya bisa dibuka dari komputer ini
+    environment:
+      # Mode data: simulasi (bawaan). Mode backend langsung: lihat README bagian 16; nilai rahasia lewat .env, bukan di berkas ini.
+      SULTAF_SUMBER_DATA: ${SULTAF_SUMBER_DATA:-simulasi}
     volumes:
       - ledger:/ledger
+    restart: unless-stopped
+
+  tes:  # docker compose --profile tes run --rm tes
+    profiles: ["tes"]
+    build:
+      context: .
+      target: tes
 
 volumes:
   ledger:

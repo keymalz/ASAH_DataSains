@@ -1,14 +1,16 @@
-# Hanya yang disalin Dockerfile yang boleh masuk konteks build
-*
-!requirements-docker.txt
-!.streamlit
-!src
-!dashboard
-!data/processed
-!data/simulation
-!outputs/fr09/fr09_kuantitas_mingguan.csv
-!reports/forecast
-!reports/qa_summary.json
+# Daftar tolak. Target "runtime" hanya menyalin berkas yang disebut Dockerfile; target "tes" menyalin sisanya.
+.git
+.github
+.venv
 **/__pycache__
 **/*.pyc
+.env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+data/client_batches/*
+!data/client_batches/CONTOH_UJI_*.csv
+handoff/*.zip
+reports/bukti_uji_browser
+reports/bukti_uji_container
+*.log

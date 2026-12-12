@@ -1,7 +1,17 @@
 # Dashboard DS (Streamlit). Data di dalam image adalah data SIMULASI.
-FROM python:3.12-slim
+# Dua target: "tes" (seluruh repo + dependensi terkunci, menjalankan unittest) dan "runtime" (default, minimal).
 
+FROM python:3.12-slim AS tes
 WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements.txt requirements-dashboard.txt requirements-lock.txt ./
+RUN pip install --no-cache-dir -r requirements-dashboard.txt -c requirements-lock.txt
+COPY . .
+CMD ["python", "-m", "unittest", "discover", "-s", "tests"]
+
+FROM python:3.12-slim AS runtime
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements-docker.txt .
 RUN pip install --no-cache-dir -r requirements-docker.txt
 
@@ -20,6 +30,6 @@ RUN useradd --create-home app && mkdir /ledger && chown app /ledger
 USER app
 
 EXPOSE 8501
-HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
 # config.toml mengikat ke localhost; di dalam container harus 0.0.0.0
 CMD ["streamlit", "run", "dashboard/app.py", "--server.address=0.0.0.0", "--server.port=8501"]

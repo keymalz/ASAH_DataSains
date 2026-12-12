@@ -15,15 +15,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from sultaf_ds import forecasting as F  # noqa: E402
 from sultaf_ds.fr09_loader import muat_split  # noqa: E402
 
 DATA = ROOT / "outputs" / "fr09" / "fr09_kuantitas_mingguan.csv"
@@ -40,16 +38,11 @@ SEED, N_BOOT = 20261208, 5000
 
 
 def model(numerik: list[str]) -> Pipeline:
-    prep = ColumnTransformer([
-        ("kategori", Pipeline([("onehot", OneHotEncoder(handle_unknown="ignore"))]), ["id_bahan"]),
-        ("numerik", Pipeline([("imputer", SimpleImputer(strategy="median", add_indicator=True))]), numerik),
-    ], remainder="drop")
-    return Pipeline([("prep", prep), ("model", LinearRegression())])
+    return F.buat_pipeline(LinearRegression(), numerik)
 
 
 def median_mae_relatif(d: pd.DataFrame, kolom: str) -> float:
-    g = d.assign(err=(d["y"] - d[kolom]).abs()).groupby("id_bahan")
-    return float((g["err"].mean() / g["y"].mean().clip(lower=1e-9)).median())
+    return F.median_mae_relatif(d, kolom)
 
 
 def selang(d: pd.DataFrame, a: str, b: str, rng) -> tuple[float, float, float]:

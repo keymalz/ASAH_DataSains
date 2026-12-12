@@ -1,5 +1,5 @@
 {
-  "dijalankan": "2026-12-12T18:31:06",
+  "dijalankan": "2026-12-12T19:37:54",
   "browser": "Microsoft Edge 158.0.4370.61 (headless)",
   "target": "http://localhost:8501",
   "data": "UJI/SIMULASI - bukan transaksi Sultaf",
@@ -13,7 +13,7 @@
         "Item baru": "5",
         "Diperbarui": "0",
         "Tidak berubah": "0",
-        "_detik_dari_klik_sampai_pesan": 0.22
+        "_detik_dari_klik_sampai_pesan": 0.35
       }
     },
     {
@@ -33,7 +33,7 @@
         "Item baru": "0",
         "Diperbarui": "1",
         "Tidak berubah": "0",
-        "_detik_dari_klik_sampai_pesan": 0.25
+        "_detik_dari_klik_sampai_pesan": 0.35
       }
     },
     {

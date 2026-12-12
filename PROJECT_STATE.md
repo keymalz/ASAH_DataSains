@@ -8,7 +8,7 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 | Fase sekarang | Finalisasi DS fase II: integrasi live, Docker, publikasi, PR lintas repo, audit kepatuhan. Pelacak lengkap: `docs/tracker.md` |
 | Repo | `sultaf-data-science` lokal, remote `origin` = `https://github.com/keymalz/asah_ds` (**privat**), branch `main`, CI hijau |
 | Asal | `git subtree split --prefix=data_science` dari `asah_kece`; riwayat dan atribusi (keymalz, saasina/Fariz) terbawa. Repo lama tidak diubah |
-| Tes | 175 tes OK (12 Des 2026, lokal dan CI); Docker: image dibangun, sehat, uji browser terhadap container LULUS |
+| Tes | 186 tes OK (12 Des 2026, lokal dan CI); Docker: image dibangun, sehat, uji browser terhadap container LULUS |
 | PIC | Muhammad Kemal Sabda Majid; eksperimen forecasting awal oleh Muhammad Fariz Syahada |
 
 ## Keadaan 12 Des 2026
@@ -19,12 +19,13 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
   (60 kalimat + tantangan beku) divalidasi dan diajukan: PR `oktavianprstyd/Asah_AE#1`, belum ditinjau.
 - Klien backend live + adapter, diuji terhadap backend `asah_api` lokal berisi data uji fiktif (sama dengan SQL mandiri). Menu Analitik: PR `Morxidia/asah_frontend#5`
   (dites, belum di-merge).
-- Matriks Asah: 16 Terpenuhi, 4 Sebagian, 1 Belum Terpenuhi (`docs/asah_checklist.md`); SRS: `docs/srs_compliance.md`.
+- Matriks Asah: 18 Terpenuhi, 3 Sebagian (SQ-05, SQ-06, SQ-14), 0 Belum; Main Quest 7/7, Side Quest 11/14 (`docs/asah_checklist.md`); SRS: `docs/srs_compliance.md`.
+- Dashboard punya tiga mode akses (`SULTAF_MODE`: publik bawaan, lokal, manajemen dengan login backend); siap deploy publik demo simulasi, menunggu login pemilik akun (README 18).
 
 ## Hal yang menunggu keputusan manusia
 
 1. Deploy dashboard: butuh login pemilik akun ke Streamlit Community Cloud (GitHub OAuth) dan persetujuan supervisor; putuskan apakah dashboard butuh autentikasi.
-2. Tim Full-stack: tinjau dan merge `asah_frontend#5`; putuskan perluasan skema (urgensi, tautan pembelian, harga null). Uji integrasi terhadap backend yang di-deploy.
+2. Tim Full-stack: tinjau dan merge `asah_frontend#5` lalu `#6` (tab Prakiraan Belanja); putuskan perluasan skema (urgensi, tautan pembelian, harga null). Uji integrasi terhadap backend yang di-deploy.
 3. Oktavian: tinjau `Asah_AE#1` (definisi `urgent_stockout`, keluarga K15, pengecoh), pakai/ubah/tolak usulan split.
 5. Sumber angka "11 bahan terencana vs 9 teramati" (DATA-07).
 6. Data primer Sultaf.

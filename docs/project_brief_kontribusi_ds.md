@@ -5,7 +5,7 @@ mengisi bagian Full-stack dan Gen AI. Semua angka berasal dari data **sintetis/s
 
 ## Untuk "Ringkasan Hasil" (bagian DS, di bawah 250 kata bila digabung)
 
-**Terbukti (pada data simulasi).** Repo Data Science berisi pipeline pembersihan data yang dapat diulang dan dites (175 tes lolos, lokal dan di CI GitHub), dijalankan di Docker dan dites di browser,
+**Terbukti (pada data simulasi).** Repo Data Science berisi pipeline pembersihan data yang dapat diulang dan dites (186 tes lolos, lokal dan di CI GitHub), dijalankan di Docker dan dites di browser,
 dashboard Streamlit enam halaman dengan filter yang konsisten, unggah CSV yang diperbarui dalam sekitar 0,23 detik, dan evaluasi
 prakiraan kebutuhan mingguan. Rata-rata 4 minggu mengalahkan Linear Regression dan Decision Tree pada validasi, sehingga tidak ada
 model ML yang dipasang. Audit data intent menemukan bahwa pemisahan acak membocorkan 12,2% kalimat uji. Dashboard membaca data dari backend aplikasi (diuji pada backend lokal berisi data uji fiktif: hasil sama dengan hitungan SQL mandiri).
@@ -26,11 +26,11 @@ transaksi nyata. Menu Analitik di aplikasi web sudah dibuat dan dites, tetapi PR
 
 ## Untuk "Checklist Teknis dan Bukti" (Bagian 4)
 
-Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (16 Terpenuhi, 4 Sebagian, 1 Belum Terpenuhi dari 21).
+Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (18 Terpenuhi, 3 Sebagian, 0 Belum Terpenuhi dari 21; Main Quest 7/7, Side Quest 11/14).
 
 | LP / jenis quest | List Tech Stack | Status | Lokasi bukti |
 |---|---|---|---|
-| Data Science / Main Quest | Identifikasi masalah dan peran data (F3) | Sebagian. Kesepakatan tertulis tim belum ada | README bagian 3 |
+| Data Science / Main Quest | Identifikasi masalah dan peran data (F3) | Terpenuhi, berdasarkan dokumen tim (Interview dan Use Case, Project Plan, SRS). Persetujuan tertulis atas rumusan DS belum ada | README bagian 3, `docs/asah_checklist.md` |
 | Data Science / Main Quest | Pertanyaan bisnis (F4) | Terpenuhi | `src/sultaf_ds/insight.py`, README bagian 3 |
 | Data Science / Main Quest | Data wrangling (F5) | Terpenuhi | `reports/qa_report.md`, `data/review/lineage_baris_mentah.csv` |
 | Data Science / Main Quest | Analisis dan penjelasan (F6) | Terpenuhi | Halaman Analitik Bahan/Supplier, notebook |
@@ -38,12 +38,12 @@ Baris Data Science. Status mengikuti [`asah_checklist.md`](asah_checklist.md) (1
 | Data Science / Main Quest | Data untuk tim lain + cara pakai (F8) | Terpenuhi | `outputs/integration/`, `contracts/`, `handoff/` |
 | Data Science / Main Quest | Verifikasi data dan hasil (F9) | Terpenuhi | `reports/perbandingan_v1.csv`, `tests/test_kpi_edge.py` |
 | Data Science / Side Quest | Dashboard Streamlit, indikator, filter, pembaruan data (F12-F14) | Terpenuhi | `reports/bukti_uji_browser/hasil.json` |
-| Data Science / Side Quest | Data primer atau dummy berlabel (F15) | Sebagian. Data primer belum ada | README bagian 2 |
+| Data Science / Side Quest | Data primer atau dummy berlabel (F15) | Terpenuhi lewat jalur dummy berlabel yang diizinkan teks resmi; data primer transaksi belum diterima dan bukti permintaan data belum ada | README bagian 2 |
 | Data Science / Side Quest | Integrasi dashboard ke web (F16) | Sebagian. Diimplementasi dan dites; PR terbuka, belum di-merge/deploy | PR `Morxidia/asah_frontend#5` |
 | Data Science / Side Quest | Format data dengan Gen AI (F18) | Sebagian. Usulan data disiapkan dan divalidasi; belum disepakati | `reports/audit_intent.json`, PR `oktavianprstyd/Asah_AE#1` |
 | Data Science / Side Quest | Feature engineering, kamus data, split tanpa kebocoran (F19-F21) | Terpenuhi | `reports/audit_kebocoran_fr09.csv`, `reports/data_dictionary.md` |
 | Data Science / Side Quest | Model, uji fitur, uji held-out, perbandingan (F23-F26) | Terpenuhi | `reports/forecast/`, `reports/f24/` |
-| Data Science / Side Quest | Integrasi prediksi ke web (F27) | Belum Terpenuhi | `outputs/integration/estimasi_permintaan_mingguan.json` (persiapan) |
+| Data Science / Side Quest | Integrasi prediksi ke web (F27) | Sebagian. Tab Prakiraan Belanja diimplementasi dan dites; PR terbuka, belum di-merge/deploy; estimasi kebutuhan belanja, bukan prediksi stok dan bukan model ML | PR `Morxidia/asah_frontend#6`, `outputs/integration/estimasi_permintaan_mingguan.json` |
 
 ## Untuk "Ringkasan Pengujian dan Evaluasi" (Bagian 5)
 

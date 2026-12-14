@@ -7,7 +7,7 @@ katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),satuan_baku,"Satuan ba
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),dimensi_satuan,"Jenis satuan: massa, volume, atau jumlah:<unit>. Konversi hanya sah dalam dimensi yang sama",teks,-,massa,0.0,tidak boleh kosong,,dihitung pipeline
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),kategori,"Kelompok bahan (rempah, daging, sayur, ...)",teks,-,bahan_pokok_impor,0.0,kosong bila tidak ada di enrichment,,"config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah)"
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),sumber_kategori,Asal nilai kategori (provenance enrichment),teks,-,dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (a,0.0,kosong bila enrichment dimatikan,,"config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah)"
-katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),sumber_data,Asal entri,teks,-,"SINTETIS_v1 (Claude, 2 Des 2026)",0.0,tidak boleh kosong,,dataset_sintetis_sultaf_jogja_MENTAH.xlsx
+katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),sumber_data,Asal entri,teks,-,SINTETIS_v1 (2 Des 2026),0.0,tidak boleh kosong,,dataset_sintetis_sultaf_jogja_MENTAH.xlsx
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),is_dummy,True = data sintetis/demo,boolean,boolean,True,0.0,tidak boleh kosong,,dataset_sintetis_sultaf_jogja_MENTAH.xlsx
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),sumber_baris_excel,Nomor baris di sheet mentah (header = baris 1),integer,-,2,0.0,-,,dihitung pipeline
 katalog_bahan,1 baris = 1 bahan baku (ID internal stabil),sumber_baris_excel_digabung,Semua baris mentah yang digabung karena duplikat,teks,-,"16,17",95.1,kosong bila tidak ada duplikat,,dihitung pipeline

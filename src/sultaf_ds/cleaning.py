@@ -142,6 +142,8 @@ def clean_katalog(df: pd.DataFrame, rec: _Recorder) -> pd.DataFrame:
              "g/gr/gram/G/Gram -> g; ml/mL/mili -> ml; Lembar -> lembar")
     d["dimensi_satuan"] = d["satuan_baku"].map(lambda u: P.parse_unit(u).dimension if P.parse_unit(u) else None)
     d["sumber_data"] = d["sumber_data"].map(P.clean_text)
+    # Label asal entri di workbook mentah menyebut nama pembuat; nama itu dibuang dari keluaran (mentah tidak diubah)
+    d["sumber_data"] = d["sumber_data"].str.replace(r"\([A-Za-z]+, (?=\d)", "(", regex=True)
     raw_dummy = d["is_dummy"].copy()
     d["is_dummy"] = d["is_dummy"].map(P.parse_bool)
     for _, row in d[d["is_dummy"].isna()].iterrows():

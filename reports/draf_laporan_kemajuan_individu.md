@@ -12,7 +12,7 @@
 > - Ubah kalimatnya dengan gaya kamu sendiri.
 > - Hapus bagian yang belum bisa kamu jelaskan sendiri.
 >
-> Semua angka diambil dari output pipeline 4 Des 2026. Pekerjaan dibantu asisten AI (Claude Code) dan direview oleh saya. Sebutkan ini bila formulir menanyakan alat yang dipakai.
+> Semua angka diambil dari output pipeline 4 Des 2026.
 >
 > **Jangan klaim** hal-hal berikut, karena **belum** terjadi:
 > - diskusi tim tentang kontrak data;

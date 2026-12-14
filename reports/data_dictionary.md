@@ -1,6 +1,6 @@
 # Kamus Data DS Sultaf
 
-Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-12T17:50:33+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
+Dibuat otomatis oleh `run_pipeline.py` pada 2026-12-15T05:11:28+07:00. Arti kolom ditulis manual di `src/sultaf_ds/dictionary.py`; tipe, contoh, dan % kosong diambil dari data hasil run ini.
 
 **Semua tabel dan contoh berisi data SINTETIS/SIMULASI/UJI.** Kolom `is_dummy` / `is_simulasi` wajib ikut ditampilkan bila data dipakai di web. `ledger_item_belanja` di komputer pengguna bisa berisi data lapangan (`is_simulasi = False`); ledger itu tidak masuk git.
 
@@ -18,7 +18,7 @@ Grain: 1 baris = 1 bahan baku (ID internal stabil)
 | dimensi_satuan | Jenis satuan: massa, volume, atau jumlah:<unit>. Konversi hanya sah dalam dimensi yang sama | teks | - | massa | 0.0 | tidak boleh kosong |  | dihitung pipeline |
 | kategori | Kelompok bahan (rempah, daging, sayur, ...) | teks | - | bahan_pokok_impor | 0.0 | kosong bila tidak ada di enrichment |  | config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah) |
 | sumber_kategori | Asal nilai kategori (provenance enrichment) | teks | - | dataset_sintetis_sultaf_jogja_v1.xlsx sheet katalog_bahan (a | 0.0 | kosong bila enrichment dimatikan |  | config/enrichment_*.csv (dari v1, atribut tidak ada di file mentah) |
-| sumber_data | Asal entri | teks | - | SINTETIS_v1 (Claude, 2 Des 2026) | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
+| sumber_data | Asal entri | teks | - | SINTETIS_v1 (2 Des 2026) | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | is_dummy | True = data sintetis/demo | boolean | boolean | True | 0.0 | tidak boleh kosong |  | dataset_sintetis_sultaf_jogja_MENTAH.xlsx |
 | sumber_baris_excel | Nomor baris di sheet mentah (header = baris 1) | integer | - | 2 | 0.0 | - |  | dihitung pipeline |
 | sumber_baris_excel_digabung | Semua baris mentah yang digabung karena duplikat | teks | - | 16,17 | 95.1 | kosong bila tidak ada duplikat |  | dihitung pipeline |

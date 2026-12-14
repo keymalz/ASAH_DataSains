@@ -15,7 +15,7 @@
     "zona_waktu": "Asia/Jakarta (WIB)",
     "basis": "waktu_permintaan"
   },
-  "terakhir_diperbarui": "2026-12-12T17:50:33+07:00",
+  "terakhir_diperbarui": "2026-12-15T05:11:28+07:00",
   "generator": "run_pipeline.py",
   "sumber_data": [
     "SIMULASI_v1 (seed 20261204) - data demo, bukan transaksi Sultaf",

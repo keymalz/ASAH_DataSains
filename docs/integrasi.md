@@ -1,6 +1,6 @@
 # Integrasi DS dengan aplikasi web dan Gen AI
 
-Status 12 Des 2026 (diperbarui setelah integrasi live): **diimplementasi dan dites lokal; dua PR terbuka; belum ada merge dan belum ada deploy.**
+Status 12 Des 2026 (diperbarui setelah integrasi live): **diimplementasi dan dites lokal; ketiga PR sudah di-merge (frontend #5 dan #6 pada 13 Des, Asah_AE#1 pada 14 Des); dashboard Streamlit live; belum diverifikasi di web tim yang di-deploy.**
 
 ## Tahap per komponen
 
@@ -9,9 +9,9 @@ Lima tahap dipisah supaya tidak tercampur: **Implementasi** (kode ada), **Dites*
 | Komponen | Implementasi | Dites | Dipublikasi | Di-merge | Deploy |
 |---|---|---|---|---|---|
 | DS ↔ backend (klien + halaman Data backend) | Ya | Ya: backend `asah_api` 49a68d6 **lokal**, data uji fiktif; sama dengan SQL mandiri | Ya: `keymalz/asah_ds` (privat) | Tidak berlaku (repo DS) | Tidak |
-| Tab Prakiraan Belanja di frontend (SQ-14) | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#6` (bertumpuk di #5) | **Tidak** | **Tidak** |
-| Menu Analitik di frontend | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#5` | **Tidak** | **Tidak** |
-| Usulan `urgent_stockout` untuk Gen AI | Ya | Ya: kode latih Gen AI asli, jalur sementara | Ya: PR `oktavianprstyd/Asah_AE#1` | **Tidak** | Tidak berlaku |
+| Tab Prakiraan Belanja di frontend (SQ-14) | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#6`, sudah di-merge | Di-merge ke `main` | **Belum diverifikasi** |
+| Menu Analitik di frontend | Ya | Ya: tsc, build, eslint, uji browser per peran | Ya: PR `Morxidia/asah_frontend#5`, sudah di-merge | Di-merge ke `main` | **Belum diverifikasi** (butuh `VITE_ANALYTICS_URL` di hosting) |
+| Usulan `urgent_stockout` untuk Gen AI | Ya | Ya: kode latih Gen AI asli, jalur sementara | Ya: PR `oktavianprstyd/Asah_AE#1`, di-merge oleh Oktavian 14 Des tanpa review tertulis | Di-merge ke `main` Asah_AE | Tidak berlaku |
 | Dashboard DS di Docker | Ya | Ya: 186 tes, uji browser, siklus hidup | Ya (repo) | Tidak berlaku | Ya: https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app (publik, simulasi) |
 
 Tidak ada perubahan pada `asah_api` dan tidak ada push ke `main` repo mana pun milik tim.

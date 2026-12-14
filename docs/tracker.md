@@ -79,8 +79,8 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | AI-DATA-01 | Inspeksi repo Gen AI (read-only) | P1 | VERIFIED | `Asah_AE` commit 9df1f67; temuan di `docs/integrasi.md` |
 | AI-DATA-02 | Kontrak data dan dataset intent | P1 | IMPLEMENTED | `handoff/GENAI_OKTAVIAN_HANDOFF.md`; kesepakatan Oktavian belum ada. Koreksi: Gen AI sudah menambah 80 kalimat `urgent_stockout` di `tools/train_intent.py` (CSV usulan mereka tetap 0) |
 | AI-DATA-03 | Audit duplikat, konsistensi label, kebocoran, ≥ 100 contoh uji | P1 | VERIFIED | `reports/audit_intent.json`; `tests/test_intent_audit.py` (126 contoh uji, kebocoran 0%) |
-| AI-DATA-04 | Usulan `urgent_stockout` sintetis + tantangan beku, divalidasi dengan kode latih Gen AI | P1 | VERIFIED (diusulkan) | `outputs/integration/gen_ai/`, `reports/validasi_urgent_stockout.json`, `tests/test_usulan_urgent_stockout.py` (6 tes). Hasil optimistis; belum ditinjau Gen AI |
-| AI-DATA-05 | Ajukan usulan ke repo Gen AI | P1 | VERIFIED | PR `oktavianprstyd/Asah_AE#1` (hanya file data baru), tidak di-merge. Tahap: disiapkan, divalidasi, diusulkan; belum disepakati/diterima/dipakai |
+| AI-DATA-04 | Usulan `urgent_stockout` sintetis + tantangan beku, divalidasi dengan kode latih Gen AI | P1 | VERIFIED (diusulkan) | `outputs/integration/gen_ai/`, `reports/validasi_urgent_stockout.json`, `tests/test_usulan_urgent_stockout.py` (6 tes). Hasil optimistis; di-merge oleh Gen AI tanpa review tertulis |
+| AI-DATA-05 | Ajukan usulan ke repo Gen AI | P1 | VERIFIED | PR `oktavianprstyd/Asah_AE#1` (hanya file data baru), **di-merge oleh Oktavian 14 Des 2026** (SHA `1944caf`), tanpa komentar/review. Diterima ke repo Gen AI; belum ada konfirmasi tertulis bahwa dipakai melatih ulang |
 
 ## Integrasi (INT)
 
@@ -89,9 +89,9 @@ Semua bukti memakai data sintetis/simulasi. Prioritas: P0 wajib untuk pengumpula
 | INT-01 | Inspeksi backend nyata | P0 | VERIFIED | `docs/integrasi.md` |
 | INT-02 | Jalur integrasi paling sederhana yang aman | P1 | VERIFIED | Klien baca-saja `api_client.py` + adapter; diuji terhadap backend `asah_api` 49a68d6 yang dijalankan lokal (`reports/bukti_integrasi_backend/`) |
 | INT-03 | Metrik konsisten | P0 | VERIFIED | adapter vs `kpi` (tes); live: DS = SQL mandiri = hitungan tangan = Rp1.270.000 (7 item, 6 berharga) |
-| INT-04 | Menu Analitik + kontrol akses | P1 | IMPLEMENTED | PR `Morxidia/asah_frontend#5` (branch `integration/ds-analytics-link`): tsc, build, eslint lolos; dites di browser (KOKI tanpa menu, MANAJEMEN dengan menu). **Belum di-merge/deploy**; dashboard belum punya autentikasi sendiri |
-| INT-05 | Integrasi prediksi | P1 | IMPLEMENTED | Tab Prakiraan Belanja (MANAJEMEN) di PR `Morxidia/asah_frontend#6`: tsc, build, eslint lolos; browser per peran lolos. Estimasi kebutuhan belanja, bukan prediksi stok, bukan model ML. Belum di-merge/deploy |
-| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | VERIFIED | PR `asah_frontend#5`, `#6` dan `Asah_AE#1` dibuka dari branch baru; tidak ada push ke `main`, tidak ada merge |
+| INT-04 | Menu Analitik + kontrol akses | P1 | MERGED | PR `Morxidia/asah_frontend#5` di-merge 13 Des 2026 oleh Full-stack; tsc, build, eslint lolos; dites di browser (KOKI tanpa menu, MANAJEMEN dengan menu). **Belum diverifikasi di web yang di-deploy** (`VITE_ANALYTICS_URL` di hosting). Dashboard Streamlit publik (simulasi) |
+| INT-05 | Integrasi prediksi | P1 | MERGED | Tab Prakiraan Belanja (MANAJEMEN) di PR `Morxidia/asah_frontend#6`, di-merge 13 Des 2026: tsc, build, eslint lolos; browser per peran lolos. Estimasi kebutuhan belanja, bukan prediksi stok, bukan model ML. Belum diverifikasi di web yang di-deploy |
+| INT-06 | Cabang fitur dan PR, tanpa merge paksa | P1 | VERIFIED | PR `asah_frontend#5`, `#6` dan `Asah_AE#1` dibuka dari branch baru; DS tidak push ke `main` tim dan tidak merge; ketiganya di-merge oleh pemilik repo masing-masing (13-14 Des) |
 | INT-07 | Klien backend live (env, timeout, retry, skema, pesan error) + halaman Data backend | P0 | VERIFIED | `api_client.py` (12 tes), halaman `backend.py` (tes AppTest pesan error), `scripts/uji_integrasi_backend.py` |
 | INT-08 | Jaringan Docker ke backend host | P1 | VERIFIED | container membaca backend lewat `host.docker.internal`; `SULTAF_API_*` hanya dari environment |
 

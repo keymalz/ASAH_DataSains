@@ -16,17 +16,17 @@ Catatan kontinuitas untuk sesi kerja berikutnya. File ini hanya mencatat keadaan
 - Dashboard Streamlit enam halaman (+ halaman Data backend bila `SULTAF_API_URL` diisi); lokal, Docker, dan **live di Streamlit Community Cloud (mode publik, simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app**.
 - Forecasting: baseline rata-rata 4 minggu menang di validasi; **tidak ada model ML terpasang** (`reports/forecast/`).
 - Audit data intent untuk Gen AI (`reports/audit_intent.json`). Koreksi: Gen AI sudah menambah 80 kalimat `urgent_stockout` di kode latih mereka. Usulan DS
-  (60 kalimat + tantangan beku) divalidasi dan diajukan: PR `oktavianprstyd/Asah_AE#1`, belum ditinjau.
+  (60 kalimat + tantangan beku) divalidasi dan diajukan: PR `oktavianprstyd/Asah_AE#1`, di-merge oleh Oktavian 14 Des tanpa review tertulis.
 - Klien backend live + adapter, diuji terhadap backend `asah_api` lokal berisi data uji fiktif (sama dengan SQL mandiri). Menu Analitik: PR `Morxidia/asah_frontend#5`
-  (dites, belum di-merge).
-- Matriks Asah: 18 Terpenuhi, 3 Sebagian (SQ-05, SQ-06, SQ-14), 0 Belum; Main Quest 7/7, Side Quest 11/14 (`docs/asah_checklist.md`); SRS: `docs/srs_compliance.md`.
+  (dites; PR #5 dan #6 sudah di-merge 13 Des; belum diverifikasi di web yang di-deploy).
+- Matriks Asah: 19 Terpenuhi, 2 Sebagian (SQ-05, SQ-14), 0 Belum; Main Quest 7/7, Side Quest 12/14 (`docs/asah_checklist.md`); SRS: `docs/srs_compliance.md`.
 - Dashboard punya tiga mode akses (`SULTAF_MODE`: publik bawaan, lokal, manajemen dengan login backend); siap deploy publik demo simulasi, menunggu login pemilik akun (README 18).
 
 ## Hal yang menunggu keputusan manusia
 
 1. Dashboard sudah live publik (simulasi). Full-stack mengisi `VITE_ANALYTICS_URL` dengan URL itu; bila nanti memakai data nyata, ganti ke mode `manajemen` (login) atau jangan publik.
-2. Tim Full-stack: tinjau dan merge `asah_frontend#5` lalu `#6` (tab Prakiraan Belanja); putuskan perluasan skema (urgensi, tautan pembelian, harga null). Uji integrasi terhadap backend yang di-deploy.
-3. Oktavian: tinjau `Asah_AE#1` (definisi `urgent_stockout`, keluarga K15, pengecoh), pakai/ubah/tolak usulan split.
+2. Tim Full-stack: PR #5 dan #6 sudah di-merge; isi `VITE_ANALYTICS_URL` di hosting dan redeploy (lalu DS verifikasi di web live); putuskan perluasan skema (urgensi, tautan pembelian, harga null). Uji integrasi terhadap backend yang di-deploy.
+3. Oktavian: PR `Asah_AE#1` sudah di-merge; minta konfirmasi tertulis (definisi `urgent_stockout`, K15, apakah dipakai melatih ulang).
 5. Sumber angka "11 bahan terencana vs 9 teramati" (DATA-07).
 6. Data primer Sultaf.
 

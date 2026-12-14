@@ -28,11 +28,11 @@ Berisi pipeline data, dashboard Streamlit, evaluasi forecasting, audit data inte
 | Forecasting FR-09 (LR vs Decision Tree + 2 baseline) | Dievaluasi; **belum ada model ML yang dipasang** | `reports/forecast/` |
 | Audit data intent untuk Gen AI | Selesai (usulan, tidak mengubah model Gen AI) | `reports/audit_intent.json` |
 | Integrasi backend (baca-saja, live) | Berjalan dan dites terhadap backend `asah_api` **lokal** (data uji fiktif): hasil sama dengan SQL mandiri | `src/sultaf_ds/api_client.py`, `reports/bukti_integrasi_backend/` |
-| Tab "Prakiraan Belanja" di aplikasi web (SQ-14/FR-17) | **Diimplementasi dan dites di browser, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#6`](https://github.com/Morxidia/asah_frontend/pull/6), bertumpuk di atas #5. Estimasi kebutuhan belanja mingguan (rata-rata 4 minggu), bukan prediksi stok habis dan bukan model ML | bagian 16 |
-| Tautan "Analitik" di aplikasi web | **Diimplementasi dan dites, PR terbuka, belum di-merge**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) | bagian 16 |
+| Tab "Prakiraan Belanja" di aplikasi web (SQ-14/FR-17) | **Diimplementasi, dites di browser, dan sudah di-merge ke `main` frontend (13 Des 2026, oleh Full-stack)**: [`Morxidia/asah_frontend#6`](https://github.com/Morxidia/asah_frontend/pull/6). Belum diverifikasi di web yang di-deploy. Estimasi kebutuhan belanja mingguan (rata-rata 4 minggu), bukan prediksi stok habis dan bukan model ML | bagian 16 |
+| Tautan "Analitik" di aplikasi web | **Diimplementasi, dites, dan sudah di-merge ke `main` frontend (13 Des 2026, oleh Full-stack)**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5). Belum diverifikasi bahwa `VITE_ANALYTICS_URL` terisi di web yang di-deploy | bagian 16 |
 | Docker | Build, jalan, sehat; 186 tes lulus di dalam container (dijalankan ulang 12 Des 2026), uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
 | Repo GitHub + CI | Privat: [`keymalz/asah_ds`](https://github.com/keymalz/asah_ds); CI (tes + Docker) hijau | `.github/workflows/ci.yml` |
-| Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR terbuka: [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1), belum ditinjau | `outputs/integration/gen_ai/` |
+| Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1) **di-merge oleh Oktavian (14 Des 2026)** tanpa komentar atau review tertulis | `outputs/integration/gen_ai/` |
 | Deployment publik | **Belum**. Tidak ada URL. Butuh login akun pemilik (lihat bagian 18) | bagian 18 |
 | Data primer Sultaf | **Belum ada** | bagian 19 |
 
@@ -254,7 +254,7 @@ ulang dengan `python scripts/uji_f24.py`.
   dan set tantangan beku (24 urgent + 16 pengecoh). Divalidasi dengan `tools/train_intent.py` asli (jalur sementara, tanpa mengubah berkas Gen AI):
   recall urgent pada tantangan beku 13/24 → 24/24, tetapi pengecoh yang salah dibaca urgent 1 → 2 dari 16. Tantangan ditulis pihak yang sama
   dengan data tambahan, jadi 24/24 optimistis; bukan akurasi lapangan. Rincian dan batasan: `outputs/integration/gen_ai/README.md`.
-- Diajukan sebagai PR berisi file data saja ke repo Gen AI (`oktavianprstyd/Asah_AE#1`). Belum ditinjau; tidak ada model atau kode Gen AI yang diubah,
+- Diajukan sebagai PR berisi file data saja ke repo Gen AI (`oktavianprstyd/Asah_AE#1`). Di-merge oleh pemilik repo Gen AI pada 14 Des 2026 tanpa review tertulis (belum ada konfirmasi tertulis soal definisi `urgent_stockout`, K15, atau pelatihan ulang); tidak ada model atau kode Gen AI yang diubah,
   dan kesepakatan tertulis dengan Oktavian belum tercatat.
 
 ## 16. Integrasi dengan aplikasi web
@@ -275,7 +275,7 @@ Ringkasan di sini, rincian dan tabel tahap di [`docs/integrasi.md`](docs/integra
   harga kosong vs Rp0, kode bahan yang sama dengan katalog DS. Tidak ada perubahan ke backend yang dibuat.
 - Menu "Analitik" hanya untuk peran MANAJEMEN: PR [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5) (branch
   `integration/ds-analytics-link`, +33 baris, `tsc -b`, build, dan eslint lolos; dites di browser: KOKI tidak melihat menu, MANAJEMEN melihat dan
-  tombol membuka `VITE_ANALYTICS_URL`). **PR belum di-merge**, jadi tombol belum ada di aplikasi web yang berjalan. Dashboard Streamlit sudah live (mode publik, simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app .
+  tombol membuka `VITE_ANALYTICS_URL`). **PR sudah di-merge**; yang belum terverifikasi adalah apakah web yang di-deploy sudah memakai `VITE_ANALYTICS_URL` (nilai ada di hosting Full-stack). Dashboard Streamlit sudah live (mode publik, simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app .
 
 ## 17. Tes dan bukti
 
@@ -346,7 +346,7 @@ Streamlit Community Cloud, repo `keymalz/asah_ds`, branch `main`, `dashboard/app
 - Simulasi memuat 53 bahan, katalog 61; delapan bahan tanpa riwayat tidak diberi estimasi.
 - Selisih jumlah bahan terencana vs teramati (arahan tim menyebut 11 vs 9) **tidak bisa diverifikasi dari data di repo ini**; DS tidak mengarang bahan atau angkanya. Butuh klarifikasi sumbernya (lihat `docs/tracker.md`).
 - Konversi kg→butir (telur) dan pak→lembar (roti pita) ditolak supervisor dan tidak dilakukan.
-- Dashboard live (publik, simulasi) di URL bagian 18; tautan dari aplikasi web lewat PR #5 yang belum di-merge.
+- Dashboard live (publik, simulasi) di URL bagian 18; tautan dari aplikasi web lewat PR #5 (sudah di-merge; pengisian `VITE_ANALYTICS_URL` di hosting belum diverifikasi).
 - Integrasi live hanya diuji terhadap backend lokal berisi data uji fiktif, bukan backend tim yang di-deploy.
 - Prakiraan tidak mengendalikan stok atau pembelian; tidak ada integrasi ERP.
 - Kontrak data v0.2.0 berstatus PROPOSED.

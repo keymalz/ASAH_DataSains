@@ -1,0 +1,83 @@
+{
+  "checked_at": "2026-12-15T04:04:49.061028+00:00",
+  "base_commit": "7faca73",
+  "branch": "local/ae-dashboard",
+  "local_url": "http://127.0.0.1:18501/ai",
+  "bundle": {
+    "suppliers": 25,
+    "annotations": 59,
+    "unique_source_reviews": 52,
+    "sentiment_predictions": {
+      "positive": 43,
+      "negative": 16
+    },
+    "sentiment_model_sha256": "268243d0e05865070d6c419fff3af3796ce7823018ae8f94e8c0ebbefb8728ec"
+  },
+  "tests": [
+    {
+      "name": "existing DS suite in Docker tes target",
+      "passed": 186,
+      "total": 186
+    },
+    {
+      "name": "new AE dashboard regression tests",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "name": "browser navigation across four tabs",
+      "passed": true
+    },
+    {
+      "name": "live sentiment from Streamlit server to AE",
+      "passed": true,
+      "samples": [
+        "positive",
+        "negative"
+      ]
+    },
+    {
+      "name": "AE outage user feedback",
+      "passed": true
+    },
+    {
+      "name": "supplier filter and empty selection",
+      "passed": true
+    },
+    {
+      "name": "missing bundle message",
+      "passed": true
+    },
+    {
+      "name": "live AE intent route",
+      "passed": true,
+      "intent": "supplier_inquiry"
+    },
+    {
+      "name": "live AE forecast",
+      "passed": true,
+      "materials": 14,
+      "horizon_days": 7
+    },
+    {
+      "name": "live proprietary menu generation",
+      "passed": true,
+      "generation_mode": "gemini",
+      "menu": "Nasi Kebuli Kambing",
+      "portions": 30,
+      "estimated_total_idr": 889650
+    },
+    {
+      "name": "public mode hides model service controls",
+      "passed": true
+    }
+  ],
+  "notes": [
+    "Review text consists of manually paraphrased public-source annotations.",
+    "Sentiment model training data is synthetic.",
+    "Aspects use the existing AE lexicon and negation rules.",
+    "Aggregate results are exported snapshots. Live inference is available in the form.",
+    "DS main history diverged from previous checkout. Integration uses a separate worktree of latest remote main.",
+    "Full suite ran 191 tests: 190 passed and one new contract assertion had the wrong metric orientation. After correcting that test, all five dashboard tests passed on rerun; no product change was required for that assertion."
+  ]
+}

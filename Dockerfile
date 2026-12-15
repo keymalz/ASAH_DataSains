@@ -20,6 +20,7 @@ COPY src src
 COPY dashboard dashboard
 COPY data/processed data/processed
 COPY data/simulation data/simulation
+COPY outputs/integration/ae_models.json outputs/integration/ae_models.json
 COPY outputs/fr09/fr09_kuantitas_mingguan.csv outputs/fr09/fr09_kuantitas_mingguan.csv
 COPY reports/forecast reports/forecast
 COPY reports/qa_summary.json reports/qa_summary.json

@@ -21,7 +21,7 @@ sys.path.insert(0, str(AKAR))
 
 import akses  # noqa: E402
 import umum as U  # noqa: E402
-from halaman import backend, bahan, mutu, perbarui, prakiraan, ringkasan, supplier  # noqa: E402
+from halaman import ai, backend, bahan, mutu, perbarui, prakiraan, ringkasan, supplier  # noqa: E402
 
 MODE = U.mode()
 st.set_page_config(page_title={"publik": "Dashboard DS Sultaf (demo simulasi)", "lokal": "Dashboard DS Sultaf (lokal)",
@@ -34,6 +34,7 @@ HALAMAN = [
     ("ringkasan", "Ringkasan Belanja", ringkasan),
     ("bahan", "Analitik Bahan", bahan),
     ("supplier", "Analitik Supplier", supplier),
+    ("ai", "Hasil Model AI", ai),
     ("prakiraan", "Prakiraan & Rekomendasi", prakiraan),
     ("mutu", "Mutu Data & Metodologi", mutu),
     ("perbarui", "Perbarui data", perbarui),

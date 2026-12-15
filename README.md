@@ -360,3 +360,12 @@ Streamlit Community Cloud, repo `keymalz/asah_ds`, branch `main`, `dashboard/app
 - Keamanan: jangan unggah nota, kontak pribadi supplier, resep internal, atau harga kontrak. `.gitignore` menahan `.env`, ledger klien, dan
   `secrets.toml`. Tidak ada kredensial di repo ini.
 - Kontribusi: cabang fitur dan PR; jangan force push atau merge langsung ke `main`.
+
+
+## Hasil model AE di dashboard lokal
+
+Halaman **Hasil Model AI** menampilkan sentimen, aspek ulasan, cakupan supplier, sumber rating serta metrik model dari paket AE. Form **Coba ulasan** memanggil layanan AE dari server Streamlit. Filter pada halaman ini memakai data ulasan AE.
+
+Tab **Model AE** menyediakan tiga demo melalui FastAPI: classifier intent, proyeksi sisa stok tujuh hari dan draft menu generatif dari katalog/resep/penawaran DS. Model intent dilatih dari kalimat DS dan tambahan AE; sentimen menjadi model tambahan. Perbandingan model serta alasan pemilihan tersedia di tab **Evaluasi model**. Prediksi AE memakai histori pemakaian sintetis yang terpisah dari estimasi permintaan mingguan DS. Mode generasi aktual ditampilkan pada hasil draft. Demo panggilan layanan tersedia pada mode lokal atau Manajemen; akses online versi integrasi ini belum diverifikasi.
+
+Paket saat ini berisi 59 anotasi parafrasa dari 52 ulasan sumber dan direktori 25 supplier. Model sentimen dilatih pada data sintetis. Rincian konfigurasi, provenance dan pengujian ada pada [handoff dashboard AE](handoff/AE_DASHBOARD_LOCAL.md).

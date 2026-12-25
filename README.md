@@ -31,9 +31,9 @@ Berisi pipeline data, dashboard Streamlit, evaluasi forecasting, audit data inte
 | Tab "Prakiraan Belanja" di aplikasi web (SQ-14/FR-17) | **Diimplementasi, dites di browser, dan sudah di-merge ke `main` frontend (13 Des 2026, oleh Full-stack)**: [`Morxidia/asah_frontend#6`](https://github.com/Morxidia/asah_frontend/pull/6). Belum diverifikasi di web yang di-deploy. Estimasi kebutuhan belanja mingguan (rata-rata 4 minggu), bukan prediksi stok habis dan bukan model ML | bagian 16 |
 | Tautan "Analitik" di aplikasi web | **Diimplementasi, dites, dan sudah di-merge ke `main` frontend (13 Des 2026, oleh Full-stack)**: [`Morxidia/asah_frontend#5`](https://github.com/Morxidia/asah_frontend/pull/5). Belum diverifikasi bahwa `VITE_ANALYTICS_URL` terisi di web yang di-deploy | bagian 16 |
 | Docker | Build, jalan, sehat; 186 tes lulus di dalam container (dijalankan ulang 12 Des 2026), uji browser terhadap container | `Dockerfile`, `compose.yaml`, `reports/bukti_uji_container/` |
-| Repo GitHub + CI | Privat: [`keymalz/asah_ds`](https://github.com/keymalz/asah_ds); CI (tes + Docker) hijau | `.github/workflows/ci.yml` |
+| Repo GitHub + CI | Publik: [`keymalz/ASAH_DataSains`](https://github.com/keymalz/ASAH_DataSains); workflow CI (tes + Docker) ada di repo | `.github/workflows/ci.yml` |
 | Usulan data `urgent_stockout` untuk Gen AI | Disiapkan dan divalidasi dengan kode latih Gen AI; PR [`oktavianprstyd/Asah_AE#1`](https://github.com/oktavianprstyd/Asah_AE/pull/1) **di-merge oleh Oktavian (14 Des 2026)** tanpa komentar atau review tertulis | `outputs/integration/gen_ai/` |
-| Deployment publik | **Belum**. Tidak ada URL. Butuh login akun pemilik (lihat bagian 18) | bagian 18 |
+| Deployment publik | **Sudah** (12 Des 2026, mode publik, data simulasi): https://asahds-tpopynu9jaidu2yvv6x4mb.streamlit.app | bagian 18 |
 | Data primer Sultaf | **Belum ada** | bagian 19 |
 
 Matriks 21 kriteria Asah: [`docs/asah_checklist.md`](docs/asah_checklist.md). Kepatuhan SRS: [`docs/srs_compliance.md`](docs/srs_compliance.md).
